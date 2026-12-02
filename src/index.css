@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Metric-compatible local fallback faces to prevent CLS during webfont swap */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jost Fallback";
+  src: local("Segoe UI"), local("Arial"), local("Helvetica Neue");
+  size-adjust: 96%;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* Hero Human — Paleta Oficial (04-paleta-de-colores.md) */
   --color-paper: #F2EFE3;
@@ -11,11 +30,15 @@
   --color-sand: #EFE6D0;
   --color-muted: #5C6457;
 
-  /* Acentos (AA-compliant) */
+  /* Acentos (AA-compliant >= 5.2:1 on paper, tint, and sand) */
   --color-gold: #C9A857;
-  --color-gold-ink: #81692F;
+  --color-gold-ink: #715B24;
   --color-olive: #8B9A7B;
-  --color-olive-ink: #626F55;
+  --color-olive-ink: #546148;
+
+  /* Estados semánticos sobre superficie oscura */
+  --color-danger: #F1B2A8;
+  --color-danger-border: #E28B7E;
 
   /* Base oscura (HERO HUMAN LAB × KAIZEN2B) */
   --color-night: #2D372C;
@@ -23,8 +46,29 @@
   --color-cream: #F3F1E4;
 
   /* Tipografía editorial: Newsreader (display) + Jost (cuerpo y UI) */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", "Jost Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Escala tipográfica, espacial, cromática y de movimiento */
+  --type-scale: var(--p-scale, 1);
+  --space-density: var(--p-density, 1);
+  --color-amount: var(--p-color-amount, 0.5);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+  --container-max: 1220px;
+  --leading-display: 1.06;
+  --leading-section: 1.12;
+  --leading-card: 1.22;
+  --leading-statement: 1.42;
+  --leading-body: 1.7;
+  --leading-body-dark: 1.74;
+  --tracking-display: -0.025em;
+  --tracking-section: -0.02em;
+  --tracking-card: -0.015em;
+  --tracking-label: 0.16em;
+  --tracking-cta: 0.09em;
 }
 
 @layer base {
@@ -36,7 +80,11 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    accent-color: var(--color-moss);
+    scrollbar-color: var(--color-olive-ink) var(--color-paper);
+    scrollbar-width: thin;
   }
 
   body {
@@ -44,16 +92,31 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(208, 220, 170, 0.22);
   }
 
-  h1, h2, h3, .font-display {
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-leaf);
+  }
+
+  h1, h2, h3, blockquote, .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures contextual;
     text-wrap: balance;
   }
 
-  p {
+  p, li {
+    font-kerning: normal;
     text-wrap: pretty;
   }
 
@@ -66,9 +129,250 @@
     outline: 2px solid var(--color-gold);
     outline-offset: 3px;
   }
+
+  section[id] {
+    scroll-margin-top: calc(5.25rem + env(safe-area-inset-top, 0px));
+  }
+
+  main[tabindex="-1"]:focus:not(:focus-visible),
+  h1[tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
-/* Scroll progress hairline */
+/* ==========================================================================
+   Semantic Typographic Roles (Single Source of Truth across Landing & Procesos)
+   ========================================================================== */
+@layer components {
+  .type-hero {
+    font-family: var(--font-display);
+    font-size: calc(clamp(2.2rem, 6.2vw, 4.75rem) * var(--type-scale));
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+  }
+
+  .type-hero-sub {
+    font-family: var(--font-display);
+    font-size: calc(clamp(2.15rem, 5.2vw, 4rem) * var(--type-scale));
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+  }
+
+  .type-section {
+    font-family: var(--font-display);
+    font-size: calc(clamp(2rem, 3.5vw, 3rem) * var(--type-scale));
+    line-height: var(--leading-section);
+    letter-spacing: var(--tracking-section);
+    font-weight: 400;
+    font-optical-sizing: auto;
+  }
+
+  .type-subsection {
+    font-family: var(--font-display);
+    font-size: calc(clamp(1.65rem, 2.6vw, 2.25rem) * var(--type-scale));
+    line-height: 1.16;
+    letter-spacing: var(--tracking-card);
+    font-weight: 400;
+  }
+
+  .type-statement-lg {
+    font-family: var(--font-display);
+    font-size: calc(clamp(1.7rem, 3.2vw, 2.75rem) * var(--type-scale));
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    font-weight: 400;
+  }
+
+  .type-statement {
+    font-family: var(--font-display);
+    font-size: calc(clamp(1.375rem, 2.35vw, 2.05rem) * var(--type-scale));
+    line-height: var(--leading-statement);
+    letter-spacing: -0.014em;
+    font-weight: 400;
+  }
+
+  .type-card-title {
+    font-family: var(--font-display);
+    font-size: calc(1.5rem * var(--type-scale));
+    line-height: var(--leading-card);
+    letter-spacing: var(--tracking-card);
+    font-weight: 500;
+  }
+
+  .type-founder-name {
+    font-family: var(--font-display);
+    font-size: calc(1.75rem * var(--type-scale));
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    font-weight: 500;
+  }
+
+  .type-lede {
+    font-family: var(--font-sans);
+    font-size: calc(clamp(1.0625rem, 1.15vw, 1.15rem) * var(--type-scale));
+    line-height: 1.68;
+    font-weight: 400;
+    max-width: 60ch;
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
+    font-size: calc(1rem * var(--type-scale));
+    line-height: var(--leading-body);
+    font-weight: 400;
+    max-width: 65ch;
+  }
+
+  .type-label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: var(--tracking-label);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .type-cta {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    letter-spacing: var(--tracking-cta);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* Dark-surface perceptual compensation: open tracking & leading against halation */
+  .surface-dark .type-hero,
+  .surface-dark .type-hero-sub,
+  .surface-dark .type-section,
+  .surface-dark .type-statement-lg,
+  .surface-dark .type-card-title {
+    letter-spacing: -0.014em;
+    font-weight: 400;
+  }
+
+  .surface-dark .type-lede,
+  .surface-dark .type-body {
+    line-height: var(--leading-body-dark);
+    letter-spacing: 0.01em;
+  }
+
+  .surface-dark .type-label {
+    letter-spacing: 0.17em;
+  }
+
+  /* ========================================================================
+     Semantic Layout Primitives (Unified Axis & Density-Aware Section Cadence)
+     ======================================================================== */
+  .layout-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+
+  @media (min-width: 640px) {
+    .layout-container {
+      padding-left: max(2rem, env(safe-area-inset-left, 0px));
+      padding-right: max(2rem, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layout-container {
+      padding-left: max(2.5rem, env(safe-area-inset-left, 0px));
+      padding-right: max(2.5rem, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  .section-space-lg {
+    padding-block: calc(clamp(4.25rem, 7.5vw, 7.5rem) * var(--space-density));
+  }
+
+  .section-space-band {
+    padding-block: calc(clamp(3.25rem, 5.2vw, 5.25rem) * var(--space-density));
+  }
+
+  .section-space-xl {
+    padding-block: calc(clamp(5.25rem, 9vw, 8.75rem) * var(--space-density));
+  }
+
+  .section-content-gap {
+    margin-top: calc(clamp(2.75rem, 4.2vw, 4rem) * var(--space-density));
+  }
+
+  /* ========================================================================
+     Chromatic Surfaces & Atmospheric Temperature (Botanical Palette)
+     ======================================================================== */
+  .pillar-surface-emocional {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-tint) 92%, var(--color-paper)) 0%,
+      color-mix(in srgb, var(--color-tint) 60%, var(--color-paper)) 100%
+    );
+  }
+
+  .pillar-surface-creativa {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-sand) 95%, var(--color-paper)) 0%,
+      color-mix(in srgb, var(--color-sand) 65%, var(--color-paper)) 100%
+    );
+    border-color: color-mix(in srgb, var(--color-gold-ink) 32%, var(--color-line));
+  }
+
+  .pillar-surface-creativa::after {
+    background-color: var(--color-gold-ink);
+  }
+
+  .pillar-surface-artificial {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-leaf) calc(28% * var(--color-amount) + 14%), var(--color-paper)) 0%,
+      var(--color-paper) 58%
+    );
+    border-color: color-mix(in srgb, var(--color-moss) 26%, var(--color-line));
+  }
+
+  .surface-atmosphere-gold {
+    background-image:
+      radial-gradient(
+        circle at 86% 24%,
+        rgba(201, 168, 87, calc(0.16 * var(--color-amount) + 0.04)) 0%,
+        transparent 52%
+      ),
+      radial-gradient(
+        circle at 12% 84%,
+        rgba(208, 220, 170, calc(0.08 * var(--color-amount))) 0%,
+        transparent 48%
+      );
+  }
+
+  .surface-atmosphere-moss {
+    background-image:
+      radial-gradient(
+        circle at 14% 22%,
+        rgba(208, 220, 170, calc(0.14 * var(--color-amount) + 0.03)) 0%,
+        transparent 48%
+      ),
+      radial-gradient(
+        circle at 88% 82%,
+        rgba(201, 168, 87, calc(0.1 * var(--color-amount))) 0%,
+        transparent 46%
+      );
+  }
+}
+
+/* Scroll progress hairline (respects top safe area on notched devices) */
+.scroll-progress-wrap {
+  top: env(safe-area-inset-top, 0px);
+}
+
 .scroll-progress-bar {
   transform-origin: left center;
   transform: scaleX(0);
@@ -77,10 +381,12 @@
 
 /* Header scroll morph (Efor inspired translucent -> anchored moss bar) */
 .site-header {
-  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  transition: background-color var(--dur-slow) var(--ease-out-expo),
+              border-color var(--dur-slow) var(--ease-out-expo),
+              box-shadow var(--dur-slow) var(--ease-out-expo);
 }
 
 .site-header.is-scrolled {
@@ -106,11 +412,11 @@
   background-color: var(--color-leaf);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-base) var(--ease-out-expo);
 }
 
-.nav-link:hover::after,
-.nav-link.is-active::after {
+.nav-link.is-active::after,
+.nav-link:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -118,7 +424,17 @@
   color: var(--color-leaf);
 }
 
-/* Efor-inspired dual-plane sliding CTA button (hover-effect-2) */
+.mobile-nav-link.is-active {
+  color: var(--color-leaf);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Dual-plane sliding CTA button (hit box stays steady; internal plane carries hover motion) */
 .btn-slide {
   position: relative;
   display: inline-flex;
@@ -127,10 +443,16 @@
   gap: 0.625rem;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.32s ease,
-              color 0.32s ease;
+  transition: transform var(--dur-fast) var(--ease-out-expo),
+              box-shadow var(--dur-base) var(--ease-out-expo),
+              border-color var(--dur-base) ease,
+              color var(--dur-base) ease;
+}
+
+/* Optical alignment: cap-to-alphabetic trim applied to block label span, not flex container */
+.btn-slide > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
 }
 
 .btn-slide::before {
@@ -139,20 +461,31 @@
   inset: 0;
   z-index: -1;
   transform: translateY(102%);
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.34s var(--ease-out-expo);
 }
 
-.btn-slide:hover::before,
 .btn-slide:focus-visible::before {
   transform: translateY(0%);
 }
 
-.btn-slide:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn-slide:hover::before {
+    transform: translateY(0%);
+  }
+
+  .btn-slide:hover {
+    box-shadow: 0 12px 24px -14px rgba(24, 31, 23, 0.42);
+  }
 }
 
 .btn-slide:active {
-  transform: translateY(0);
+  transform: scale(0.985);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .btn-slide:active::before {
+    transform: translateY(0%);
+  }
 }
 
 .btn-slide-leaf {
@@ -180,23 +513,13 @@
   background-color: rgba(208, 220, 170, 0.16);
 }
 
-.btn-slide-ghost-dark {
-  background-color: transparent;
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-}
-.btn-slide-ghost-dark::before {
-  background-color: var(--color-tint);
-}
-
-/* Tactile 3i & Service cards with directional accent sweep */
+/* Tactile 3i & Service cards (hit box stays steady; top accent sweep + shadow carry hover) */
 .card-editorial {
   position: relative;
   overflow: hidden;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s ease,
-              box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.35s ease;
+  transition: border-color var(--dur-base) ease,
+              box-shadow var(--dur-slow) var(--ease-out-expo),
+              background-color var(--dur-base) ease;
 }
 
 .card-editorial::after {
@@ -209,26 +532,27 @@
   background-color: var(--color-moss);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s var(--ease-out-expo);
 }
 
-.card-editorial:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-olive-ink);
-  box-shadow: 0 22px 44px -26px rgba(37, 46, 36, 0.24);
-}
+@media (hover: hover) and (pointer: fine) {
+  .card-editorial:hover {
+    border-color: var(--color-olive-ink);
+    box-shadow: 0 20px 40px -24px rgba(37, 46, 36, 0.24);
+  }
 
-.card-editorial:hover::after {
-  transform: scaleX(1);
+  .card-editorial:hover::after {
+    transform: scaleX(1);
+  }
+
+  .card-editorial-dark:hover {
+    border-color: rgba(201, 168, 87, 0.55);
+    box-shadow: 0 22px 44px -22px rgba(15, 20, 14, 0.65);
+  }
 }
 
 .card-editorial-dark::after {
   background-color: var(--color-gold);
-}
-
-.card-editorial-dark:hover {
-  border-color: rgba(201, 168, 87, 0.55);
-  box-shadow: 0 24px 48px -24px rgba(15, 20, 14, 0.65);
 }
 
 /* D.A.R. Timeline track & active node state (inspired by jet-timeline) */
@@ -252,7 +576,7 @@
   transform: scale(1.06);
 }
 
-/* Directional card pointer arrow on desktop timeline */
+/* Directional card pointer arrow on desktop timeline (matches stepped card surface) */
 @media (min-width: 768px) {
   .dar-card::before {
     content: "";
@@ -261,30 +585,44 @@
     top: 28px;
     width: 14px;
     height: 14px;
-    background-color: var(--color-moss);
+    background-color: var(--dar-card-bg, var(--color-moss));
     transform: rotate(45deg);
     border-left: 1px solid rgba(208, 220, 170, 0.14);
     border-bottom: 1px solid rgba(208, 220, 170, 0.14);
   }
 }
 
-/* Portrait framing & zoom reveal */
-.portrait-frame {
-  background: linear-gradient(155deg, var(--color-moss) 0%, var(--color-night) 100%);
+.dar-card-step-1 {
+  --dar-card-bg: var(--color-moss);
+  background-color: var(--dar-card-bg);
 }
 
+.dar-card-step-2 {
+  --dar-card-bg: var(--color-panel);
+  background-color: var(--dar-card-bg);
+}
+
+.dar-card-step-3 {
+  --dar-card-bg: var(--color-night);
+  background-color: var(--dar-card-bg);
+}
+
+/* Portrait zoom reveal (child image carries motion; card stays steady) */
 .portrait-img {
-  will-change: transform;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s var(--ease-out-expo);
 }
 
-.portrait-card:hover .portrait-img {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .portrait-card:hover .portrait-img {
+    transform: scale(1.035);
+  }
 }
 
-/* Parallax image overscan container */
-.parallax-bg {
-  will-change: transform;
+/* Parallax image overscan container (promote only where parallax runs) */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .parallax-bg {
+    will-change: transform;
+  }
 }
 
 /* Process step animated hairline */
@@ -292,9 +630,10 @@
   transform-origin: left center;
 }
 
-/* Tabular numerals for index numbers */
+/* Tabular lining numerals for index numbers and counters */
 .num-tabular {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
 }
 
 /* Form invalid state */
@@ -303,7 +642,7 @@
 }
 
 .field-input[aria-invalid="true"] {
-  border-color: #E28B7E;
+  border-color: var(--color-danger-border);
   box-shadow: 0 0 0 1px rgba(226, 139, 126, 0.45);
 }
 
@@ -314,7 +653,7 @@
 
 /* Mobile drawer transitions */
 .mobile-drawer {
-  transition: opacity 0.32s ease, visibility 0.32s ease;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
 }
 
 .mobile-drawer[aria-hidden="true"] {
@@ -330,7 +669,12 @@
 }
 
 .mobile-drawer-panel {
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  padding-right: max(1.75rem, env(safe-area-inset-right, 0px));
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  transition: transform 0.36s var(--ease-out-expo);
 }
 
 .mobile-drawer[aria-hidden="true"] .mobile-drawer-panel {
@@ -341,18 +685,77 @@
   transform: translateX(0);
 }
 
-/* Respect reduced motion preferences */
+/* Safe-area aware footer bottom clearance */
+.footer-safe {
+  padding-bottom: max(2.5rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)));
+}
+
+/* Touch-first testimonial swipe surface: allow native vertical scroll, capture horizontal swipe */
+.testimonial-swipe-surface {
+  touch-action: pan-y;
+}
+
+/* Input-method specific interaction hint */
+.hint-touch {
+  display: none;
+}
+
+.hint-pointer {
+  display: inline;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hint-touch {
+    display: inline;
+  }
+
+  .hint-pointer {
+    display: none;
+  }
+}
+
+/* Compact landscape mobile hero & procesos hero (short viewports) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero-landscape-compact {
+    min-height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero-landscape-compact .hero-strip {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+  }
+}
+
+/* Respect reduced motion: remove spatial travel while preserving gentle opacity/color feedback */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  .btn-slide:active,
+  .portrait-card:hover .portrait-img,
+  .dar-item.is-active .dar-node,
+  .mobile-drawer[aria-hidden="true"] .mobile-drawer-panel,
+  .mobile-drawer[aria-hidden="false"] .mobile-drawer-panel {
+    transform: none !important;
+  }
+
   .btn-slide,
   .btn-slide::before,
   .card-editorial,
   .card-editorial::after,
-  .portrait-img,
-  .dar-node {
+  .dar-node,
+  .nav-link::after {
+    transition-duration: 150ms !important;
+  }
+
+  .mobile-drawer {
+    transition: opacity 180ms ease, visibility 180ms ease !important;
+  }
+
+  .mobile-drawer-panel {
     transition: none !important;
-    transform: none !important;
   }
 }
