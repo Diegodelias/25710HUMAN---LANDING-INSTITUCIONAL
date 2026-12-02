@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+@theme {
+  /* Hero Human — Paleta Oficial (04-paleta-de-colores.md) */
+  --color-paper: #F2EFE3;
+  --color-tint: #E4E8D3;
+  --color-line: #B9C2A7;
+  --color-leaf: #D0DCAA;
+  --color-moss: #344333;
+  --color-ink: #252E24;
+  --color-sand: #EFE6D0;
+  --color-muted: #5C6457;
+
+  /* Acentos (AA-compliant) */
+  --color-gold: #C9A857;
+  --color-gold-ink: #81692F;
+  --color-olive: #8B9A7B;
+  --color-olive-ink: #626F55;
+
+  /* Base oscura (HERO HUMAN LAB × KAIZEN2B) */
+  --color-night: #2D372C;
+  --color-panel: #384237;
+  --color-cream: #F3F1E4;
+
+  /* Tipografía editorial: Newsreader (display) + Jost (cuerpo y UI) */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-leaf);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Scroll progress hairline */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Header scroll morph (Efor inspired translucent -> anchored moss bar) */
+.site-header {
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(45, 55, 44, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(208, 220, 170, 0.16);
+  box-shadow: 0 12px 32px -16px rgba(24, 31, 23, 0.45);
+}
+
+/* Active navigation indicator ribbon (inspired by Efor menu active state) */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--color-leaf);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active {
+  color: var(--color-leaf);
+}
+
+/* Efor-inspired dual-plane sliding CTA button (hover-effect-2) */
+.btn-slide {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease,
+              color 0.32s ease;
+}
+
+.btn-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-slide:hover::before,
+.btn-slide:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-slide:hover {
+  transform: translateY(-2px);
+}
+
+.btn-slide:active {
+  transform: translateY(0);
+}
+
+.btn-slide-leaf {
+  background-color: var(--color-leaf);
+  color: var(--color-ink);
+}
+.btn-slide-leaf::before {
+  background-color: var(--color-cream);
+}
+
+.btn-slide-moss {
+  background-color: var(--color-moss);
+  color: var(--color-cream);
+}
+.btn-slide-moss::before {
+  background-color: var(--color-ink);
+}
+
+.btn-slide-ghost-light {
+  background-color: transparent;
+  color: var(--color-cream);
+  border: 1px solid rgba(243, 241, 228, 0.34);
+}
+.btn-slide-ghost-light::before {
+  background-color: rgba(208, 220, 170, 0.16);
+}
+
+.btn-slide-ghost-dark {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+}
+.btn-slide-ghost-dark::before {
+  background-color: var(--color-tint);
+}
+
+/* Tactile 3i & Service cards with directional accent sweep */
+.card-editorial {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s ease;
+}
+
+.card-editorial::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-moss);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-editorial:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-olive-ink);
+  box-shadow: 0 22px 44px -26px rgba(37, 46, 36, 0.24);
+}
+
+.card-editorial:hover::after {
+  transform: scaleX(1);
+}
+
+.card-editorial-dark::after {
+  background-color: var(--color-gold);
+}
+
+.card-editorial-dark:hover {
+  border-color: rgba(201, 168, 87, 0.55);
+  box-shadow: 0 24px 48px -24px rgba(15, 20, 14, 0.65);
+}
+
+/* D.A.R. Timeline track & active node state (inspired by jet-timeline) */
+.dar-line-progress {
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.dar-node {
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease,
+              color 0.4s ease,
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dar-item.is-active .dar-node {
+  background-color: var(--color-moss);
+  border-color: var(--color-moss);
+  color: var(--color-leaf);
+  transform: scale(1.06);
+}
+
+/* Directional card pointer arrow on desktop timeline */
+@media (min-width: 768px) {
+  .dar-card::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--color-moss);
+    transform: rotate(45deg);
+    border-left: 1px solid rgba(208, 220, 170, 0.14);
+    border-bottom: 1px solid rgba(208, 220, 170, 0.14);
+  }
+}
+
+/* Portrait framing & zoom reveal */
+.portrait-frame {
+  background: linear-gradient(155deg, var(--color-moss) 0%, var(--color-night) 100%);
+}
+
+.portrait-img {
+  will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-card:hover .portrait-img {
+  transform: scale(1.035);
+}
+
+/* Parallax image overscan container */
+.parallax-bg {
+  will-change: transform;
+}
+
+/* Process step animated hairline */
+.step-rule {
+  transform-origin: left center;
+}
+
+/* Tabular numerals for index numbers */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form invalid state */
+.field-input {
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: #E28B7E;
+  box-shadow: 0 0 0 1px rgba(226, 139, 126, 0.45);
+}
+
+/* View visibility management */
+.app-view[hidden] {
+  display: none;
+}
+
+/* Mobile drawer transitions */
+.mobile-drawer {
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.mobile-drawer[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mobile-drawer[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-drawer-panel {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer[aria-hidden="true"] .mobile-drawer-panel {
+  transform: translateX(100%);
+}
+
+.mobile-drawer[aria-hidden="false"] .mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-slide,
+  .btn-slide::before,
+  .card-editorial,
+  .card-editorial::after,
+  .portrait-img,
+  .dar-node {
+    transition: none !important;
+    transform: none !important;
+  }
+}

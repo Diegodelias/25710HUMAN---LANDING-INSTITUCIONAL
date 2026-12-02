@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Human — Equipos y liderazgo que rinden sin desgastarse</title>
+<meta name="description" content="Consultora boutique de equipos y liderazgo. Entrenamos las 3 inteligencias —emocional, creativa y artificial— para que tu equipo rinda sin desgastarse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lovers+Quarrel&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Hero Human — referencia de diseño inspirada en Efor demo-06
+   Tokens de marca (md/04-paleta-de-colores.md)
+   ============================================================ */
+:root{
+  --paper:#F2EFE3;
+  --tint:#E4E8D3;
+  --line:#B9C2A7;
+  --leaf:#D0DCAA;
+  --moss:#344333;
+  --ink:#252E24;
+  --gold:#C9A857;
+  --gold-ink:#81692F;
+  --olive:#8B9A7B;
+  --olive-ink:#626F55;
+  --night:#2D372C;
+  --cream:#F3F1E4;
+  --muted:#5C6457;      /* 5,6:1 sobre paper */
+  --sand:#EFE6D0;       /* papel mezclado con oro */
+  --shadow:0 18px 40px -22px rgba(37,46,36,.38);
+  --r:6px;
+  --wrap:1160px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Jost,"Futura","Century Gothic",system-ui,-apple-system,Segoe UI,sans-serif;
+  font-size:17px;line-height:1.75;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.04}
+p{margin:0 0 1.1em}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:26px}
+.section{padding-block:clamp(64px,8vw,112px)}
+.center{text-align:center}
+.muted{color:var(--muted)}
+
+/* --- piezas de titulado comunes (el "eyebrow" en píldora del demo) --- */
+.pill{
+  display:inline-block;padding:7px 18px;border-radius:999px;
+  background:var(--tint);color:var(--ink);
+  font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.pill--gold{background:var(--sand)}
+.pill--dark{background:rgba(243,241,228,.14);color:var(--cream);backdrop-filter:blur(4px)}
+.h-lg{font-size:clamp(2rem,4.4vw,3.35rem)}
+.h-xl{font-size:clamp(2.4rem,5.6vw,4.3rem)}
+.sub{color:var(--muted);max-width:56ch;margin-inline:auto}
+
+/* --- botones --- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:3px;border:1px solid transparent;
+  font-weight:500;font-size:15.5px;letter-spacing:.02em;cursor:pointer;
+  transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn--leaf{background:var(--leaf);color:var(--ink)}
+.btn--leaf:hover{background:#DCE7BC}
+.btn--ink{background:var(--ink);color:var(--cream)}
+.btn--ink:hover{background:var(--moss)}
+.btn--ghost{border-color:rgba(243,241,228,.45);color:var(--cream)}
+.btn--ghost:hover{border-color:var(--cream);background:rgba(243,241,228,.08)}
+.btn--pill{border-radius:999px;background:var(--sand)}
+.btn--pill:hover{background:#E8DBBC}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* ===================== HEADER ===================== */
+.site-header{
+  position:absolute;inset:0 0 auto;z-index:40;color:var(--cream);
+  border-bottom:1px solid rgba(243,241,228,.13);
+}
+.site-header .wrap{display:flex;align-items:center;gap:26px;min-height:84px}
+.brand{display:flex;align-items:baseline;gap:9px;font-weight:600;font-size:25px;letter-spacing:-.045em;color:var(--cream)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:block;transform:translateY(-2px)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:0;font-size:15px}
+.nav a{
+  position:relative;display:block;padding:31px 20px;color:rgba(243,241,228,.86);
+  border-left:1px solid rgba(243,241,228,.11);transition:color .2s;
+}
+.nav a:first-child{border-left:0}
+.nav a:hover{color:var(--cream)}
+.nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+/* la cinta del item activo, como en el demo */
+.nav a[aria-current="page"]::before{
+  content:"";position:absolute;inset:0 0 -18px;background:var(--gold);z-index:-1;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);
+}
+.nav a[aria-current="page"]{z-index:1}
+.header-cta{margin-left:6px;padding:11px 22px;font-size:14.5px;border-radius:3px;background:var(--leaf);color:var(--ink);font-weight:500}
+.header-cta:hover{background:#DCE7BC}
+.burger{display:none;margin-left:auto;background:none;border:0;padding:10px;color:var(--cream);cursor:pointer}
+.burger svg{width:26px;height:26px}
+
+/* ===================== HERO ===================== */
+.hero{
+  position:relative;color:var(--cream);overflow:hidden;
+  min-height:min(94vh,900px);display:flex;flex-direction:column;justify-content:center;
+  padding-block:150px 90px;
+}
+.hero__bg{position:absolute;inset:0;background-image:url("{{HERO}}");background-size:cover;background-position:50% 38%}
+.hero__bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(100deg,rgba(28,35,28,.94) 0%,rgba(30,38,30,.80) 46%,rgba(34,42,34,.32) 100%),
+    linear-gradient(to top,rgba(24,30,24,.72),transparent 55%);
+}
+.hero .wrap{position:relative;z-index:2}
+.hero__inner{max-width:730px}
+.hero h1{
+  font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:500;letter-spacing:-.035em;line-height:1.02;
+  margin-bottom:26px;
+}
+.hero h1 em{font-style:normal;color:var(--leaf);display:block}
+.hero h1 u{
+  text-decoration:none;border-bottom:3px solid var(--gold);padding-bottom:2px;
+}
+.hero__lede{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.72;color:rgba(243,241,228,.86);max-width:56ch;margin-bottom:36px}
+.hero__actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero__strip{
+  position:relative;z-index:2;margin-top:clamp(46px,7vw,84px);
+  display:flex;gap:clamp(22px,4vw,56px);align-items:center;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,241,228,.72);
+}
+.hero__strip b{font-weight:500;color:var(--cream)}
+.hero__strip span{display:flex;align-items:center;gap:12px}
+.hero__strip span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.85}
+.hero__strip span:last-child::after{display:none}
+/* ola inferior, como el demo */
+.hero__wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;line-height:0;pointer-events:none}
+.hero__wave svg{width:100%;height:clamp(48px,7vw,96px);display:block}
+
+/* ===================== TRES INTELIGENCIAS ===================== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.card{
+  padding:44px 34px 40px;text-align:center;border-radius:var(--r);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.card:hover{transform:translateY(-5px)}
+.card--tint{background:var(--tint)}
+.card--sand{background:var(--sand)}
+.card--line{background:var(--paper);border:1px solid var(--line)}
+.card h3{font-size:24px;font-weight:600;margin-bottom:14px;line-height:1.15}
+.card__dots{display:flex;justify-content:center;gap:6px;margin-bottom:18px}
+.card__dots i{width:6px;height:6px;border-radius:50%;background:var(--olive);opacity:.75}
+.card p{color:var(--muted);font-size:16px;line-height:1.72;margin:0}
+.card__num{font-size:12px;letter-spacing:.2em;color:var(--gold-ink);display:block;margin-bottom:12px}
+
+/* ===================== BANDA CITA ===================== */
+.quote{
+  position:relative;color:var(--cream);padding-block:clamp(78px,10vw,130px);text-align:center;
+  background-image:linear-gradient(rgba(28,35,28,.84),rgba(28,35,28,.84)),url("{{BAND}}");
+  background-size:cover;background-position:center 40%;
+}
+.quote p{
+  font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.28;font-weight:400;letter-spacing:-.02em;
+  max-width:22ch;margin:0 auto 18px;
+}
+.quote p em{font-style:normal;color:var(--gold)}
+.quote small{font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,241,228,.66)}
+
+/* ===================== MÉTODO D.A.R. ===================== */
+.dar{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(34px,5vw,72px);align-items:start}
+.dar__head h2{font-size:clamp(1.9rem,3.8vw,2.9rem);margin-bottom:16px}
+.dar__head .sub{margin:0 0 28px;max-width:44ch}
+.dar__head p{color:var(--muted);max-width:46ch}
+.card-cta{
+  background:#fff;border-radius:var(--r);padding:34px 30px;margin-top:34px;
+  box-shadow:var(--shadow);text-align:center;
+}
+.card-cta h3{font-size:26px;margin-bottom:10px}
+.card-cta p{font-size:15px;color:var(--muted);margin-bottom:20px}
+.card-cta small{display:block;margin-top:14px;font-size:13px;color:var(--muted)}
+.steps{position:relative;padding-left:74px}
+.steps::before{content:"";position:absolute;left:27px;top:16px;bottom:26px;width:2px;background:var(--line)}
+.step{position:relative;margin-bottom:22px}
+.step:last-child{margin-bottom:0}
+.step__n{
+  position:absolute;left:-74px;top:14px;width:56px;height:56px;border-radius:50%;
+  background:var(--leaf);color:var(--ink);display:grid;place-items:center;
+  font-weight:600;font-size:17px;border:4px solid var(--paper);
+}
+.step__body{
+  background:var(--moss);color:var(--cream);border-radius:var(--r);
+  padding:26px 28px;position:relative;
+}
+.step__body::before{
+  content:"";position:absolute;left:-8px;top:32px;width:14px;height:14px;background:var(--moss);
+  transform:rotate(45deg);border-radius:2px;
+}
+.step__body h4{font-size:19px;margin-bottom:6px;color:var(--cream)}
+.step__body h4 span{color:var(--gold);font-weight:500;margin-left:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.step__body p{margin:0;font-size:15.5px;line-height:1.66;color:rgba(243,241,228,.82)}
+
+/* ===================== SERVICIOS ===================== */
+.svc-head{text-align:center}
+.svc-head .sub{margin-top:14px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.svc-card{padding:38px 30px 34px;border-radius:var(--r);display:flex;flex-direction:column}
+.svc-card h3{font-size:21.5px;margin-bottom:6px;line-height:1.16}
+.svc-card .when{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:16px}
+.svc-card p{color:var(--muted);font-size:15.5px;line-height:1.7;margin-bottom:22px}
+.svc-card a{margin-top:auto;font-weight:500;font-size:15px;display:inline-flex;gap:8px;align-items:center;color:var(--ink)}
+.svc-card a::after{content:"→";transition:transform .25s var(--ease)}
+.svc-card a:hover::after{transform:translateX(4px)}
+
+/* ===================== EQUIPO ===================== */
+.team{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(34px,6vw,80px);align-items:center}
+.label{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.label::before{content:"";width:34px;height:1px;background:var(--ink);opacity:.5}
+.team h2{font-size:clamp(1.9rem,3.8vw,2.9rem);margin-bottom:20px}
+.team__intro{color:var(--muted);margin-bottom:30px}
+.person{border-top:1px solid var(--line);padding-top:18px;margin-bottom:18px}
+.person h4{font-size:18px;margin-bottom:2px}
+.person span{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);display:block;margin-bottom:8px}
+.person p{font-size:15.5px;color:var(--muted);margin:0}
+.sign{font-family:"Lovers Quarrel",cursive;font-size:46px;line-height:1;color:var(--ink);opacity:.85;margin-top:14px}
+.team__photo{position:relative;justify-self:center;width:100%;max-width:480px}
+.team__photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.badge{
+  position:absolute;left:6%;bottom:8%;width:124px;height:124px;border-radius:50%;
+  background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;
+  font-weight:600;line-height:1.1;box-shadow:0 14px 30px -12px rgba(37,46,36,.5);
+}
+.badge b{display:block;font-size:30px;letter-spacing:-.03em}
+.badge span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.85}
+
+/* ===================== TESTIMONIOS ===================== */
+.testi{background:var(--tint)}
+.bubbles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,54px);margin-top:56px}
+.bubble{position:relative}
+.bubble__text{
+  background:#fff;border-radius:10px;padding:32px 32px 34px;position:relative;
+  font-size:16px;line-height:1.72;color:var(--ink);box-shadow:var(--shadow);
+}
+.bubble__text::after{
+  content:"";position:absolute;left:44px;bottom:-9px;width:18px;height:18px;background:#fff;
+  transform:rotate(45deg);border-radius:2px;
+}
+.who{display:flex;align-items:center;gap:14px;margin-top:26px;padding-left:8px}
+.avatar{
+  width:56px;height:56px;border-radius:50%;background:var(--moss);color:var(--cream);
+  display:grid;place-items:center;font-weight:600;font-size:18px;flex:none;letter-spacing:.02em;
+}
+.who b{display:block;font-size:15.5px;font-weight:500}
+.who span{font-size:13px;color:var(--muted)}
+
+/* ===================== MEJORA DE PROCESOS ===================== */
+.proc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:46px}
+.proc-head h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.proc-head .sub{color:var(--muted);margin-top:8px;max-width:50ch}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,38px)}
+.proc-item{border-top:2px solid var(--ink);padding-top:18px}
+.proc-item b{font-size:12px;letter-spacing:.2em;color:var(--gold-ink);display:block;margin-bottom:10px}
+.proc-item h4{font-size:19px;margin-bottom:8px;line-height:1.2}
+.proc-item p{font-size:15px;color:var(--muted);margin:0}
+
+/* ===================== CONTACTO ===================== */
+.contact{background:var(--moss);color:var(--cream)}
+.contact .label{color:rgba(243,241,228,.62)}
+.contact .label::before{background:var(--cream);opacity:.4}
+.contact h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:20px;max-width:18ch}
+.contact p.lede{color:rgba(243,241,228,.84);max-width:44ch;margin-bottom:32px}
+.contact__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(34px,6vw,80px);align-items:start}
+.contact__actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-bottom:26px}
+.contact__meta{font-size:14px;color:rgba(243,241,228,.7);border-top:1px solid rgba(243,241,228,.16);padding-top:18px;max-width:36ch}
+form{background:var(--paper);border-radius:8px;padding:clamp(26px,3.4vw,40px);color:var(--ink)}
+form h3{font-size:22px;margin-bottom:6px}
+form .hint{font-size:13.5px;color:var(--muted);margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:500;letter-spacing:.04em;margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:4px;
+  background:#fff;font:inherit;font-size:15.5px;color:var(--ink);
+}
+.field textarea{min-height:104px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.field .err{display:none;font-size:12.5px;color:#8C3B2E;margin-top:6px}
+.field.invalid input,.field.invalid textarea{border-color:#8C3B2E}
+.field.invalid .err{display:block}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.legal{font-size:12px;color:var(--muted);margin:14px 0 0}
+.form-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:4px;font-size:14.5px}
+.form-msg.ok{display:block;background:var(--tint);color:var(--ink)}
+
+/* ===================== FRANJA DE FOTOS ===================== */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s var(--ease)}
+.strip a{display:block;overflow:hidden;position:relative}
+.strip a:hover img{transform:scale(1.06)}
+
+/* ===================== FOOTER ===================== */
+.foot{background:var(--ink);color:rgba(243,241,228,.78);padding-block:52px 30px;font-size:14.5px}
+.foot__top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(243,241,228,.14)}
+.foot .brand{color:var(--cream);font-size:21px}
+.foot__nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot__nav a:hover{color:var(--cream)}
+.foot__bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:rgba(243,241,228,.55)}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1020px){
+  .dar,.team,.contact__grid{grid-template-columns:1fr}
+  .team__photo{order:-1;max-width:380px;margin-bottom:10px}
+  .cards,.svc{grid-template-columns:1fr 1fr}
+  .proc-grid{grid-template-columns:1fr 1fr}
+  .nav a{padding:26px 14px;font-size:14px}
+  .header-cta{display:none}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .site-header{position:absolute}
+  .site-header .wrap{min-height:70px}
+  .nav{
+    position:absolute;top:70px;left:0;right:0;background:rgba(24,30,24,.97);
+    flex-direction:column;align-items:stretch;display:none;border-bottom:1px solid rgba(243,241,228,.15);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:16px 26px;border-left:0;border-top:1px solid rgba(243,241,228,.1)}
+  .nav a[aria-current="page"]::before{display:none}
+  .nav a[aria-current="page"]{color:var(--gold)}
+  .burger{display:block}
+  .hero{padding-block:120px 70px;min-height:auto}
+  .hero__strip{font-size:11.5px;letter-spacing:.14em;gap:14px}
+  .cards,.svc,.bubbles,.proc-grid,.strip{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .card,form{padding:30px 24px}
+  .steps{padding-left:0}
+  .steps::before{display:none}
+  .step{padding-left:64px}
+  .step__n{left:0;width:46px;height:46px;font-size:15px}
+  .step__body::before{display:none}
+  .badge{width:100px;height:100px}
+  .badge b{font-size:24px}
+  .foot__top{flex-direction:column;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px}
+.contact :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Hero<i></i>Human</a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio" aria-current="page">Inicio</a>
+      <a href="#enfoque">Enfoque</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+      <a class="header-cta" href="#contacto">Conversemos</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero__bg" role="img" aria-label="Equipo de trabajo con las manos juntas en el centro"></div>
+  <div class="wrap">
+    <div class="hero__inner">
+      <span class="pill pill--dark">Lo que no se ve también se entrena</span>
+      <h1>Tu empresa crece. <em><u>¿Tu equipo crece con ella?</u></em></h1>
+      <p class="hero__lede">
+        Somos una consultora boutique. Entrenamos lo que no se ve en una organización —cómo piensa,
+        se vincula y decide un equipo— combinando inteligencia emocional, creativa y artificial.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--leaf" href="#contacto">Conversemos</a>
+        <a class="btn btn--ghost" href="#enfoque">Cómo trabajamos</a>
+      </div>
+    </div>
+    <div class="hero__strip">
+      <span><b>Emocional</b></span>
+      <span><b>Creativa</b></span>
+      <span><b>Artificial</b></span>
+    </div>
+  </div>
+  <div class="hero__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,64 C240,118 420,12 720,44 C980,72 1180,120 1440,70 L1440,120 L0,120 Z" fill="#F2EFE3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= ENFOQUE / 3i ================= -->
+<section class="section" id="enfoque">
+  <div class="wrap center">
+    <span class="pill">Enfoque</span>
+    <h2 class="h-lg">Tres inteligencias,<br>un mismo equipo</h2>
+    <p class="sub" style="margin-top:18px">
+      La exigencia sostenida pasa factura: se dispersa el foco, cuesta decidir y el desgaste aparece
+      en la trastienda del equipo, donde nadie mira. Trabajamos ahí.
+    </p>
+    <div class="cards">
+      <article class="card card--tint">
+        <span class="card__num">01</span>
+        <h3>Inteligencia emocional</h3>
+        <div class="card__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>Del counseling deportivo: para entender qué le está pasando al equipo, gestionar la tensión y devolverle claridad.</p>
+      </article>
+      <article class="card card--sand">
+        <span class="card__num">02</span>
+        <h3>Inteligencia creativa</h3>
+        <div class="card__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>Para salir del modo automático, destrabar procesos y construir acuerdos que se sostienen.</p>
+      </article>
+      <article class="card card--line">
+        <span class="card__num">03</span>
+        <h3>Inteligencia artificial</h3>
+        <div class="card__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>Para automatizar la carga operativa, liberar tiempo y devolverle aire a las personas.</p>
+      </article>
+    </div>
+    <p class="sub" style="margin-top:38px">
+      Y un hilo que las une: la confianza y la calidad de las conversaciones.
+      Sin eso, las otras tres no llegan a resultados.
+    </p>
+  </div>
+</section>
+
+<!-- ================= BANDA CITA ================= -->
+<section class="quote">
+  <div class="wrap">
+    <p>Un método con estructura, <em>no una conferencia motivacional</em>.</p>
+    <small>Acuerdos concretos que siguen vivos al día siguiente</small>
+  </div>
+</section>
+
+<!-- ================= MÉTODO D.A.R. ================= -->
+<section class="section">
+  <div class="wrap dar">
+    <div class="dar__head">
+      <h2>Cómo trabajamos</h2>
+      <p class="sub">El método D.A.R. Tres momentos. Un recorrido, no una charla.</p>
+      <p>
+        Primero definimos qué trabajar. Después, el formato. Una primera conversación para entender
+        el contexto, el desafío y lo que el equipo necesita lograr.
+      </p>
+      <div class="card-cta">
+        <h3>¿Empezamos?</h3>
+        <p>Una conversación para entender qué está pasando y qué conviene mover.</p>
+        <a class="btn btn--ink" href="#contacto">Conversemos</a>
+        <small>Te respondemos por WhatsApp</small>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step__n">1</div>
+        <div class="step__body">
+          <h4>Darse cuenta <span>Empatizar</span></h4>
+          <p>Escuchamos y observamos cómo se trabaja hoy. Construimos un diagnóstico compartido, no un informe que nadie lee.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__n">2</div>
+        <div class="step__body">
+          <h4>Ajustar <span>Idear</span></h4>
+          <p>Revisamos foco, decisiones y vínculos. Probamos otras formas de trabajar juntos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__n">3</div>
+        <div class="step__body">
+          <h4>Rendir <span>Materializar</span></h4>
+          <p>Convertimos lo trabajado en acuerdos y prácticas sostenibles. Compromisos que siguen vivos al día siguiente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="section" id="servicios" style="background:var(--tint)">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="pill pill--gold">Servicios</span>
+      <h2 class="h-lg">Primero definimos qué trabajar.<br>Después, el formato.</h2>
+      <p class="sub">Nada de soluciones enlatadas. Cada propuesta se diseña sobre el desafío real del equipo.</p>
+    </div>
+    <div class="svc">
+      <article class="svc-card" style="background:var(--paper)">
+        <h3>Diagnóstico inicial</h3>
+        <span class="when">Punto de partida</span>
+        <p>Conversamos y observamos en conjunto qué está pasando hoy en el equipo y en el liderazgo. De ahí sale la propuesta, no de un catálogo.</p>
+      </article>
+      <article class="svc-card" style="background:var(--sand)">
+        <h3>Experiencia Reset</h3>
+        <span class="when">Cuando hay que mover algo ya</span>
+        <p>Un encuentro breve e intenso para detener la inercia, abrir conversaciones nuevas y empezar a instalar el camino de mejora.</p>
+      </article>
+      <article class="svc-card" style="background:var(--paper)">
+        <h3>Talleres y team building</h3>
+        <span class="when">Cuando el problema tiene nombre</span>
+        <p>Encuentros sobre un tema puntual: decisiones, comunicación o vínculos, a partir de desafíos reales del equipo.</p>
+      </article>
+      <article class="svc-card" style="background:var(--sand)">
+        <h3>Programa de Fortalecimiento</h3>
+        <span class="when">Cuando el equipo tiene que poder solo</span>
+        <p>Cuatro encuentros con entregables para ganar autonomía, calidad de conversación y decisiones que no dependan de una sola persona.</p>
+      </article>
+      <article class="svc-card" style="background:var(--paper)">
+        <h3>Counseling estratégico</h3>
+        <span class="when">Para líderes y mandos medios</span>
+        <p>Encuentros individuales para pensar las decisiones que importan, gestionar la presión y afirmarse en el rol.</p>
+      </article>
+      <article class="svc-card" style="background:var(--sand)">
+        <h3>Mejora de procesos</h3>
+        <span class="when">Junto a Kaizen2B</span>
+        <p>Procesos y personas en el mismo movimiento: ordenamos la operación y preparamos a quien tiene que sostenerla.</p>
+        <a href="#procesos">Ver el detalle</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EQUIPO ================= -->
+<section class="section" id="equipo">
+  <div class="wrap team">
+    <div>
+      <div class="label">Equipo</div>
+      <h2>Dos recorridos,<br>una misma convicción</h2>
+      <p class="team__intro">
+        Venimos de mundos distintos —tecnología y diseño por un lado, counseling y deporte por el otro—
+        y nos encontramos en algo que vemos igual: el rendimiento de una empresa depende de cómo sus
+        personas piensan, se vinculan y deciden, incluso bajo presión.
+      </p>
+      <div class="person">
+        <h4>Romina Eppel</h4>
+        <span>Diseñadora industrial</span>
+        <p>Más de 20 años formando equipos de tecnología. Acompaña la adopción de inteligencia artificial de forma humana y creativa.</p>
+      </div>
+      <div class="person">
+        <h4>Hernán Yanco</h4>
+        <span>Counselor deportivo y abogado</span>
+        <p>Entrena lo que queda fuera del entrenamiento técnico: la mente, las emociones y la decisión consciente. Creó el método D.A.R.</p>
+      </div>
+      <div class="sign">Romina &amp; Hernán</div>
+    </div>
+    <div class="team__photo">
+      <img src="{{ABOUT}}" alt="Romina Eppel y Hernán Yanco en una oficina, junto a una ventana">
+      <div class="badge"><div><b>20+</b><span>años de recorrido</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIOS ================= -->
+<section class="section testi">
+  <div class="wrap center">
+    <span class="pill">Testimonios</span>
+    <h2 class="h-lg">Lo que dicen quienes<br>trabajaron con nosotros</h2>
+    <div class="bubbles">
+      <div class="bubble">
+        <div class="bubble__text">
+          «Nos tomamos un día para dedicárselo al equipo. Y me llevé un aprendizaje que quiero
+          recordarme seguido: dedicar tiempo a observarnos no es tiempo perdido. Es una inversión.»
+        </div>
+        <div class="who">
+          <div class="avatar" aria-hidden="true">S</div>
+          <div><b>Samantha</b><span>Socia, estudio de arquitectura</span></div>
+        </div>
+      </div>
+      <div class="bubble">
+        <div class="bubble__text">
+          «Trabajar sobre mis emociones en la cancha me permitió ver que soy capaz de hacer
+          lo que me propongo.»
+        </div>
+        <div class="who">
+          <div class="avatar" aria-hidden="true">A</div>
+          <div><b>Agustín</b><span>Jugador de fútbol</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEJORA DE PROCESOS ================= -->
+<section class="section" id="procesos">
+  <div class="wrap">
+    <div class="proc-head">
+      <div>
+        <span class="pill">Servicio · junto a Kaizen2B</span>
+        <h2>Procesos sólidos, equipos preparados</h2>
+        <p class="sub">Profesionalizar una empresa es mejorar sus procesos y preparar a su gente para sostenerlos.</p>
+      </div>
+      <a class="btn btn--pill" href="#contacto">Consultar por este servicio</a>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-item">
+        <b>01</b>
+        <h4>Diagnóstico integral</h4>
+        <p>Procesos y equipo, mirados juntos.</p>
+      </div>
+      <div class="proc-item">
+        <b>02</b>
+        <h4>Diseño de la solución</h4>
+        <p>El circuito nuevo y quién lo va a operar.</p>
+      </div>
+      <div class="proc-item">
+        <b>03</b>
+        <h4>Implementación y adopción</h4>
+        <p>El cambio ocurre, no se anuncia.</p>
+      </div>
+      <div class="proc-item">
+        <b>04</b>
+        <h4>Seguimiento y mejora</h4>
+        <p>En ciclos. El proceso sigue vivo después de la entrega.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="section contact" id="contacto">
+  <div class="wrap contact__grid">
+    <div>
+      <div class="label">Contacto</div>
+      <h2>Si querés que tu equipo rinda con perspectiva y energía, conversemos.</h2>
+      <p class="lede">Contanos en dos líneas qué está pasando en tu equipo. Te respondemos y, si hace falta, coordinamos una primera conversación.</p>
+      <div class="contact__actions">
+        <a class="btn btn--leaf" href="https://wa.me/{{WHATSAPP}}?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20Hero%20Human.%20Quer%C3%ADa%20consultar%20por%20un%20tema%20de%20equipo.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-6-5.2c-.4-.7-.9-1.6-.9-2.4 0-.8.4-1.5.9-1.8.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .6.4l.8 2c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 3.5 3c.3.1.5.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.9.9c.3.2.4.2.4.4 0 .1 0 .8-.2 1.3Z"/></svg>
+          Escribinos por WhatsApp
+        </a>
+        <a class="btn btn--ghost" href="mailto:{{EMAIL}}?subject=Consulta%20desde%20la%20web%20%E2%80%94%20Hero%20Human">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Mandanos un mail
+        </a>
+      </div>
+      <p class="contact__meta">
+        Respondemos por WhatsApp o por mail. Este formulario es una demostración de la maqueta:
+        todavía no está conectado a un destino real.
+      </p>
+    </div>
+
+    <form id="form" novalidate>
+      <h3>Contanos qué está pasando</h3>
+      <p class="hint">Cuanto más concreto, mejor podemos responder.</p>
+
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Cómo te llamás" autocomplete="name" required>
+        <p class="err">Necesitamos tu nombre para responderte.</p>
+      </div>
+      <div class="field">
+        <label for="empresa">Empresa</label>
+        <input id="empresa" name="empresa" type="text" placeholder="Dónde trabajás" autocomplete="organization" required>
+        <p class="err">Contanos en qué organización trabajás.</p>
+      </div>
+      <div class="field">
+        <label for="whatsapp">WhatsApp</label>
+        <input id="whatsapp" name="whatsapp" type="tel" placeholder="11 5555 5555" autocomplete="tel" required>
+        <p class="err">Revisá el número: tiene que tener entre 8 y 15 dígitos.</p>
+      </div>
+      <div class="field">
+        <label for="consulta">Consulta</label>
+        <textarea id="consulta" name="consulta" placeholder="Qué está pasando en tu equipo" required></textarea>
+        <p class="err">Escribí al menos una línea contando qué necesitás.</p>
+      </div>
+
+      <button class="btn btn--ink" type="submit">Enviar consulta</button>
+      <p class="legal">Usamos tus datos solo para responderte. No los compartimos con terceros.</p>
+      <p class="form-msg ok" id="ok">Listo. Recibimos tu consulta y te escribimos por WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FRANJA DE FOTOS ================= -->
+<div class="strip" aria-hidden="true">
+  <a href="#equipo"><img src="{{S1}}" alt=""></a>
+  <a href="#equipo"><img src="{{S2}}" alt=""></a>
+  <a href="#equipo"><img src="{{S3}}" alt=""></a>
+  <a href="#equipo"><img src="{{S4}}" alt=""></a>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <a class="brand" href="#inicio">Hero<i></i>Human</a>
+        <p style="margin:10px 0 0;font-size:14px">Consultora de equipos y liderazgo</p>
+      </div>
+      <nav class="foot__nav" aria-label="Pie">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#procesos">Mejora de procesos</a>
+      </nav>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Hero Human</span>
+      <span>Maqueta de referencia · datos de contacto pendientes</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // menú móvil
+  const burger = document.querySelector('.burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // validación del formulario (demostración, sin backend)
+  const form = document.getElementById('form');
+  const ok = document.getElementById('ok');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    ok.classList.remove('ok');
+    let firstBad = null;
+    form.querySelectorAll('.field').forEach(f => {
+      const input = f.querySelector('input,textarea');
+      let bad = !input.value.trim();
+      if (input.type === 'tel' && input.value.trim()) {
+        bad = !/^[0-9+()\s-]{8,20}$/.test(input.value) || input.value.replace(/\D/g,'').length < 8;
+      }
+      f.classList.toggle('invalid', bad);
+      if (bad && !firstBad) firstBad = input;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    ok.classList.add('ok');
+    form.reset();
+  });
+</script>
+</body>
+</html>
