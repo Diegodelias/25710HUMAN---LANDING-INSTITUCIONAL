@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2D372C" />
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232D372C'/%3E%3Ctext x='27' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23D0DCAA'%3EP%3C/text%3E%3Ccircle cx='49' cy='42' r='4.5' fill='%23C9A857'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%232D372C'/%3E%3Cpath d='M38 11H21A10 10 0 0 0 11 21V43A10 10 0 0 0 21 53H43A10 10 0 0 0 53 43V26' stroke='%23D0DCAA' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='15' r='3.6' fill='%23C9A857'/%3E%3Cpath d='M25.5 23V43.5M22.5 23H33.5C37.8 23 40.5 25.4 40.5 29C40.5 32.6 37.8 35 33.5 35H25.5M22.5 43.5H29' stroke='%23F3F1E4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <title>Posibilia — Equipos y liderazgo que rinden sin desgastarse</title>
   <meta name="description"
     content="Consultora boutique de equipos y liderazgo. Entrenamos las 3 inteligencias —emocional, creativa y artificial— para que tu equipo rinda sin desgastarse." />
@@ -17,11 +17,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" type="image/webp"
-    imagesrcset="/assets/optimized/hero-800.webp 800w, /assets/optimized/hero-1376.webp 1376w"
-    imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="/src/assets/images/hero_human_team_table_1796234245921.jpg" fetchpriority="high" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="/src/index.css" />
 </head>
@@ -29,6 +27,14 @@
 <body class="bg-paper font-sans text-base leading-[1.7] text-ink antialiased selection:bg-leaf selection:text-ink">
   <!-- Inline SVG Icon Sprite (replaces ~380KB Font Awesome CSS + 4 font files with 0 extra HTTP requests) -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="hidden">
+    <!-- Posibilia · Isotipo de umbral abierto (usa CSS vars --brand-frame, --brand-letter, --brand-spark) -->
+    <symbol id="brand-mark-posibilia" viewBox="0 0 40 44" fill="none">
+      <path d="M25 4H11A9 9 0 0 0 2 13V31A9 9 0 0 0 11 40H29A9 9 0 0 0 38 31V17"
+        stroke="var(--brand-frame, #D0DCAA)" stroke-width="1.55" stroke-linecap="round" />
+      <circle cx="34.5" cy="7.5" r="2.6" fill="var(--brand-spark, #C9A857)" />
+      <path d="M15.2 13.5V30.8M12.8 13.5H21.4C24.9 13.5 27.1 15.5 27.1 18.4C27.1 21.3 24.9 23.3 21.4 23.3H15.2M12.8 30.8H18"
+        stroke="var(--brand-letter, #F3F1E4)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
     <symbol id="icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 7h16M4 12h16M4 17h16" />
     </symbol>
@@ -92,14 +98,13 @@
       class="layout-container flex items-center justify-between gap-2 py-2.5 sm:gap-6 sm:py-3.5 md:grid md:grid-cols-[1fr_auto_1fr]">
       <!-- Zone 1: Brand -->
       <a href="#inicio" data-route-landing aria-label="Posibilia"
-        class="brand-lockup inline-flex min-h-[44px] items-center justify-self-start shrink-0 opacity-95 transition-opacity hover:opacity-100">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 48" width="205" height="39" fill="none" aria-hidden="true">
-          <rect x="2" y="6" width="36" height="36" rx="10" stroke="#D8E1A8" stroke-width="1.8"/>
-          <text x="20" y="31" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="23" font-style="italic" font-weight="600" fill="#D8E1A8">P</text>
-          <text x="50" y="32" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" letter-spacing="-0.3">
-            <tspan fill="#F4F4EC" font-weight="500">Posibil</tspan><tspan fill="#D8E1A8" font-style="italic" font-weight="500">ia</tspan>
-          </text>
+        class="brand-lockup group inline-flex min-h-[44px] items-center gap-2.5 justify-self-start shrink-0 sm:gap-3">
+        <svg class="brand-mark shrink-0" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
+          <use href="#brand-mark-posibilia" />
         </svg>
+        <span class="brand-wordmark font-display leading-none font-medium tracking-[-0.02em] text-cream transition-colors group-hover:text-cream">
+          Posibil<em class="font-normal italic text-leaf">ia</em>
+        </span>
       </a>
 
       <!-- Zone 2: Primary Navigation (4 links · Centered on Tablet md & Desktop lg) -->
@@ -152,14 +157,13 @@
       class="mobile-drawer-panel surface-dark surface-atmosphere-moss absolute top-0 right-0 bottom-0 flex w-[min(86vw,340px)] flex-col justify-between gap-8 overflow-y-auto border-l border-cream/12 bg-night px-6 py-6 text-cream sm:px-7">
       <div>
         <div class="flex items-center justify-between border-b border-cream/12 pb-4">
-          <span class="brand-lockup" aria-label="Posibilia">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 48" width="205" height="39" fill="none" aria-hidden="true">
-              <rect x="2" y="6" width="36" height="36" rx="10" stroke="#D8E1A8" stroke-width="1.8"/>
-              <text x="20" y="31" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="23" font-style="italic" font-weight="600" fill="#D8E1A8">P</text>
-              <text x="50" y="32" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" letter-spacing="-0.3">
-                <tspan fill="#F4F4EC" font-weight="500">Posibil</tspan><tspan fill="#D8E1A8" font-style="italic" font-weight="500">ia</tspan>
-              </text>
+          <span class="brand-lockup inline-flex items-center gap-2.5" aria-label="Posibilia">
+            <svg class="brand-mark shrink-0" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
+              <use href="#brand-mark-posibilia" />
             </svg>
+            <span class="brand-wordmark font-display leading-none font-medium tracking-[-0.02em] text-cream">
+              Posibil<em class="font-normal italic text-leaf">ia</em>
+            </span>
           </span>
           <button type="button" id="mobile-menu-close" aria-label="Cerrar menú"
             class="control-press inline-flex h-11 w-11 items-center justify-center rounded-sm border border-cream/40 text-cream transition-[scale,color,border-color] duration-150 ease-out hover:border-leaf hover:text-leaf enabled:active:scale-[0.96]">
@@ -239,9 +243,8 @@
       class="surface-dark hero-landscape-compact relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-night pt-26 pb-20 text-cream sm:pt-32 sm:pb-28 lg:pt-32 lg:pb-28">
       <!-- Editorial Background Photography with GSAP Parallax & Sculpted Directional Lighting -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden bg-night">
-        <img src="/assets/optimized/hero-1376.webp"
-          srcset="/assets/optimized/hero-800.webp 800w, /assets/optimized/hero-1376.webp 1376w"
-          sizes="100vw" width="1376" height="768"
+        <img src="/src/assets/images/hero_human_team_table_1796234245921.jpg"
+          width="1376" height="768"
           alt="Equipo conversando alrededor de una mesa de trabajo con luz natural" fetchpriority="high"
           decoding="async" referrerpolicy="no-referrer"
           class="parallax-bg hero-bg-img h-[124%] w-full -translate-y-[10%] object-cover object-[66%_35%] opacity-92 brightness-[0.95] contrast-[1.03] md:object-[60%_center] lg:object-center" />
@@ -280,45 +283,45 @@
 
         <!-- Architectural Frosted 3i Dock + Integrated Scroll Cue (Emocional · Creativa · Artificial) -->
         <div
-          class="hero-strip mt-9 overflow-hidden rounded-sm border border-cream/16 bg-night/68 backdrop-blur-md sm:mt-12 lg:mt-14 lg:flex lg:items-stretch">
-          <div class="grid flex-1 grid-cols-1 divide-y divide-cream/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          class="hero-strip mt-10 overflow-hidden rounded-sm border border-cream/15 bg-night/58 shadow-[0_24px_48px_-28px_rgba(12,18,12,0.7)] backdrop-blur-md sm:mt-12 lg:mt-14 lg:flex lg:items-stretch">
+          <div class="grid flex-1 grid-cols-1 divide-y divide-cream/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <a href="#enfoque" data-nav-link-scroll="enfoque"
-              class="hero-strip-item hero-dock-cell group flex min-h-[64px] items-baseline gap-3.5 px-5 py-4 sm:px-6 sm:py-5">
+              class="hero-strip-item hero-dock-cell group relative flex min-h-[72px] items-start gap-3.5 px-5 py-4.5 transition-colors hover:bg-cream/[0.04] sm:px-6 sm:py-5">
               <span
-                class="font-display num-tabular text-xl leading-none font-normal text-gold transition-colors group-hover:text-leaf">01</span>
+                class="font-display num-tabular mt-0.5 text-lg leading-none font-normal text-gold transition-colors group-hover:text-leaf">01</span>
               <div>
-                <p class="text-base font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
+                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
                   Emocional</p>
-                <p class="mt-0.5 text-sm leading-[1.45] text-cream/78">Claridad y gestión de la tensión</p>
+                <p class="mt-1 text-sm leading-[1.45] text-cream/74">Claridad y gestión de la tensión</p>
               </div>
             </a>
 
             <a href="#enfoque" data-nav-link-scroll="enfoque"
-              class="hero-strip-item hero-dock-cell group flex min-h-[64px] items-baseline gap-3.5 px-5 py-4 sm:px-6 sm:py-5">
+              class="hero-strip-item hero-dock-cell group relative flex min-h-[72px] items-start gap-3.5 px-5 py-4.5 transition-colors hover:bg-cream/[0.04] sm:px-6 sm:py-5">
               <span
-                class="font-display num-tabular text-xl leading-none font-normal text-gold transition-colors group-hover:text-leaf">02</span>
+                class="font-display num-tabular mt-0.5 text-lg leading-none font-normal text-gold transition-colors group-hover:text-leaf">02</span>
               <div>
-                <p class="text-base font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
+                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
                   Creativa</p>
-                <p class="mt-0.5 text-sm leading-[1.45] text-cream/78">Acuerdos nuevos fuera del modo automático</p>
+                <p class="mt-1 text-sm leading-[1.45] text-cream/74">Acuerdos nuevos fuera del modo automático</p>
               </div>
             </a>
 
             <a href="#enfoque" data-nav-link-scroll="enfoque"
-              class="hero-strip-item hero-dock-cell group flex min-h-[64px] items-baseline gap-3.5 px-5 py-4 sm:px-6 sm:py-5">
+              class="hero-strip-item hero-dock-cell group relative flex min-h-[72px] items-start gap-3.5 px-5 py-4.5 transition-colors hover:bg-cream/[0.04] sm:px-6 sm:py-5">
               <span
-                class="font-display num-tabular text-xl leading-none font-normal text-gold transition-colors group-hover:text-leaf">03</span>
+                class="font-display num-tabular mt-0.5 text-lg leading-none font-normal text-gold transition-colors group-hover:text-leaf">03</span>
               <div>
-                <p class="text-base font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
+                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
                   Artificial</p>
-                <p class="mt-0.5 text-sm leading-[1.45] text-cream/78">Automatización que devuelve aire al equipo</p>
+                <p class="mt-1 text-sm leading-[1.45] text-cream/74">Automatización que devuelve aire al equipo</p>
               </div>
             </a>
           </div>
 
-          <div class="hero-scroll-cue hidden shrink-0 border-l border-cream/12 lg:flex">
-            <a href="#enfoque" data-nav-link-scroll="enfoque"
-              class="hero-dock-cell group inline-flex items-center gap-2.5 ps-6 pe-5.5 text-cream/82 transition-colors hover:text-leaf">
+          <div class="hero-scroll-cue hidden shrink-0 border-l border-cream/10 lg:flex">
+            <a href="#bienvenida" data-nav-link-scroll="bienvenida"
+              class="hero-dock-cell group inline-flex items-center gap-2.5 ps-6 pe-5.5 text-cream/80 transition-colors hover:bg-cream/[0.04] hover:text-leaf">
               <span class="type-label">Recorrido</span>
               <svg class="icon-svg text-[1em] text-gold transition-colors group-hover:text-leaf motion-safe:transition-[transform,color] motion-safe:group-hover:translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-arrow-down" /></svg>
             </a>
@@ -346,7 +349,7 @@
           </svg>
         </div>
 
-        <!-- Layer 3 · Solid Paper Foreground Wave (blends seamlessly into #enfoque) -->
+        <!-- Layer 3 · Solid Paper Foreground Wave (blends seamlessly into #bienvenida) -->
         <svg viewBox="0 0 2880 96" fill="none" preserveAspectRatio="none"
           class="hero-wave-track hero-horizon-front absolute inset-y-0 left-0 h-full">
           <path d="M0 96 V66 C180 42 540 42 720 66 S1260 90 1440 66 C1620 42 1980 42 2160 66 S2700 90 2880 66 V96 Z"
@@ -355,41 +358,52 @@
       </div>
     </section>
 
-    <!-- Bienvenida · placa de recepción (masa visual del sistema, mismo copy) -->
+    <!-- Bienvenida · origen del nombre Posibilia (colofón editorial limpio) -->
     <section id="bienvenida" data-section-animate aria-labelledby="bienvenida-title"
-      class="section-space-lg relative border-b border-line/60 bg-paper">
+      class="relative border-b border-line/60 bg-paper py-14 sm:py-16 lg:py-20">
       <div class="layout-container">
-        <div data-anim="fade-up"
-          class="surface-dark surface-atmosphere-moss relative overflow-hidden rounded-sm border border-leaf/15 bg-moss px-6 py-12 text-cream sm:px-10 sm:py-14 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-14 lg:py-16">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <!-- Columna izquierda: El nombre + Emblema vectorial animado + Wordmark -->
           <div class="lg:col-span-5">
-            <div class="brand-lockup" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 48" width="205" height="39" fill="none" class="h-10 w-auto sm:h-11">
-                <rect x="2" y="6" width="36" height="36" rx="10" stroke="#D8E1A8" stroke-width="1.8"/>
-                <text x="20" y="31" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="23" font-style="italic" font-weight="600" fill="#D8E1A8">P</text>
-                <text x="50" y="32" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" letter-spacing="-0.3">
-                  <tspan fill="#F4F4EC" font-weight="500">Posibil</tspan><tspan fill="#D8E1A8" font-style="italic" font-weight="500">ia</tspan>
-                </text>
+            <p data-bienvenida-reveal class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-bienvenida-rule
+                class="inline-block h-px w-7 origin-left bg-gold-ink/65" aria-hidden="true"></span>
+              <span>El nombre</span>
+            </p>
+
+            <div class="mt-5 flex items-center gap-4 sm:mt-6 sm:gap-5">
+              <svg class="brand-mark-light h-12 w-auto shrink-0 sm:h-14" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
+                <path data-bienvenida-frame
+                  d="M25 4H11A9 9 0 0 0 2 13V31A9 9 0 0 0 11 40H29A9 9 0 0 0 38 31V17"
+                  stroke="var(--brand-frame, #344333)" stroke-width="1.55" stroke-linecap="round" />
+                <circle data-bienvenida-spark
+                  cx="34.5" cy="7.5" r="2.6" fill="var(--brand-spark, #715B24)" />
+                <path data-bienvenida-letter
+                  d="M15.2 13.5V30.8M12.8 13.5H21.4C24.9 13.5 27.1 15.5 27.1 18.4C27.1 21.3 24.9 23.3 21.4 23.3H15.2M12.8 30.8H18"
+                  stroke="var(--brand-letter, #252E24)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
+
+              <h2 id="bienvenida-title" data-bienvenida-reveal
+                class="font-display text-[clamp(2.2rem,3.8vw,3.15rem)] leading-none font-normal tracking-[-0.025em] text-ink">
+                Posibil<em class="font-normal italic text-gold-ink">ia</em>
+              </h2>
             </div>
-            <h2 id="bienvenida-title" class="type-section mt-7 text-cream sm:mt-8">
-              Somos Posibil<em class="font-normal italic text-leaf">ia</em>
-            </h2>
           </div>
 
-          <div class="mt-8 border-t border-cream/15 pt-8 lg:col-span-7 lg:mt-0 lg:border-t-0 lg:pt-1 lg:pl-4">
-            <p class="type-statement-lg max-w-[34ch] text-cream">
-              Del latín <em class="font-normal italic text-leaf">«cosas posibles»</em>.
-              Con sabor al sí, a posibilidades y apertura.
+          <!-- Columna derecha: Origen etimológico exacto -->
+          <div class="relative border-t border-line/70 pt-7 lg:col-span-7 lg:border-t-0 lg:py-2 lg:pl-12">
+            <!-- Scrubbed vertical hairline divider on desktop -->
+            <div aria-hidden="true" class="pointer-events-none absolute top-0 bottom-0 left-0 hidden w-px bg-line/35 lg:block">
+              <div id="bienvenida-divider-progress" class="h-full w-full origin-top bg-gold-ink/70"></div>
+            </div>
+
+            <p data-bienvenida-statement
+              class="font-display text-[clamp(1.55rem,2.75vw,2.35rem)] leading-[1.3] font-normal tracking-[-0.018em] max-w-[32ch] text-ink">
+              Del latín <em class="font-normal italic text-moss">«cosas posibles»</em>.
+              <span class="mt-1.5 block sm:mt-2">
+                Con sabor al <span class="relative inline-block font-medium tracking-[0.02em] text-gold-ink">SÍ<span data-bienvenida-si-underline aria-hidden="true" class="pointer-events-none absolute right-0 -bottom-0.5 left-0 h-[1.5px] origin-left bg-gold/85"></span></span>, de posibilidades y apertura.
+              </span>
             </p>
-            <p class="type-lede mt-6 max-w-[46ch] text-cream/82 sm:mt-7">
-              Entrenamos cómo piensa, se vincula y decide un equipo, combinando inteligencia emocional, creativa y
-              artificial.
-            </p>
-            <a href="#enfoque" data-nav-link-scroll="enfoque"
-              class="btn-slide btn-slide-leaf type-cta mt-8 inline-flex min-h-[48px] rounded-sm ps-7 pe-6.5 py-3.5 sm:mt-9">
-              <span>Cómo trabajamos</span>
-              <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-            </a>
           </div>
         </div>
       </div>
@@ -407,15 +421,15 @@
               <span>Enfoque</span>
             </p>
             <h2 data-anim="fade-up" data-delay="0.15" class="type-section mt-3 text-ink">
-              Tres inteligencias, un mismo equipo
+              Fórmula de las <span class="whitespace-nowrap">3i <em class="font-normal italic text-moss">+ iV</em></span>
             </h2>
           </div>
 
           <div class="lg:col-span-6 lg:pl-6">
             <p data-anim="fade-up" data-delay="0.3" class="type-lede text-muted">
-              La exigencia sostenida pasa factura: se dispersa el foco, cuesta decidir y el desgaste aparece en la
-              trastienda del equipo, donde nadie mira. Trabajamos ahí, antes de que esa fatiga se convierta en renuncia
-              o en resultados que no llegan.
+              Detrás de cada resultado hay personas que sostienen, deciden y se desgastan. Hay una diferencia entre
+              sostener el ritmo estratégico de una organización y operar en modo supervivencia. Trabajamos para que
+              puedan elegir lo primero.
             </p>
           </div>
         </div>
@@ -435,8 +449,7 @@
                 Inteligencia emocional
               </h3>
               <p class="type-body mt-3.5 text-muted">
-                Del counseling deportivo: para entender qué le está pasando al equipo, gestionar la tensión y devolverle
-                claridad.
+                Para diagnosticar lo invisible del equipo, gestionar la emocionalidad y devolverle claridad.
               </p>
             </div>
             <div class="type-label mt-8 flex items-center gap-3 border-t border-line/60 pt-4 text-moss">
@@ -505,9 +518,9 @@
             <span data-anim="line-draw" data-delay="0.1"
               class="inline-block h-px w-8 bg-gold-ink/55 origin-left sm:w-12" aria-hidden="true"></span>
           </div>
-          <p class="type-statement mx-auto mt-5 max-w-[42ch] text-ink">
-            Y un hilo que las une: <em class="font-medium italic text-moss">la confianza y la calidad de las
-              conversaciones.</em> Sin eso, las otras tres no llegan a resultados.
+          <p class="type-statement mx-auto mt-5 max-w-[46ch] text-ink">
+            Y un hilo que las une, <em class="font-medium italic text-moss">la inteligencia vincular</em>: la confianza
+            y la calidad de las conversaciones. Sin eso, las otras tres no llegan a resultados.
           </p>
         </div>
       </div>
@@ -1039,42 +1052,32 @@
             class="portrait-card card-editorial founder-card-romina group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-paper shadow-[0_24px_52px_-36px_rgba(37,46,36,0.26)]">
             <!-- Warm Atelier Portrait Stage -->
             <div
-              class="founder-stage-romina border-b border-line/75 px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 lg:px-9 lg:pt-8 lg:pb-9">
+              class="founder-stage-romina border-b border-line/75 px-6 pt-6 pb-6 sm:px-8 sm:pt-7 sm:pb-7 lg:px-9 lg:pt-8 lg:pb-8">
               <!-- Top Hairline Meta Row -->
-              <div class="flex items-baseline justify-between gap-4 border-b border-line/60 pb-5">
-                <div class="flex items-baseline gap-3">
-                  <span
-                    class="font-display num-tabular text-[2.25rem] leading-none font-normal text-gold-ink transition-colors group-hover:text-ink">01</span>
-                  <span class="type-label text-gold-ink">Tecnología y diseño</span>
-                </div>
-                <span class="hidden text-[0.8125rem] font-medium text-olive-ink sm:inline">+20&nbsp;años en tech</span>
+              <div class="flex items-baseline gap-3 border-b border-line/60 pb-4.5">
+                <span
+                  class="font-display num-tabular text-[2.15rem] leading-none font-normal text-gold-ink transition-colors group-hover:text-ink">01</span>
+                <span class="type-label text-gold-ink">Tecnología y diseño</span>
               </div>
 
-              <!-- Editorial Portrait + Identity Lockup -->
-              <div
-                class="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6 md:flex-col md:items-start md:gap-5 lg:flex-row lg:items-center lg:gap-7">
+              <!-- Editorial Portrait + Name Only -->
+              <div class="mt-6 flex items-center gap-5 sm:gap-6">
                 <div data-portrait-zoom
-                  class="w-28 shrink-0 rounded-full bg-paper p-1.5 ring-1 ring-line/90 sm:w-32 lg:w-36">
+                  class="w-24 shrink-0 rounded-full bg-paper p-1.5 ring-1 ring-line/90 sm:w-28">
                   <div
                     class="aspect-square w-full overflow-hidden rounded-full bg-tint outline outline-1 -outline-offset-1 outline-ink/10">
-                    <img src="/assets/optimized/romina-eppel-480.webp" width="480" height="320"
-                      alt="Romina Eppel, diseñadora industrial"
+                    <img src="/assets/aistudio/flyer-007_8391699a.png" width="480" height="320"
+                      alt="Romina Eppel"
                       loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       class="portrait-img portrait-reveal h-full w-full object-cover object-[50%_18%]" />
                   </div>
                 </div>
 
                 <div class="min-w-0">
-                  <h3 data-founder-line class="type-founder-name text-ink">
+                  <h3 data-founder-line class="font-display text-[clamp(1.7rem,2.3vw,2.2rem)] leading-[1.12] font-normal tracking-[-0.02em] text-ink">
                     Romina Eppel
                   </h3>
-                  <p data-founder-line class="type-label mt-1.5 text-gold-ink">
-                    Diseñadora industrial
-                  </p>
-                  <div data-founder-rule class="step-rule mt-4 h-px w-12 bg-gold-ink/55" aria-hidden="true"></div>
-                  <p data-founder-line class="mt-3.5 text-sm leading-snug text-olive-ink">
-                    Tecnología · Diseño · Adopción de IA
-                  </p>
+                  <div data-founder-rule class="step-rule mt-3 h-px w-12 bg-gold-ink/55" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -1083,13 +1086,12 @@
             <div class="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 lg:px-9 lg:pb-9">
               <div class="space-y-4">
                 <p data-founder-line class="type-body text-ink/90">
-                  Más de 20&nbsp;años formando y acompañando equipos de tecnología. Empecé liderando una empresa de
-                  software y ahí aprendí que los problemas complejos no se resuelven con una sola mirada.
+                  Más de 20&nbsp;años acompañando equipos de tecnología, aplicando una mirada proyectual en los procesos
+                  de cambio de las personas y organizaciones.
                 </p>
                 <p data-founder-line class="type-body text-muted">
-                  Hoy trabajo en la intersección entre tecnología, diseño y negocio, activando lo que ninguna máquina
-                  reemplaza: la inteligencia creativa de las personas. Acompaño la adopción de inteligencia artificial
-                  de forma humana.
+                  Facilitadora en la adopción humana de tecnología. Entrenadora de Inteligencia Creativa para el
+                  desarrollo de líderes y equipos. Docente de formación complementaria en ámbito educativo.
                 </p>
               </div>
 
@@ -1116,28 +1118,23 @@
             class="portrait-card card-editorial group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-paper shadow-[0_24px_52px_-36px_rgba(37,46,36,0.26)]">
             <!-- Botanical Sage Atelier Portrait Stage -->
             <div
-              class="founder-stage-hernan border-b border-line/75 px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 lg:px-9 lg:pt-8 lg:pb-9">
+              class="founder-stage-hernan border-b border-line/75 px-6 pt-6 pb-6 sm:px-8 sm:pt-7 sm:pb-7 lg:px-9 lg:pt-8 lg:pb-8">
               <!-- Top Hairline Meta Row -->
-              <div class="flex items-baseline justify-between gap-4 border-b border-line/60 pb-5">
-                <div class="flex items-baseline gap-3">
-                  <span
-                    class="font-display num-tabular text-[2.25rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">02</span>
-                  <span class="type-label text-moss">Counseling y deporte</span>
-                </div>
-                <span class="hidden text-[0.8125rem] font-medium text-olive-ink sm:inline">Creador del método
-                  D.A.R.</span>
+              <div class="flex items-baseline gap-3 border-b border-line/60 pb-4.5">
+                <span
+                  class="font-display num-tabular text-[2.15rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">02</span>
+                <span class="type-label text-moss">Counseling y deporte</span>
               </div>
 
-              <!-- Editorial Portrait + Identity Lockup -->
-              <div
-                class="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6 md:flex-col md:items-start md:gap-5 lg:flex-row lg:items-center lg:gap-7">
+              <!-- Editorial Portrait + Name Only -->
+              <div class="mt-6 flex items-center gap-5 sm:gap-6">
                 <div data-portrait-zoom
-                  class="w-28 shrink-0 rounded-full bg-paper p-1.5 ring-1 ring-line/90 sm:w-32 lg:w-36">
+                  class="w-24 shrink-0 rounded-full bg-paper p-1.5 ring-1 ring-line/90 sm:w-28">
                   <div
                     class="aspect-square w-full overflow-hidden rounded-full bg-moss outline outline-1 -outline-offset-1 outline-ink/10">
                     <div class="h-full w-full scale-[1.08]">
-                      <img src="/assets/optimized/hernan-yanco-290.webp" width="290" height="294"
-                        alt="Hernán Yanco, counselor deportivo y abogado" loading="lazy" decoding="async"
+                      <img src="/assets/aistudio/flyer-008_f0a95633.png" width="290" height="294"
+                        alt="Hernán Yanco" loading="lazy" decoding="async"
                         referrerpolicy="no-referrer"
                         class="portrait-img portrait-reveal h-full w-full object-cover object-center" />
                     </div>
@@ -1145,16 +1142,10 @@
                 </div>
 
                 <div class="min-w-0">
-                  <h3 data-founder-line class="type-founder-name text-ink">
+                  <h3 data-founder-line class="font-display text-[clamp(1.7rem,2.3vw,2.2rem)] leading-[1.12] font-normal tracking-[-0.02em] text-ink">
                     Hernán Yanco
                   </h3>
-                  <p data-founder-line class="type-label mt-1.5 text-gold-ink">
-                    Counselor deportivo y abogado
-                  </p>
-                  <div data-founder-rule class="step-rule mt-4 h-px w-12 bg-moss/55" aria-hidden="true"></div>
-                  <p data-founder-line class="mt-3.5 text-sm leading-snug text-olive-ink">
-                    Counseling deportivo · Liderazgo · Método D.A.R.
-                  </p>
+                  <div data-founder-rule class="step-rule mt-3 h-px w-12 bg-moss/55" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -1167,8 +1158,9 @@
                   mismo: acompañar cómo las personas piensan, sienten y deciden.
                 </p>
                 <p data-founder-line class="type-body text-muted">
-                  Hoy trabajo con deportistas, equipos y organizaciones entrenando lo que queda fuera del entrenamiento
-                  técnico: la mente, las emociones y la decisión consciente. Creé el método D.A.R. para eso.
+                  Especialista en rendimiento emocional. Procesos Invisibles y La Trastienda del Deporte aplicado en
+                  Organizaciones. Creador del Método DAR para la autorregulación y toma de decisiones en equipos de alta
+                  exigencia.
                 </p>
               </div>
 
@@ -1199,14 +1191,13 @@
             <span>Una misma convicción</span>
             <span class="inline-block h-px w-8 bg-gold/45 sm:w-12" aria-hidden="true"></span>
           </div>
-          <p data-sub-item class="type-statement mx-auto mt-5 max-w-[42ch] italic text-cream">
-            «No cambiamos quiénes son. Volvemos a conectar con lo que ya está ahí y quedó tapado por la presión.»
-          </p>
+          <blockquote data-sub-item class="type-statement mx-auto mt-5 max-w-[44ch] italic text-cream">
+            «La felicidad de las personas depende de tres cosas: de la voluntad, de las ideas y del uso que se les da a
+            ellas.»
+          </blockquote>
           <div data-sub-item
             class="type-label mt-6 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-leaf">
-            <span>Romina Eppel</span>
-            <span class="h-1 w-1 rounded-full bg-gold" aria-hidden="true"></span>
-            <span>Hernán Yanco</span>
+            <cite class="not-italic">Epicteto</cite>
           </div>
         </div>
       </div>
@@ -1309,9 +1300,8 @@
                   <button type="button" data-deck-card="0"
                     aria-label="Ver testimonio de Samantha, estudio de arquitectura"
                     class="testimonial-swipe-surface group absolute inset-0 z-40 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_28px_56px_-22px_rgba(14,19,14,0.68)] cursor-pointer">
-                    <img src="/assets/optimized/testimonial-samantha-960.webp"
-                      srcset="/assets/optimized/testimonial-samantha-600.webp 600w, /assets/optimized/testimonial-samantha-960.webp 960w"
-                      sizes="(max-width: 640px) 92vw, 460px" width="960" height="716"
+                    <img src="/src/assets/images/testimonial_portrait_samantha_1796238100250.jpg"
+                      width="960" height="716"
                       alt="Retrato de Samantha, socia de estudio de arquitectura, en su mesa de trabajo con luz natural"
                       loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       class="h-full w-full object-cover object-[50%_22%] outline outline-1 -outline-offset-1 outline-white/10" />
@@ -1335,9 +1325,8 @@
                   <!-- Deck Card 02 · Agustín -->
                   <button type="button" data-deck-card="1" aria-label="Ver testimonio de Agustín, jugador de fútbol"
                     class="testimonial-swipe-surface group absolute inset-0 z-30 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.56)] cursor-pointer">
-                    <img src="/assets/optimized/testimonial-agustin-960.webp"
-                      srcset="/assets/optimized/testimonial-agustin-600.webp 600w, /assets/optimized/testimonial-agustin-960.webp 960w"
-                      sizes="(max-width: 640px) 92vw, 460px" width="960" height="716"
+                    <img src="/src/assets/images/testimonial_portrait_agustin_1796238102910.jpg"
+                      width="960" height="716"
                       alt="Retrato de Agustín, jugador de fútbol, en una cancha de césped natural al atardecer"
                       loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       class="h-full w-full object-cover object-[50%_20%] outline outline-1 -outline-offset-1 outline-white/10" />
@@ -1361,9 +1350,8 @@
                   <!-- Deck Card 03 · Martín -->
                   <button type="button" data-deck-card="2" aria-label="Ver testimonio de Martín, gerente de operaciones"
                     class="testimonial-swipe-surface group absolute inset-0 z-20 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.48)] cursor-pointer">
-                    <img src="/assets/optimized/testimonial-martin-960.webp"
-                      srcset="/assets/optimized/testimonial-martin-600.webp 600w, /assets/optimized/testimonial-martin-960.webp 960w"
-                      sizes="(max-width: 640px) 92vw, 460px" width="960" height="716"
+                    <img src="/src/assets/images/testimonial_portrait_martin_1796238248463.jpg"
+                      width="960" height="716"
                       alt="Retrato de Martín, gerente de operaciones en una empresa industrial, junto a ventanales con luz natural"
                       loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       class="h-full w-full object-cover object-[50%_20%] outline outline-1 -outline-offset-1 outline-white/10" />
@@ -1387,9 +1375,8 @@
                   <!-- Deck Card 04 · Lucía -->
                   <button type="button" data-deck-card="3" aria-label="Ver testimonio de Lucía, directora de personas"
                     class="testimonial-swipe-surface group absolute inset-0 z-10 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.44)] cursor-pointer">
-                    <img src="/assets/optimized/testimonial-lucia-960.webp"
-                      srcset="/assets/optimized/testimonial-lucia-600.webp 600w, /assets/optimized/testimonial-lucia-960.webp 960w"
-                      sizes="(max-width: 640px) 92vw, 460px" width="960" height="716"
+                    <img src="/src/assets/images/testimonial_portrait_lucia_1796238248620.jpg"
+                      width="960" height="716"
                       alt="Retrato de Lucía, directora de personas en una compañía de tecnología, en su oficina luminosa"
                       loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       class="h-full w-full object-cover object-[50%_22%] outline outline-1 -outline-offset-1 outline-white/10" />
@@ -1609,7 +1596,7 @@
               <span>Contacto</span>
             </p>
             <h2 data-anim="fade-up" data-delay="0.14" class="type-section mt-3 text-cream">
-              Si querés que tu equipo rinda con <em class="font-normal italic text-leaf">perspectiva y energía,</em> conversemos.
+              Si querés que tu equipo entrene para rendir con <em class="font-normal italic text-leaf">perspectiva y energía,</em> conversemos.
             </h2>
             <p data-anim="fade-up" data-delay="0.28" class="type-lede mt-5 text-cream/88">
               Contanos en dos líneas qué está pasando en tu equipo. Te respondemos y coordinamos una primera
@@ -1797,28 +1784,6 @@
       </div>
     </section>
 
-    <!-- CIERRE DE PÁGINA · EDITORIAL PARALLAX BAND -->
-    <section data-section-animate
-      class="surface-dark section-space-xl relative overflow-hidden border-t border-cream/10 bg-night text-cream">
-      <div class="pointer-events-none absolute inset-0 overflow-hidden bg-night">
-        <img src="/assets/optimized/closing-1376.webp"
-          srcset="/assets/optimized/closing-800.webp 800w, /assets/optimized/closing-1376.webp 1376w"
-          sizes="100vw" width="1376" height="768"
-          alt="Manos de un equipo juntas alrededor de una mesa de trabajo con luz cálida" loading="lazy"
-          decoding="async" referrerpolicy="no-referrer"
-          class="parallax-bg closing-bg-img h-[126%] w-full -translate-y-[13%] object-cover object-center opacity-40" />
-        <div class="absolute inset-0" style="
-              background: linear-gradient(180deg, rgba(45, 55, 44, 0.88) 0%, rgba(37, 46, 36, 0.72) 50%, rgba(37, 46, 36, 0.94) 100%);
-            "></div>
-      </div>
-
-      <div class="relative z-10 mx-auto max-w-[920px] px-5 text-center sm:px-8">
-        <p data-anim="quote-rise" data-delay="0.08" class="type-statement-lg mx-auto max-w-[36ch] text-cream">
-          Los equipos más sólidos no son los que operan al límite. Son los que construyen la fortaleza para sostenerse
-          desde adentro.
-        </p>
-      </div>
-    </section>
   </main>
 
   <!-- ================================================================
@@ -2299,227 +2264,99 @@
     <!-- Luminous top architectural accent rule -->
     <div
       aria-hidden="true"
-      class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-gold/55 to-transparent"
+      class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-gold/45 to-transparent"
     ></div>
 
-    <div class="layout-container footer-safe relative z-10 pt-14 sm:pt-16 lg:pt-20">
-      <!-- Top Editorial Signature & Invitation Band -->
-      <div class="flex flex-col items-center gap-7 border-b border-cream/12 pb-11 text-center sm:pb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-14 lg:text-left">
-        <div class="flex flex-col items-center lg:items-start">
+    <div class="layout-container footer-safe relative z-10 pt-11 pb-8 sm:pt-12 sm:pb-9 lg:pt-14">
+      <div class="grid grid-cols-1 gap-9 text-center sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:text-left lg:grid-cols-12 lg:items-start lg:gap-0">
+        <!-- Columna 1 · Marca y ubicación -->
+        <div class="flex flex-col items-center sm:col-span-2 sm:items-start lg:col-span-4 lg:pr-10">
           <a
             href="#inicio"
             data-route-landing
-            class="brand-lockup brand-lockup-footer inline-block opacity-95 transition-opacity hover:opacity-100"
+            class="brand-lockup brand-lockup-footer group inline-flex items-center gap-3"
             aria-label="Posibilia"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 48" width="205" height="39" fill="none" aria-hidden="true">
-              <rect x="2" y="6" width="36" height="36" rx="10" stroke="#D8E1A8" stroke-width="1.8"/>
-              <text x="20" y="31" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="23" font-style="italic" font-weight="600" fill="#D8E1A8">P</text>
-              <text x="50" y="32" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" letter-spacing="-0.3">
-                <tspan fill="#F4F4EC" font-weight="500">Posibil</tspan><tspan fill="#D8E1A8" font-style="italic" font-weight="500">ia</tspan>
-              </text>
+            <svg class="brand-mark shrink-0" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
+              <use href="#brand-mark-posibilia" />
             </svg>
+            <span class="brand-wordmark font-display leading-none font-medium tracking-[-0.02em] text-cream">
+              Posibil<em class="font-normal italic text-leaf">ia</em>
+            </span>
           </a>
-          <p class="type-label mt-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-gold lg:justify-start">
-            <span>Emocional</span>
-            <span class="h-1 w-1 rounded-full bg-gold/60" aria-hidden="true"></span>
-            <span>Creativa</span>
-            <span class="h-1 w-1 rounded-full bg-gold/60" aria-hidden="true"></span>
-            <span>Artificial</span>
+
+          <p class="mt-4 inline-flex items-center gap-2 text-sm text-cream/72">
+            <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false"><use href="#icon-location-dot" /></svg>
+            <span>Buenos Aires · Presencial y remoto</span>
           </p>
         </div>
 
-        <div class="flex flex-col items-center gap-5 lg:flex-row lg:items-center lg:gap-8">
-          <p class="font-display max-w-[32ch] text-xl leading-snug italic text-cream/90 sm:text-[1.35rem] lg:text-right">
-            «El talento ya está en el equipo. Entrenamos lo que lo sostiene.»
-          </p>
-          <a
-            href="#contacto"
-            data-go-contact
-            class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full shrink-0 justify-center rounded-sm ps-7 pe-6.5 py-4 sm:w-auto"
-          >
-            <span>Iniciar una conversación</span>
-            <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Architectural 4-Column Directory -->
-      <div class="grid grid-cols-1 gap-10 pt-11 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:pt-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 lg:pt-14">
-        <!-- Column 1 · Estudio & Contacto directo -->
-        <div class="flex flex-col items-center text-center sm:col-span-2 sm:items-start sm:text-left lg:col-span-1">
-          <p class="type-label flex items-center gap-2.5 text-gold">
+        <!-- Columna 2 · Contacto directo -->
+        <div class="flex flex-col items-center sm:items-start lg:col-span-4 lg:border-l lg:border-cream/12 lg:px-10">
+          <p class="type-label inline-flex items-center gap-2.5 text-gold">
             <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
-            <span>Estudio</span>
+            <span>Contacto</span>
           </p>
 
-          <p class="mt-4 max-w-[44ch] text-sm leading-[1.74] text-cream/78 lg:mt-5">
-            Consultora boutique de equipos y liderazgo. Entrenamos cómo piensa, se vincula y decide una organización combinando inteligencia emocional, creativa y artificial.
-          </p>
-
-          <div class="mt-5 flex flex-col items-center gap-2 text-sm sm:items-start">
-            <p class="inline-flex items-center gap-2.5 text-cream/72">
-              <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false"><use href="#icon-location-dot" /></svg>
-              <span>Buenos Aires, Argentina · Presencial y remoto</span>
-            </p>
+          <div class="mt-4 flex flex-col items-center gap-2.5 text-sm sm:items-start">
             <a
               href="mailto:hola@herohuman.com.ar"
-              class="footer-link inline-flex min-h-[44px] w-fit items-center gap-2.5 py-1 text-leaf transition-colors hover:text-gold sm:min-h-[36px] lg:min-h-0"
+              class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-leaf transition-colors hover:text-gold sm:min-h-0"
             >
               <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false"><use href="#icon-envelope" /></svg>
               <span>hola@herohuman.com.ar</span>
             </a>
+
+            <a
+              href="https://wa.me/5491100000000?text=Hola%20Posibilia%2C%20les%20escribo%20desde%20la%20web.%20Quiero%20conversar%20sobre%20un%20equipo."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-cream/82 transition-colors hover:text-leaf sm:min-h-0"
+            >
+              <svg class="icon-svg text-xs text-leaf/85" aria-hidden="true" focusable="false"><use href="#icon-whatsapp" /></svg>
+              <span>WhatsApp directo</span>
+            </a>
           </div>
         </div>
 
-        <!-- Column 2 · Recorrido -->
-        <div class="text-center sm:text-left">
-          <p class="type-label inline-flex items-center gap-2.5 text-gold sm:flex">
+        <!-- Columna 3 · LinkedIn -->
+        <div class="flex flex-col items-center sm:items-start lg:col-span-4 lg:border-l lg:border-cream/12 lg:pl-10">
+          <p class="type-label inline-flex items-center gap-2.5 text-gold">
             <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
-            <span>Recorrido</span>
+            <span>LinkedIn</span>
           </p>
-          <nav aria-label="Enlaces del pie de página" class="mt-4 flex flex-col items-center gap-0.5 text-sm sm:items-start md:gap-1 lg:mt-5 lg:gap-2">
-            <a href="#inicio" data-footer-link="inicio" class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1">
-              Inicio
-            </a>
-            <a href="#enfoque" data-footer-link="enfoque" class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1">
-              Enfoque
-            </a>
-            <a href="#servicios" data-footer-link="servicios" class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1">
-              Servicios
-            </a>
-            <a href="#equipo" data-footer-link="equipo" class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1">
-              Equipo
-            </a>
-            <a href="#contacto" data-footer-link="contacto" class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1">
-              Contacto
-            </a>
-          </nav>
-        </div>
 
-        <!-- Column 3 · Propuestas -->
-        <div class="text-center sm:text-left">
-          <p class="type-label inline-flex items-center gap-2.5 text-gold sm:flex">
-            <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
-            <span>Propuestas</span>
-          </p>
-          <ul class="mt-4 flex flex-col items-center gap-0.5 text-sm sm:items-start md:gap-1 lg:mt-5 lg:gap-2">
-            <li>
-              <a
-                href="#contacto"
-                data-select-service="Diagnóstico inicial"
-                class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1"
-              >
-                Diagnóstico inicial
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contacto"
-                data-select-service="Experiencia Reset"
-                class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1"
-              >
-                Experiencia Reset
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contacto"
-                data-select-service="Talleres y team building"
-                class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1"
-              >
-                Talleres y team building
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contacto"
-                data-select-service="Programa de fortalecimiento de equipos"
-                class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1"
-              >
-                Programa de fortalecimiento de equipos
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contacto"
-                data-select-service="Counseling estratégico"
-                class="footer-link inline-flex min-h-[44px] w-fit items-center py-1 text-cream/78 transition-colors hover:text-leaf md:min-h-[36px] lg:min-h-0 lg:py-1"
-              >
-                Counseling estratégico
-              </a>
-            </li>
-            <li class="mt-1.5 border-t border-cream/12 pt-2">
-              <a
-                href="#mejora-de-procesos"
-                data-open-procesos
-                class="group inline-flex min-h-[44px] items-center justify-center gap-2 py-1 font-medium text-gold transition-colors hover:text-leaf sm:justify-start md:min-h-[36px] lg:min-h-0 lg:py-1"
-              >
-                <span>Mejora de procesos · Kaizen2B</span>
-                <svg class="icon-svg shrink-0 text-[0.95em] motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
+          <div class="mt-4 flex flex-col items-center gap-2.5 text-sm sm:items-start">
+            <a
+              href="https://www.linkedin.com/in/rominaeppel/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Romina Eppel — LinkedIn"
+              class="group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-cream/82 transition-colors hover:text-leaf sm:min-h-0"
+            >
+              <svg class="icon-svg text-xs text-leaf/85" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
+              <span>Romina Eppel</span>
+              <svg class="icon-svg text-[0.72em] opacity-60 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
+            </a>
 
-        <!-- Column 4 · Equipo en LinkedIn -->
-        <div class="text-center sm:col-span-2 sm:border-t sm:border-cream/12 sm:pt-8 sm:text-left lg:col-span-1 lg:border-t-0 lg:pt-0">
-          <p class="type-label inline-flex items-center gap-2.5 text-gold sm:flex">
-            <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
-            <span>Equipo</span>
-          </p>
-          <ul class="mt-4 flex flex-col items-center gap-3.5 text-sm sm:flex-row sm:flex-wrap sm:items-start sm:gap-8 lg:mt-5 lg:flex-col lg:gap-4">
-            <li>
-              <a
-                href="https://www.linkedin.com/in/rominaeppel/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Romina Eppel, Co-fundadora — LinkedIn"
-                class="group inline-flex min-h-[44px] items-center gap-3 py-1 text-left text-cream/82 transition-colors hover:text-leaf"
-              >
-                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cream/25 bg-cream/[0.04] text-leaf transition-colors group-hover:border-leaf/70 group-hover:bg-leaf/15">
-                  <svg class="icon-svg text-sm" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
-                </span>
-                <span>
-                  <span class="flex items-center gap-1.5 font-medium text-cream transition-colors group-hover:text-leaf">
-                    <span>Romina Eppel</span>
-                    <svg class="icon-svg text-[0.7em] opacity-65 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
-                  </span>
-                  <span class="block text-xs text-cream/70">Co-fundadora · Tech y diseño</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/hernanyanco/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Hernán Yanco, Co-fundador — LinkedIn"
-                class="group inline-flex min-h-[44px] items-center gap-3 py-1 text-left text-cream/82 transition-colors hover:text-leaf"
-              >
-                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cream/25 bg-cream/[0.04] text-leaf transition-colors group-hover:border-leaf/70 group-hover:bg-leaf/15">
-                  <svg class="icon-svg text-sm" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
-                </span>
-                <span>
-                  <span class="flex items-center gap-1.5 font-medium text-cream transition-colors group-hover:text-leaf">
-                    <span>Hernán Yanco</span>
-                    <svg class="icon-svg text-[0.7em] opacity-65 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
-                  </span>
-                  <span class="block text-xs text-cream/70">Co-fundador · Counseling y D.A.R.</span>
-                </span>
-              </a>
-            </li>
-          </ul>
+            <a
+              href="https://www.linkedin.com/in/hernanyanco/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Hernán Yanco — LinkedIn"
+              class="group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-cream/82 transition-colors hover:text-leaf sm:min-h-0"
+            >
+              <svg class="icon-svg text-xs text-leaf/85" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
+              <span>Hernán Yanco</span>
+              <svg class="icon-svg text-[0.72em] opacity-60 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Bottom Bar: Colophon & Back to Top -->
-      <div class="mt-12 flex flex-col items-center justify-between gap-5 border-t border-cream/12 pt-7 text-center sm:mt-14 sm:flex-row sm:items-center sm:text-left">
-        <div class="flex flex-col items-center gap-y-1 text-xs text-cream/72 sm:flex-row sm:flex-wrap sm:gap-x-3">
-          <span class="font-medium text-cream/85">© 2026 Posibilia</span>
-          <span aria-hidden="true" class="hidden sm:inline text-gold/70">·</span>
-          <span>Consultora boutique de equipos y liderazgo</span>
-        </div>
+      <!-- Bottom Bar -->
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-cream/12 pt-6 text-center sm:flex-row sm:items-center sm:text-left">
+        <span class="text-xs text-cream/72">© 2026 Posibilia</span>
 
         <button
           type="button"
@@ -2527,7 +2364,7 @@
           class="control-press type-cta group inline-flex min-h-[44px] shrink-0 items-center gap-3 whitespace-nowrap text-cream/80 transition-[scale,color] duration-150 ease-out hover:text-leaf enabled:active:scale-[0.96] cursor-pointer"
         >
           <span>Volver arriba</span>
-          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cream/40 transition-colors group-hover:border-leaf group-hover:bg-leaf group-hover:text-ink">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cream/35 transition-colors group-hover:border-leaf group-hover:bg-leaf group-hover:text-ink">
             <svg class="icon-svg text-sm motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-arrow-up" /></svg>
           </span>
         </button>

@@ -1112,6 +1112,109 @@ function initGSAPChoreography() {
     }
 
     /* --------------------------------------------------------------------
+       2B. SOMOS POSIBILIA (#bienvenida) — Bespoke Emblem Stroke-Draw,
+           Scrubbed Editorial Divider & Layered Typography Entrance
+       -------------------------------------------------------------------- */
+    const bienvenidaSection = document.getElementById('bienvenida');
+    if (bienvenidaSection) {
+      const framePath = bienvenidaSection.querySelector('[data-bienvenida-frame]');
+      const letterPath = bienvenidaSection.querySelector('[data-bienvenida-letter]');
+      const sparkDot = bienvenidaSection.querySelector('[data-bienvenida-spark]');
+      const ruleEl = bienvenidaSection.querySelector('[data-bienvenida-rule]');
+      const statementEl = bienvenidaSection.querySelector('[data-bienvenida-statement]');
+      const siUnderlineEl = bienvenidaSection.querySelector('[data-bienvenida-si-underline]');
+      const reveals = bienvenidaSection.querySelectorAll('[data-bienvenida-reveal]');
+      const dividerProgress = document.getElementById('bienvenida-divider-progress');
+
+      const bienvenidaTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: bienvenidaSection,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      // Trace the open-aperture frame & editorial P stroke live on scroll entry
+      if (framePath && typeof framePath.getTotalLength === 'function') {
+        const len = framePath.getTotalLength();
+        gsap.set(framePath, { strokeDasharray: len, strokeDashoffset: len });
+        bienvenidaTl.to(
+          framePath,
+          { strokeDashoffset: 0, duration: 0.9, ease: 'power3.out', clearProps: 'strokeDasharray,strokeDashoffset' },
+          0
+        );
+      }
+
+      if (letterPath && typeof letterPath.getTotalLength === 'function') {
+        const len = letterPath.getTotalLength();
+        gsap.set(letterPath, { strokeDasharray: len, strokeDashoffset: len });
+        bienvenidaTl.to(
+          letterPath,
+          { strokeDashoffset: 0, duration: 0.72, ease: 'power2.out', clearProps: 'strokeDasharray,strokeDashoffset' },
+          0.16
+        );
+      }
+
+      if (sparkDot) {
+        bienvenidaTl.from(
+          sparkDot,
+          { scale: 0, opacity: 0, transformOrigin: 'center center', duration: 0.48, ease: 'back.out(2.2)', clearProps: 'transform,opacity' },
+          0.38
+        );
+      }
+
+      if (reveals.length) {
+        bienvenidaTl.from(
+          reveals,
+          { opacity: 0, y: 20, duration: 0.6, stagger: 0.08, ease: 'expo.out', clearProps: 'opacity,transform' },
+          0.06
+        );
+      }
+
+      if (ruleEl) {
+        bienvenidaTl.from(
+          ruleEl,
+          { scaleX: 0, duration: 0.56, ease: 'expo.out', clearProps: 'transform' },
+          0.08
+        );
+      }
+
+      if (statementEl) {
+        bienvenidaTl.from(
+          statementEl,
+          { opacity: 0, y: 24, duration: 0.7, ease: 'expo.out', clearProps: 'opacity,transform' },
+          0.14
+        );
+      }
+
+      if (siUnderlineEl) {
+        bienvenidaTl.from(
+          siUnderlineEl,
+          { scaleX: 0, duration: 0.52, ease: 'expo.out', clearProps: 'transform' },
+          0.46
+        );
+      }
+
+      // Scrubbed vertical architectural hairline synced with scroll depth
+      if (dividerProgress) {
+        gsap.fromTo(
+          dividerProgress,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: bienvenidaSection,
+              start: 'top 76%',
+              end: 'bottom 58%',
+              scrub: 0.45,
+            },
+          }
+        );
+      }
+    }
+
+    /* --------------------------------------------------------------------
        3. SECTION-BY-SECTION CHOREOGRAPHY (Efor 0 / 150 / 300ms cascade
           whenever the visitor enters each section)
        -------------------------------------------------------------------- */

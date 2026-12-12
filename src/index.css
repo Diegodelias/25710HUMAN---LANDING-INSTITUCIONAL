@@ -118,32 +118,65 @@
     font-variant-ligatures: common-ligatures contextual;
   }
 
-  /* Lockup SVG Posibilia — tamaños por contexto */
-  .brand-lockup svg {
+  /* Posibilia · Isotipo de umbral abierto + Wordmark Newsreader */
+  .brand-mark {
     display: block;
     width: auto;
-    height: 2.35rem; /* ~37.6px — legible junto al CTA del header */
+    height: 2.05rem;
+    --brand-frame: var(--color-leaf);
+    --brand-letter: var(--color-cream);
+    --brand-spark: var(--color-gold);
+    transition: transform 260ms var(--ease-out-expo);
+  }
+
+  .brand-lockup:hover .brand-mark {
+    transform: translateY(-1px);
+  }
+
+  .brand-mark-light {
+    display: block;
+    --brand-frame: var(--color-moss);
+    --brand-letter: var(--color-ink);
+    --brand-spark: var(--color-gold-ink);
+  }
+
+  .brand-wordmark {
+    font-size: 1.4rem;
+    transform: translateY(0.03em);
   }
 
   @media (min-width: 640px) {
-    .brand-lockup svg {
-      height: 2.6rem; /* ~41.6px */
+    .brand-mark {
+      height: 2.25rem;
+    }
+    .brand-wordmark {
+      font-size: 1.58rem;
     }
   }
 
-  .brand-lockup-footer svg {
-    height: 3.25rem;
+  .brand-lockup-footer .brand-mark {
+    height: 2.65rem;
+  }
+
+  .brand-lockup-footer .brand-wordmark {
+    font-size: 1.95rem;
   }
 
   @media (min-width: 640px) {
-    .brand-lockup-footer svg {
-      height: 3.75rem;
+    .brand-lockup-footer .brand-mark {
+      height: 2.95rem;
+    }
+    .brand-lockup-footer .brand-wordmark {
+      font-size: 2.25rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .brand-lockup-footer svg {
-      height: 4.25rem;
+    .brand-lockup-footer .brand-mark {
+      height: 3.25rem;
+    }
+    .brand-lockup-footer .brand-wordmark {
+      font-size: 2.5rem;
     }
   }
 
