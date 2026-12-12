@@ -743,433 +743,733 @@
           </div>
         </div>
 
-        <nav data-anim="fade-up" data-delay="0.35" class="servicios-ambito-nav" aria-label="Ámbitos de servicios">
-          <a href="#servicios-empresas" data-scroll-local="servicios-empresas">Empresas</a>
-          <a href="#servicios-educativo" data-scroll-local="servicios-educativo">Educativo</a>
-          <a href="#servicios-superw" data-scroll-local="servicios-superw">SuperW</a>
-        </nav>
+        <!-- Dossier editorial unificado de los 3 ámbitos -->
+        <div data-anim="fade-up" data-delay="0.28" class="section-content-gap">
+          <div class="servicios-dossier overflow-hidden rounded-sm border border-line/90 bg-paper shadow-[0_32px_68px_-44px_rgba(37,46,36,0.3)]">
+            <!-- Selector editorial de capítulos (integrado al borde superior del dossier) -->
+            <div role="tablist" aria-label="Ámbitos de servicios"
+              class="servicios-tabs grid grid-cols-1 divide-y divide-line/75 border-b border-line/80 bg-sand/45 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <button type="button" role="tab" id="tab-servicios-empresas" aria-selected="true"
+                aria-controls="servicios-empresas" data-ambito-tab="empresas"
+                class="servicios-tab-btn is-active group flex min-h-[84px] flex-col justify-between gap-2.5 px-6 py-5 text-left sm:px-7 sm:py-6 cursor-pointer">
+                <span class="flex items-center justify-between gap-3">
+                  <span class="servicios-tab-num font-display num-tabular text-xl leading-none font-normal">01</span>
+                  <span class="servicios-tab-meta type-label">Fórmula 3i + iV</span>
+                </span>
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="servicios-tab-title font-display text-[1.3rem] leading-tight font-normal sm:text-[1.45rem]">
+                    Ámbito empresas
+                  </span>
+                  <span class="servicios-tab-indicator inline-block h-[1.5px] w-5 shrink-0 origin-left" aria-hidden="true"></span>
+                </span>
+              </button>
 
-        <!-- Ámbito empresas · Fórmula 3i + iV -->
-        <div id="servicios-empresas" class="servicios-ambito section-content-gap">
-          <header class="servicios-ambito-head grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div data-anim="fade-up" data-delay="0" class="lg:col-span-6">
-              <p class="type-label flex items-center gap-3 text-gold-ink">
-                <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left"
-                  aria-hidden="true"></span>
-                <span>Ámbito empresas</span>
-              </p>
-              <h3 class="type-ambito mt-3 text-ink text-balance">
-                La fórmula 3i + iV para el ámbito empresas
-              </h3>
-            </div>
-            <div data-anim="fade-up" data-delay="0.12" class="lg:col-span-6 lg:pl-6">
-              <p class="type-lede text-muted">
-                Formatos para equipos y liderazgo: del diagnóstico al fortalecimiento, con la alianza Kaizen2B cuando
-                hace falta ordenar procesos y personas juntos.
-              </p>
-            </div>
-          </header>
+              <button type="button" role="tab" id="tab-servicios-educativo" aria-selected="false" tabindex="-1"
+                aria-controls="servicios-educativo" data-ambito-tab="educativo"
+                class="servicios-tab-btn group flex min-h-[84px] flex-col justify-between gap-2.5 px-6 py-5 text-left sm:px-7 sm:py-6 cursor-pointer">
+                <span class="flex items-center justify-between gap-3">
+                  <span class="servicios-tab-num font-display num-tabular text-xl leading-none font-normal">02</span>
+                  <span class="servicios-tab-meta type-label">Fórmula 3i + iV</span>
+                </span>
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="servicios-tab-title font-display text-[1.3rem] leading-tight font-normal sm:text-[1.45rem]">
+                    Ámbito educativo
+                  </span>
+                  <span class="servicios-tab-indicator inline-block h-[1.5px] w-5 shrink-0 origin-left" aria-hidden="true"></span>
+                </span>
+              </button>
 
-          <div data-anim-cards class="servicios-ambito-body mt-8 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <!-- 01 · Punto de partida destacado -->
-          <article data-card-item
-            class="card-editorial card-editorial-featured flex flex-col justify-between rounded-sm border border-gold-ink/50 bg-sand p-6 sm:p-7 lg:p-8">
-            <div>
-              <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                <span class="num-tabular shrink-0 text-sm font-semibold tracking-[0.14em] text-olive-ink">01</span>
-                <span class="text-[0.875rem] leading-[1.4] font-medium text-gold-ink sm:text-right">Siempre es el punto de
-                  partida.</span>
-              </div>
-              <h4 class="type-card-title mt-5 text-ink">
-                Diagnóstico inicial
-              </h4>
-              <p class="type-body mt-3.5 text-muted">
-                Conversamos y observamos en conjunto qué está pasando hoy en el equipo y en el liderazgo. De ahí sale la
-                propuesta, no de un catálogo.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-line/65 pt-2.5 sm:mt-7 sm:pt-3">
-              <button type="button" data-select-service="Diagnóstico inicial"
-                aria-label="Consultar por este formato: Diagnóstico inicial"
-                class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
-                <span>Consultar por este formato</span>
-                <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+              <button type="button" role="tab" id="tab-servicios-superw" aria-selected="false" tabindex="-1"
+                aria-controls="servicios-superw" data-ambito-tab="superw"
+                class="servicios-tab-btn group flex min-h-[84px] flex-col justify-between gap-2.5 px-6 py-5 text-left sm:px-7 sm:py-6 cursor-pointer">
+                <span class="flex items-center justify-between gap-3">
+                  <span class="servicios-tab-num font-display num-tabular text-xl leading-none font-normal">03</span>
+                  <span class="servicios-tab-meta type-label">Wellness corporativo</span>
+                </span>
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="servicios-tab-title font-display text-[1.3rem] leading-tight font-normal sm:text-[1.45rem]">
+                    Fórmula SuperW
+                  </span>
+                  <span class="servicios-tab-indicator inline-block h-[1.5px] w-5 shrink-0 origin-left" aria-hidden="true"></span>
+                </span>
               </button>
             </div>
-          </article>
 
-          <!-- 02 -->
-          <article data-card-item
-            class="card-editorial flex flex-col justify-between rounded-sm border border-line bg-paper p-6 sm:p-7 lg:p-8">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <span class="num-tabular shrink-0 text-sm font-semibold tracking-[0.14em] text-olive-ink">02</span>
-                <span class="text-right text-[0.8125rem] leading-[1.4] font-medium text-gold-ink">Cuando hace falta
-                  mover algo ya.</span>
-              </div>
-              <h4 class="type-card-title mt-5 text-ink">
-                Experiencia Reset
-              </h4>
-              <p class="type-body mt-3.5 text-muted">
-                Un encuentro breve e intenso para detener la inercia, abrir conversaciones nuevas y empezar a instalar
-                el camino de mejora.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-line/65 pt-2.5 sm:mt-7 sm:pt-3">
-              <button type="button" data-select-service="Experiencia Reset"
-                aria-label="Consultar por este formato: Experiencia Reset"
-                class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
-                <span>Consultar por este formato</span>
-                <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-              </button>
-            </div>
-          </article>
+            <!-- ============================================================
+                 PANEL 01 · ÁMBITO EMPRESAS · FÓRMULA 3i + iV
+                 ============================================================ -->
+            <div id="servicios-empresas" role="tabpanel" aria-labelledby="tab-servicios-empresas" data-ambito-panel="empresas"
+              class="servicios-ambito-panel px-5 py-7 sm:px-8 sm:py-10 lg:px-11 lg:py-12">
+              <header class="grid grid-cols-1 gap-5 pb-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-10">
+                <div class="lg:col-span-6">
+                  <p class="type-label flex items-center gap-3 text-gold-ink">
+                    <span class="inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+                    <span>Ámbito empresas</span>
+                  </p>
+                  <h3 class="type-ambito mt-3 text-ink text-balance">
+                    La fórmula 3i + iV para el ámbito empresas
+                  </h3>
+                </div>
+                <div class="lg:col-span-6 lg:pl-6">
+                  <p class="type-lede text-muted">
+                    Formatos para equipos y liderazgo: del diagnóstico al fortalecimiento, con la alianza Kaizen2B cuando
+                    hace falta ordenar procesos y personas juntos.
+                  </p>
+                </div>
+              </header>
 
-          <!-- 03 -->
-          <article data-card-item
-            class="card-editorial flex flex-col justify-between rounded-sm border border-line bg-paper p-6 sm:p-7 lg:p-8">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <span class="num-tabular shrink-0 text-sm font-semibold tracking-[0.14em] text-olive-ink">03</span>
-                <span class="text-right text-[0.8125rem] leading-[1.4] font-medium text-gold-ink">Cuando el problema
-                  tiene nombre.</span>
-              </div>
-              <h4 class="type-card-title mt-5 text-ink">
-                Talleres y team building
-              </h4>
-              <p class="type-body mt-3.5 text-muted">
-                Encuentros sobre un tema puntual: decisiones, comunicación o vínculos, a partir de desafíos reales del
-                equipo.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-line/65 pt-2.5 sm:mt-7 sm:pt-3">
-              <button type="button" data-select-service="Talleres y team building"
-                aria-label="Consultar por este formato: Talleres y team building"
-                class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
-                <span>Consultar por este formato</span>
-                <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 04 -->
-          <article data-card-item
-            class="card-editorial flex flex-col justify-between rounded-sm border border-line bg-paper p-6 sm:p-7 lg:p-8">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <span class="num-tabular shrink-0 text-sm font-semibold tracking-[0.14em] text-olive-ink">04</span>
-                <span class="text-right text-[0.8125rem] leading-[1.4] font-medium text-gold-ink">Cuando el equipo tiene
-                  que poder solo.</span>
-              </div>
-              <h4 class="type-card-title mt-5 text-ink">
-                Programa de fortalecimiento de equipos
-              </h4>
-              <p class="type-body mt-3.5 text-muted">
-                Cuatro encuentros con entregables, para ganar autonomía, calidad de conversación y decisiones que no
-                dependan de una sola persona.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-line/65 pt-2.5 sm:mt-7 sm:pt-3">
-              <button type="button" data-select-service="Programa de fortalecimiento de equipos"
-                aria-label="Consultar por este formato: Programa de fortalecimiento de equipos"
-                class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
-                <span>Consultar por este formato</span>
-                <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 05 -->
-          <article data-card-item
-            class="card-editorial flex flex-col justify-between rounded-sm border border-line bg-paper p-6 sm:p-7 lg:p-8">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <span class="num-tabular shrink-0 text-sm font-semibold tracking-[0.14em] text-olive-ink">05</span>
-                <span class="text-right text-[0.8125rem] leading-[1.4] font-medium text-gold-ink">Para líderes y mandos
-                  medios.</span>
-              </div>
-              <h4 class="type-card-title mt-5 text-ink">
-                Counseling estratégico
-              </h4>
-              <p class="type-body mt-3.5 text-muted">
-                Encuentros individuales para pensar las decisiones que importan, gestionar la presión y afirmarse en el
-                rol.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-line/65 pt-2.5 sm:mt-7 sm:pt-3">
-              <button type="button" data-select-service="Counseling estratégico"
-                aria-label="Consultar por este formato: Counseling estratégico"
-                class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
-                <span>Consultar por este formato</span>
-                <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 06 · Mejora de procesos · junto a Kaizen2B -->
-          <article data-card-item
-            class="surface-dark card-editorial card-editorial-dark flex flex-col justify-between rounded-sm border border-gold/30 bg-night p-6 text-cream sm:p-7 lg:p-8">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <span class="num-tabular shrink-0 text-sm font-semibold tracking-[0.14em] text-gold">06</span>
-                <span class="text-right text-[0.8125rem] leading-[1.4] font-medium text-gold">Para PyMEs que están
-                  profesionalizándose.</span>
-              </div>
-              <h4 class="type-card-title mt-5 text-cream">
-                Mejora de procesos <span class="text-leaf">· junto a Kaizen2B</span>
-              </h4>
-              <p class="type-body mt-3.5 text-cream/88">
-                Procesos y personas en el mismo movimiento: ordenamos la operación y preparamos a quien tiene que
-                sostenerla.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-cream/14 pt-2.5 sm:mt-7 sm:pt-3">
-              <a href="#mejora-de-procesos" data-open-procesos
-                class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-leaf transition-colors hover:text-gold sm:w-auto sm:justify-start">
-                <span>Ver Mejora de procesos</span>
-                <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-              </a>
-            </div>
-          </article>
-          </div>
-
-          <div data-anim="fade-up" data-delay="0.1" class="servicios-ambito-cta mt-8">
-            <button type="button" data-select-service="Ámbito empresas"
-              class="type-cta group inline-flex min-h-[44px] items-center gap-2 py-2 text-moss transition-colors hover:text-gold-ink cursor-pointer">
-              <span>Consultar ámbito empresas</span>
-              <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ámbito educativo · Fórmula 3i + iV -->
-        <div id="servicios-educativo" class="servicios-ambito">
-          <header class="servicios-ambito-head grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div data-anim="fade-up" data-delay="0" class="lg:col-span-6">
-              <p class="type-label flex items-center gap-3 text-gold-ink">
-                <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left"
-                  aria-hidden="true"></span>
-                <span>Ámbito educativo</span>
-              </p>
-              <h3 class="type-ambito mt-3 text-ink text-balance">
-                La fórmula 3i + iV para el ámbito educativo
-              </h3>
-            </div>
-            <div data-anim="fade-up" data-delay="0.12" class="lg:col-span-6 lg:pl-6">
-              <p class="type-lede text-muted">
-                La propuesta se adapta a cada colegio y puede trabajar con toda la comunidad educativa.
-                Sugerimos comenzar por el equipo adulto, que luego sostiene el trabajo con los estudiantes.
-              </p>
-            </div>
-          </header>
-
-          <div class="servicios-ambito-body mt-8 space-y-8">
-          <ul data-anim="fade-up" data-delay="0.18"
-            class="servicios-offer-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-label text-olive-ink">Estudiantes</p>
-              <p class="type-body mt-2 text-muted">Nivel inicial, primario y secundario, con dinámicas pensadas para cada edad.</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-label text-olive-ink">Docentes</p>
-              <p class="type-body mt-2 text-muted">Herramientas para el trabajo cotidiano en el aula y el cuidado de su propio bienestar.</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-label text-olive-ink">Equipo directivo y no docente</p>
-              <p class="type-body mt-2 text-muted">Preceptores, equipos de orientación y personal de apoyo.</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-label text-olive-ink">Familias</p>
-              <p class="type-body mt-2 text-muted">Encuentros complementarios que acompañan en casa lo que se vive en la escuela.</p>
-            </li>
-          </ul>
-
-          <div class="servicios-disclosure space-y-3">
-            <details class="servicios-disclosure-item" open>
-              <summary class="servicios-disclosure-summary">
-                <span class="type-card-title text-ink">Ejes de trabajo</span>
-                <span class="type-label text-muted">Cinco ejes</span>
-              </summary>
-              <ol class="servicios-disclosure-body space-y-5">
-                <li>
-                  <p class="font-medium text-ink">Reconocer y nombrar lo que sentimos y necesitamos</p>
-                  <p class="type-body mt-1.5 text-muted">Cumplimiento directo del desarrollo del autoconocimiento.</p>
-                </li>
-                <li>
-                  <p class="font-medium text-ink">Gestionar la presión juntos, sin reprimir</p>
-                  <p class="type-body mt-1.5 text-muted">Respuesta activa a la exigencia de autorregulación y manejo de tensiones.</p>
-                </li>
-                <li>
-                  <p class="font-medium text-ink">Empatía, confianza y cooperación (el curso como equipo)</p>
-                  <p class="type-body mt-1.5 text-muted">Construcción de vínculos positivos y resolución pacífica de conflictos.</p>
-                </li>
-                <li>
-                  <p class="font-medium text-ink">Cuidado mutuo y salud mental comunitaria</p>
-                  <p class="type-body mt-1.5 text-muted">Instrumentación de dispositivos de escucha y contención social.</p>
-                </li>
-                <li>
-                  <p class="font-medium text-ink">Cuidar a quienes cuidan</p>
-                  <p class="type-body mt-1.5 text-muted">Resguardo del clima de trabajo y prevención del desgaste para docentes, preceptores y directivos.</p>
-                </li>
-              </ol>
-            </details>
-
-            <details class="servicios-disclosure-item">
-              <summary class="servicios-disclosure-summary">
-                <span class="type-card-title text-ink">Abordaje por nivel</span>
-                <span class="type-label text-muted servicios-disclosure-tag">Inicial · Primario · Secundario · Staff</span>
-              </summary>
-              <div class="servicios-disclosure-body space-y-10">
-                <div>
-                  <h4 class="type-label text-olive-ink">Nivel Inicial</h4>
-                  <div class="mt-4 space-y-6">
-                    <div>
-                      <p class="font-medium text-ink">Autocuidado y cuidado mutuo</p>
-                      <p class="type-label mt-2 text-gold-ink">Enfoque · Calentamiento previo y fair play vincular</p>
-                      <p class="type-body mt-2 text-muted">Así como en el deporte se enseña a cuidar el físico antes de entrar a la cancha, se entrena el registro corporal básico y el respeto por el espacio del compañero. A través del juego simbólico y dinámicas lúdicas de contacto, los chicos aprenden a anticipar el límite propio y ajeno, cuidando el “equipo” desde la primera infancia.</p>
+              <div data-anim-cards class="space-y-6">
+                <!-- Fila 1 · Dúo asimétrico: 01 Diagnóstico inicial (destacado con fotografía) + 02 Experiencia Reset -->
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <!-- 01 · Punto de partida destacado (split editorial con fotografía) -->
+                  <article data-card-item
+                    class="card-editorial card-editorial-featured grid grid-cols-1 overflow-hidden rounded-sm border border-gold-ink/40 bg-sand/75 sm:grid-cols-12 lg:col-span-7">
+                    <div class="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7 lg:p-8">
+                      <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                          <span class="font-display num-tabular text-2xl leading-none font-normal text-gold-ink">01</span>
+                          <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                            Siempre es el punto de partida.
+                          </span>
+                        </div>
+                        <h4 class="type-card-title mt-5 text-ink">
+                          Diagnóstico inicial
+                        </h4>
+                        <p class="type-body mt-3 text-muted">
+                          Conversamos y observamos en conjunto qué está pasando hoy en el equipo y en el liderazgo. De ahí sale la
+                          propuesta, no de un catálogo.
+                        </p>
+                      </div>
+                      <div class="mt-6 border-t border-gold-ink/20 pt-3 sm:mt-7">
+                        <button type="button" data-select-service="Diagnóstico inicial"
+                          aria-label="Consultar por este formato: Diagnóstico inicial"
+                          class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
+                          <span>Consultar por este formato</span>
+                          <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </button>
+                      </div>
                     </div>
+
+                    <div class="servicios-media-frame relative min-h-[210px] overflow-hidden bg-tint sm:col-span-5 sm:min-h-full">
+                      <img src="/src/assets/images/servicios_empresas_ar_1797114562676.jpg"
+                        width="1200" height="900"
+                        alt="Equipo de liderazgo conversando con atención alrededor de una mesa de madera en un estudio luminoso"
+                        loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                        class="h-full w-full object-cover object-center transition-transform duration-700 ease-out" />
+                      <div aria-hidden="true"
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/28 via-transparent to-transparent sm:bg-gradient-to-r sm:from-sand/20 sm:via-transparent sm:to-transparent">
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- 02 · Experiencia Reset -->
+                  <article data-card-item
+                    class="card-editorial flex flex-col justify-between rounded-sm border border-line/85 bg-tint/45 p-6 sm:p-7 lg:col-span-5 lg:p-8">
                     <div>
-                      <p class="font-medium text-ink">Expresión respetuosa de emociones</p>
-                      <p class="type-label mt-2 text-gold-ink">Enfoque · Lectura del tablero táctico emocional</p>
-                      <p class="type-body mt-2 text-muted">Se trabaja para que la emoción sea un dato claro que se nombra y no un desborde reactivo. Mediante recursos kinésicos y expresión gestual, se entrena al niño para identificar si está en zona de calma o de alerta, dándole voz a lo que le pasa sin recurrir al llanto o al golpe.</p>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">02</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Cuando hace falta mover algo ya.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Experiencia Reset
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Un encuentro breve e intenso para detener la inercia, abrir conversaciones nuevas y empezar a instalar
+                        el camino de mejora.
+                      </p>
+                    </div>
+                    <div class="mt-6 border-t border-line/70 pt-3 sm:mt-7">
+                      <button type="button" data-select-service="Experiencia Reset"
+                        aria-label="Consultar por este formato: Experiencia Reset"
+                        class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
+                        <span>Consultar por este formato</span>
+                        <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Fila 2 · Tríptico arquitectónico unido por líneas finas (03 · 04 · 05) -->
+                <div class="grid grid-cols-1 divide-y divide-line/75 overflow-hidden rounded-sm border border-line/85 bg-paper md:grid-cols-3 md:divide-x md:divide-y-0">
+                  <!-- 03 -->
+                  <article data-card-item
+                    class="servicios-triptych-cell flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">03</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Cuando el problema tiene nombre.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Talleres y team building
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Encuentros sobre un tema puntual: decisiones, comunicación o vínculos, a partir de desafíos reales del
+                        equipo.
+                      </p>
+                    </div>
+                    <div class="mt-6 border-t border-line/60 pt-3 sm:mt-7">
+                      <button type="button" data-select-service="Talleres y team building"
+                        aria-label="Consultar por este formato: Talleres y team building"
+                        class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
+                        <span>Consultar por este formato</span>
+                        <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                      </button>
+                    </div>
+                  </article>
+
+                  <!-- 04 -->
+                  <article data-card-item
+                    class="servicios-triptych-cell flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">04</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Cuando el equipo tiene que poder solo.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Programa de fortalecimiento de equipos
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Cuatro encuentros con entregables, para ganar autonomía, calidad de conversación y decisiones que no
+                        dependan de una sola persona.
+                      </p>
+                    </div>
+                    <div class="mt-6 border-t border-line/60 pt-3 sm:mt-7">
+                      <button type="button" data-select-service="Programa de fortalecimiento de equipos"
+                        aria-label="Consultar por este formato: Programa de fortalecimiento de equipos"
+                        class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
+                        <span>Consultar por este formato</span>
+                        <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                      </button>
+                    </div>
+                  </article>
+
+                  <!-- 05 -->
+                  <article data-card-item
+                    class="servicios-triptych-cell flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">05</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Para líderes y mandos medios.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Counseling estratégico
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Encuentros individuales para pensar las decisiones que importan, gestionar la presión y afirmarse en el
+                        rol.
+                      </p>
+                    </div>
+                    <div class="mt-6 border-t border-line/60 pt-3 sm:mt-7">
+                      <button type="button" data-select-service="Counseling estratégico"
+                        aria-label="Consultar por este formato: Counseling estratégico"
+                        class="type-cta group inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-moss transition-colors hover:text-gold-ink sm:w-auto sm:justify-start cursor-pointer">
+                        <span>Consultar por este formato</span>
+                        <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Fila 3 · 06 Mejora de procesos · junto a Kaizen2B (Franja oscura de cierre editorial) -->
+                <article data-card-item
+                  class="surface-dark surface-atmosphere-moss card-editorial card-editorial-dark grid grid-cols-1 gap-6 rounded-sm border border-gold/25 bg-night p-6 text-cream sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-10 lg:py-9">
+                  <div class="lg:col-span-8">
+                    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <span class="font-display num-tabular text-2xl leading-none font-normal text-gold">06</span>
+                      <span class="font-display text-[0.95rem] italic text-gold">
+                        Para PyMEs que están profesionalizándose.
+                      </span>
+                    </div>
+                    <h4 class="font-display mt-3 text-[1.6rem] leading-[1.2] font-normal text-cream sm:text-[1.85rem]">
+                      Mejora de procesos <span class="text-leaf">· junto a Kaizen2B</span>
+                    </h4>
+                    <p class="type-body mt-3 max-w-[58ch] text-cream/86">
+                      Procesos y personas en el mismo movimiento: ordenamos la operación y preparamos a quien tiene que
+                      sostenerla.
+                    </p>
+                  </div>
+                  <div class="flex lg:col-span-4 lg:justify-end">
+                    <a href="#mejora-de-procesos" data-open-procesos
+                      class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-3.5 sm:w-auto">
+                      <span>Ver Mejora de procesos</span>
+                      <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Pie de conversación del ámbito empresas -->
+              <div class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-line/70 pt-6 sm:flex-row sm:items-center">
+                <p class="text-sm text-muted">
+                  ¿No sabés qué formato conviene hoy? Empezamos siempre por una conversación breve.
+                </p>
+                <button type="button" data-select-service="Ámbito empresas"
+                  class="btn-slide btn-slide-moss type-cta min-h-[46px] shrink-0 rounded-sm ps-6 pe-5.5 py-3 cursor-pointer">
+                  <span>Consultar ámbito empresas</span>
+                  <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ============================================================
+                 PANEL 02 · ÁMBITO EDUCATIVO · FÓRMULA 3i + iV
+                 ============================================================ -->
+            <div id="servicios-educativo" role="tabpanel" aria-labelledby="tab-servicios-educativo" data-ambito-panel="educativo"
+              hidden class="servicios-ambito-panel">
+              <!-- Apertura editorial 2 columnas: narrativa + A quién va dirigido | Fotografía documental -->
+              <div class="grid grid-cols-1 border-b border-line/75 lg:grid-cols-12">
+                <div class="px-5 py-8 sm:px-8 sm:py-10 lg:col-span-7 lg:px-11 lg:py-12">
+                  <p class="type-label flex items-center gap-3 text-gold-ink">
+                    <span class="inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+                    <span>Ámbito educativo</span>
+                  </p>
+                  <h3 class="type-ambito mt-3 text-ink text-balance">
+                    La fórmula 3i + iV para el ámbito educativo
+                  </h3>
+                  <p class="type-lede mt-4 text-muted">
+                    La propuesta se adapta a cada colegio y puede trabajar con toda la comunidad educativa.
+                    Sugerimos comenzar por el equipo adulto, que luego sostiene el trabajo con los estudiantes.
+                  </p>
+
+                  <!-- A quién va dirigido · Índice 2x2 integrado sin cajas anidadas -->
+                  <div class="mt-8 border-t border-line/70 pt-7">
+                    <p class="type-label text-olive-ink">A quién va dirigido</p>
+                    <ul class="mt-4 grid grid-cols-1 gap-x-7 gap-y-5 sm:grid-cols-2">
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">01</span>
+                          <p class="font-medium text-ink">Estudiantes</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Nivel inicial, primario y secundario, con dinámicas pensadas para cada edad.</p>
+                      </li>
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">02</span>
+                          <p class="font-medium text-ink">Docentes</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Herramientas para el trabajo cotidiano en el aula y el cuidado de su propio bienestar.</p>
+                      </li>
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">03</span>
+                          <p class="font-medium text-ink">Equipo directivo y no docente</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Preceptores, equipos de orientación y personal de apoyo.</p>
+                      </li>
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">04</span>
+                          <p class="font-medium text-ink">Familias</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Encuentros complementarios que acompañan en casa lo que se vive en la escuela.</p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Fotografía editorial derecha -->
+                <div class="servicios-media-frame relative min-h-[260px] overflow-hidden border-t border-line/70 bg-tint lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
+                  <img src="/src/assets/images/servicios_educativo_ar_1797114562990.jpg"
+                    width="1200" height="900"
+                    alt="Docentes y directivos reunidos en ronda de diálogo en una biblioteca escolar luminosa con vista al jardín"
+                    loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover object-center transition-transform duration-700 ease-out" />
+                  <div aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/55 via-transparent to-transparent">
+                  </div>
+                  <p class="type-label pointer-events-none absolute bottom-5 left-6 text-cream/92">
+                    Comunidad educativa · Toda la escuela
+                  </p>
+                </div>
+              </div>
+
+              <!-- Escenario interactivo · Abordaje por nivel (Encabezado botánico oscuro + lectura en papel cálido) -->
+              <div class="px-5 py-8 sm:px-8 sm:py-10 lg:px-11 lg:py-12">
+                <div class="overflow-hidden rounded-sm border border-line/85 bg-sand/35">
+                  <div class="surface-dark surface-atmosphere-moss flex flex-col gap-5 bg-moss px-6 py-6 text-cream sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:py-7">
+                    <div>
+                      <p class="type-label text-gold">Abordaje por nivel</p>
+                      <h4 class="font-display mt-2 text-2xl leading-tight font-normal text-cream sm:text-[1.7rem]">
+                        Dinámicas pensadas para cada etapa escolar
+                      </h4>
+                    </div>
+
+                    <div role="tablist" aria-label="Niveles educativos"
+                      class="servicios-level-tabs flex flex-wrap gap-2">
+                      <button type="button" role="tab" id="tab-nivel-inicial" aria-selected="true"
+                        aria-controls="panel-nivel-inicial" data-edu-level-tab="inicial"
+                        class="servicios-level-btn is-active min-h-[40px] whitespace-nowrap rounded-sm px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase cursor-pointer">
+                        Inicial
+                      </button>
+                      <button type="button" role="tab" id="tab-nivel-primario" aria-selected="false" tabindex="-1"
+                        aria-controls="panel-nivel-primario" data-edu-level-tab="primario"
+                        class="servicios-level-btn min-h-[40px] whitespace-nowrap rounded-sm px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase cursor-pointer">
+                        Primario
+                      </button>
+                      <button type="button" role="tab" id="tab-nivel-secundario" aria-selected="false" tabindex="-1"
+                        aria-controls="panel-nivel-secundario" data-edu-level-tab="secundario"
+                        class="servicios-level-btn min-h-[40px] whitespace-nowrap rounded-sm px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase cursor-pointer">
+                        Secundario
+                      </button>
+                      <button type="button" role="tab" id="tab-nivel-staff" aria-selected="false" tabindex="-1"
+                        aria-controls="panel-nivel-staff" data-edu-level-tab="staff"
+                        class="servicios-level-btn min-h-[40px] whitespace-nowrap rounded-sm px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase cursor-pointer">
+                        Staff educativo
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Nivel Inicial -->
+                  <div id="panel-nivel-inicial" role="tabpanel" aria-labelledby="tab-nivel-inicial" data-edu-level-panel="inicial"
+                    class="grid grid-cols-1 divide-y divide-line/65 bg-paper lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                    <div class="p-6 sm:p-8 lg:p-9">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-display num-tabular text-xl text-olive-ink">I</span>
+                        <p class="font-display text-[0.95rem] italic text-gold-ink">Enfoque · Calentamiento previo y fair play vincular</p>
+                      </div>
+                      <h5 class="type-card-title mt-3 text-ink">Autocuidado y cuidado mutuo</h5>
+                      <p class="type-body mt-3 text-muted">
+                        Así como en el deporte se enseña a cuidar el físico antes de entrar a la cancha, se entrena el registro corporal básico y el respeto por el espacio del compañero. A través del juego simbólico y dinámicas lúdicas de contacto, los chicos aprenden a anticipar el límite propio y ajeno, cuidando el “equipo” desde la primera infancia.
+                      </p>
+                    </div>
+                    <div class="p-6 sm:p-8 lg:p-9">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-display num-tabular text-xl text-olive-ink">II</span>
+                        <p class="font-display text-[0.95rem] italic text-gold-ink">Enfoque · Lectura del tablero táctico emocional</p>
+                      </div>
+                      <h5 class="type-card-title mt-3 text-ink">Expresión respetuosa de emociones</h5>
+                      <p class="type-body mt-3 text-muted">
+                        Se trabaja para que la emoción sea un dato claro que se nombra y no un desborde reactivo. Mediante recursos kinésicos y expresión gestual, se entrena al niño para identificar si está en zona de calma o de alerta, dándole voz a lo que le pasa sin recurrir al llanto o al golpe.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Nivel Primario -->
+                  <div id="panel-nivel-primario" role="tabpanel" aria-labelledby="tab-nivel-primario" data-edu-level-panel="primario"
+                    hidden class="grid grid-cols-1 divide-y divide-line/65 bg-paper lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                    <div class="p-6 sm:p-8 lg:p-9">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-display num-tabular text-xl text-olive-ink">I</span>
+                        <p class="font-display text-[0.95rem] italic text-gold-ink">Enfoque · Lectura de pulsaciones (Pausa técnica)</p>
+                      </div>
+                      <h5 class="type-card-title mt-3 text-ink">Reconocer emociones y necesidades</h5>
+                      <p class="type-body mt-3 text-muted">
+                        Ante el conflicto áulico, se frena la jugada para que el alumno pueda identificar qué le dolió o qué necesita, traduciendo el impulso físico o la frustración en palabras claras y necesidades concretas.
+                      </p>
+                    </div>
+                    <div class="p-6 sm:p-8 lg:p-9">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-display num-tabular text-xl text-olive-ink">II</span>
+                        <p class="font-display text-[0.95rem] italic text-gold-ink">Enfoque · Trabajo táctico en bloque</p>
+                      </div>
+                      <h5 class="type-card-title mt-3 text-ink">Desarrollar vínculos cooperativos</h5>
+                      <p class="type-body mt-3 text-muted">
+                        Se reemplaza la lógica individualista por dinámicas de equipo donde el resultado depende de la sincronización. Mediante desafíos cooperativos, experimentan que el pase al compañero —la empatía y la escucha— es la única forma de avanzar.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Nivel Secundario -->
+                  <div id="panel-nivel-secundario" role="tabpanel" aria-labelledby="tab-nivel-secundario" data-edu-level-panel="secundario"
+                    hidden class="grid grid-cols-1 divide-y divide-line/65 bg-paper lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                    <div class="p-6 sm:p-8 lg:p-9">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-display num-tabular text-xl text-olive-ink">I</span>
+                        <p class="font-display text-[0.95rem] italic text-gold-ink">Enfoque · Debate en zona de alta presión</p>
+                      </div>
+                      <h5 class="type-card-title mt-3 text-ink">Una cultura del diálogo</h5>
+                      <p class="type-body mt-3 text-muted">
+                        Se entrena el intercambio de posturas sin buscar el nocaut verbal. Utilizando dinámicas de negociación y role-playing, se simulan escenarios de tensión adolescente donde la regla de oro es argumentar con firmeza sosteniendo el respeto por el contrincante de equipo.
+                      </p>
+                    </div>
+                    <div class="p-6 sm:p-8 lg:p-9">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-display num-tabular text-xl text-olive-ink">II</span>
+                        <p class="font-display text-[0.95rem] italic text-gold-ink">Enfoque · Capitanía y blindaje del plantel</p>
+                      </div>
+                      <h5 class="type-card-title mt-3 text-ink">Cuidado mutuo y salud mental comunitaria</h5>
+                      <p class="type-body mt-3 text-muted">
+                        Se aborda la salud mental desde una perspectiva colectiva. Se entrena al grupo para detectar las bajas de rendimiento emocional o el aislamiento de un compañero, generando una red de contención activa donde el equipo protege al equipo.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Nivel Institucional · Staff educativo -->
+                  <div id="panel-nivel-staff" role="tabpanel" aria-labelledby="tab-nivel-staff" data-edu-level-panel="staff"
+                    hidden class="grid grid-cols-1 divide-y divide-line/65 bg-paper lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+                    <div class="flex flex-col justify-between gap-5 bg-sand/45 p-6 sm:p-8 lg:col-span-5 lg:p-9">
+                      <div>
+                        <p class="type-label text-gold-ink">Nivel Institucional · Staff educativo</p>
+                        <h5 class="type-card-title mt-3 text-ink text-balance">
+                          Cuidar a quienes cuidan (bienestar y desgaste del staff)
+                        </h5>
+                      </div>
+                      <p class="font-display border-t border-line/65 pt-4 text-[0.975rem] italic leading-relaxed text-gold-ink">
+                        Enfoque · Cuidado del cuerpo técnico y prevención de lesiones por sobrecarga
+                      </p>
+                    </div>
+
+                    <div class="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-7 lg:p-9">
+                      <p class="text-[1.03125rem] leading-[1.72] text-ink/85">
+                        Bajo la premisa de que un equipo técnico desbordado no puede sostener a un plantel, se implementan espacios de descarga y herramientas de gestión del estrés áulico, proveyendo a la institución el dispositivo formal de resguardo laboral que exige la normativa.
+                      </p>
+                      <div class="border-t border-line/65 pt-3">
+                        <button type="button" data-select-service="Ámbito educativo · Staff educativo"
+                          class="type-cta group inline-flex min-h-[44px] items-center gap-2 py-1.5 text-moss transition-colors hover:text-gold-ink cursor-pointer">
+                          <span>Consultar por este abordaje</span>
+                          <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <h4 class="type-label text-olive-ink">Nivel Primario</h4>
-                  <div class="mt-4 space-y-6">
-                    <div>
-                      <p class="font-medium text-ink">Reconocer emociones y necesidades</p>
-                      <p class="type-label mt-2 text-gold-ink">Enfoque · Lectura de pulsaciones (Pausa técnica)</p>
-                      <p class="type-body mt-2 text-muted">Ante el conflicto áulico, se frena la jugada para que el alumno pueda identificar qué le dolió o qué necesita, traduciendo el impulso físico o la frustración en palabras claras y necesidades concretas.</p>
-                    </div>
-                    <div>
-                      <p class="font-medium text-ink">Desarrollar vínculos cooperativos</p>
-                      <p class="type-label mt-2 text-gold-ink">Enfoque · Trabajo táctico en bloque</p>
-                      <p class="type-body mt-2 text-muted">Se reemplaza la lógica individualista por dinámicas de equipo donde el resultado depende de la sincronización. Mediante desafíos cooperativos, experimentan que el pase al compañero —la empatía y la escucha— es la única forma de avanzar.</p>
-                    </div>
+                <!-- Ejes de trabajo (Lista editorial numerada 01–05) -->
+                <div class="mt-10 grid grid-cols-1 gap-6 border-t border-line/70 pt-10 lg:grid-cols-12 lg:gap-10">
+                  <div class="lg:col-span-4">
+                    <p class="type-label text-gold-ink">Ejes de trabajo</p>
+                    <h4 class="font-display mt-2.5 text-[1.65rem] leading-[1.2] font-normal text-ink text-balance">
+                      Cinco ejes a partir del marco normativo
+                    </h4>
                   </div>
+                  <ol class="divide-y divide-line/65 border-t border-line/65 lg:col-span-8 lg:border-t-0">
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4 lg:pt-2">
+                      <span class="font-display num-tabular text-xl text-gold-ink">01</span>
+                      <div>
+                        <p class="font-medium text-ink">Reconocer y nombrar lo que sentimos y necesitamos</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Cumplimiento directo del desarrollo del autoconocimiento.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">02</span>
+                      <div>
+                        <p class="font-medium text-ink">Gestionar la presión juntos, sin reprimir</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Respuesta activa a la exigencia de autorregulación y manejo de tensiones.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">03</span>
+                      <div>
+                        <p class="font-medium text-ink">Empatía, confianza y cooperación (el curso como equipo)</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Construcción de vínculos positivos y resolución pacífica de conflictos.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">04</span>
+                      <div>
+                        <p class="font-medium text-ink">Cuidado mutuo y salud mental comunitaria</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Instrumentación de dispositivos de escucha y contención social.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">05</span>
+                      <div>
+                        <p class="font-medium text-ink">Cuidar a quienes cuidan</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Resguardo del clima de trabajo y prevención del desgaste para docentes, preceptores y directivos.</p>
+                      </div>
+                    </li>
+                  </ol>
                 </div>
 
-                <div>
-                  <h4 class="type-label text-olive-ink">Nivel Secundario</h4>
-                  <div class="mt-4 space-y-6">
+                <!-- Cómo proponemos empezar · Línea de recorrido arquitectónica en 4 pasos -->
+                <div class="mt-10 border-t border-line/70 pt-10">
+                  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                      <p class="font-medium text-ink">Una cultura del diálogo</p>
-                      <p class="type-label mt-2 text-gold-ink">Enfoque · Debate en zona de alta presión</p>
-                      <p class="type-body mt-2 text-muted">Se entrena el intercambio de posturas sin buscar el nocaut verbal. Utilizando dinámicas de negociación y role-playing, se simulan escenarios de tensión adolescente donde la regla de oro es argumentar con firmeza sosteniendo el respeto por el contrincante de equipo.</p>
+                      <p class="type-label text-gold-ink">Cómo proponemos empezar</p>
+                      <h4 class="font-display mt-2 text-[1.65rem] leading-[1.2] font-normal text-ink">
+                        Un recorrido gradual en cuatro pasos
+                      </h4>
                     </div>
-                    <div>
-                      <p class="font-medium text-ink">Cuidado mutuo y salud mental comunitaria</p>
-                      <p class="type-label mt-2 text-gold-ink">Enfoque · Capitanía y blindaje del plantel</p>
-                      <p class="type-body mt-2 text-muted">Se aborda la salud mental desde una perspectiva colectiva. Se entrena al grupo para detectar las bajas de rendimiento emocional o el aislamiento de un compañero, generando una red de contención activa donde el equipo protege al equipo.</p>
-                    </div>
+                    <button type="button" data-select-service="Ámbito educativo"
+                      class="btn-slide btn-slide-moss type-cta min-h-[46px] shrink-0 self-start rounded-sm ps-6 pe-5.5 py-3 sm:self-auto cursor-pointer">
+                      <span>Consultar ámbito educativo</span>
+                      <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                    </button>
                   </div>
-                </div>
 
-                <div>
-                  <h4 class="type-label text-olive-ink">Nivel Institucional · Staff educativo</h4>
-                  <div class="mt-4">
-                    <p class="font-medium text-ink">Cuidar a quienes cuidan (bienestar y desgaste del staff)</p>
-                    <p class="type-label mt-2 text-gold-ink">Enfoque · Cuidado del cuerpo técnico y prevención de lesiones por sobrecarga</p>
-                    <p class="type-body mt-2 text-muted">Bajo la premisa de que un equipo técnico desbordado no puede sostener a un plantel, se implementan espacios de descarga y herramientas de gestión del estrés áulico, proveyendo a la institución el dispositivo formal de resguardo laboral que exige la normativa.</p>
-                  </div>
+                  <ol class="servicios-steps-track relative mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">01</span>
+                      <p class="mt-4 font-medium text-ink">Encuentro con la conducción</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Escuchar necesidades y conocer lo que el colegio ya hace.</p>
+                    </li>
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">02</span>
+                      <p class="mt-4 font-medium text-ink">Experiencia con el equipo adulto</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Vivir la metodología.</p>
+                    </li>
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">03</span>
+                      <p class="mt-4 font-medium text-ink">Prueba piloto</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Un nivel o algunos cursos, junto al Equipo de Orientación Escolar.</p>
+                    </li>
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">04</span>
+                      <p class="mt-4 font-medium text-ink">Evaluación y continuidad</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Revisar aprendizajes y ajustar el programa.</p>
+                    </li>
+                  </ol>
                 </div>
               </div>
-            </details>
-
-            <details class="servicios-disclosure-item">
-              <summary class="servicios-disclosure-summary">
-                <span class="type-card-title text-ink">Cómo proponemos empezar</span>
-                <span class="type-label text-muted">4 pasos</span>
-              </summary>
-              <ol class="servicios-disclosure-body servicios-start-steps grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <li class="border-t border-line/70 pt-4">
-                  <span class="num-tabular text-sm font-semibold tracking-[0.14em] text-olive-ink">01</span>
-                  <p class="mt-2 font-medium text-ink">Encuentro con la conducción</p>
-                  <p class="type-body mt-1.5 text-muted">Escuchar necesidades y conocer lo que el colegio ya hace.</p>
-                </li>
-                <li class="border-t border-line/70 pt-4">
-                  <span class="num-tabular text-sm font-semibold tracking-[0.14em] text-olive-ink">02</span>
-                  <p class="mt-2 font-medium text-ink">Experiencia con el equipo adulto</p>
-                  <p class="type-body mt-1.5 text-muted">Vivir la metodología.</p>
-                </li>
-                <li class="border-t border-line/70 pt-4">
-                  <span class="num-tabular text-sm font-semibold tracking-[0.14em] text-olive-ink">03</span>
-                  <p class="mt-2 font-medium text-ink">Prueba piloto</p>
-                  <p class="type-body mt-1.5 text-muted">Un nivel o algunos cursos, junto al Equipo de Orientación Escolar.</p>
-                </li>
-                <li class="border-t border-line/70 pt-4">
-                  <span class="num-tabular text-sm font-semibold tracking-[0.14em] text-olive-ink">04</span>
-                  <p class="mt-2 font-medium text-ink">Evaluación y continuidad</p>
-                  <p class="type-body mt-1.5 text-muted">Revisar aprendizajes y ajustar el programa.</p>
-                </li>
-              </ol>
-            </details>
-          </div>
-          </div>
-
-          <div data-anim="fade-up" data-delay="0.1" class="servicios-ambito-cta mt-8">
-            <button type="button" data-select-service="Ámbito educativo"
-              class="type-cta group inline-flex min-h-[44px] items-center gap-2 py-2 text-moss transition-colors hover:text-gold-ink cursor-pointer">
-              <span>Consultar ámbito educativo</span>
-              <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ámbito SuperW · Wellness corporativo -->
-        <div id="servicios-superw" class="servicios-ambito">
-          <header class="servicios-ambito-head grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div data-anim="fade-up" data-delay="0" class="lg:col-span-6">
-              <p class="type-label flex items-center gap-3 text-gold-ink">
-                <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left"
-                  aria-hidden="true"></span>
-                <span>Ámbito SuperW</span>
-              </p>
-              <h3 class="type-ambito mt-3 text-ink text-balance">
-                Fórmula SuperW para wellness corporativo
-              </h3>
             </div>
-            <div data-anim="fade-up" data-delay="0.12" class="lg:col-span-6 lg:pl-6">
-              <p class="type-lede text-muted">
-                Propuestas que sumamos a las propias para entrenar el bienestar del equipo con otros lenguajes del cuerpo y del vínculo.
-              </p>
+
+            <!-- ============================================================
+                 PANEL 03 · ÁMBITO SUPERW · WELLNESS CORPORATIVO (Folio sensorial 2 columnas)
+                 ============================================================ -->
+            <div id="servicios-superw" role="tabpanel" aria-labelledby="tab-servicios-superw" data-ambito-panel="superw"
+              hidden class="servicios-ambito-panel">
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Columna izquierda: Fotografía atmosférica + ancla botánica oscura -->
+                <div
+                  class="surface-dark surface-atmosphere-moss flex flex-col justify-between border-b border-leaf/15 bg-moss text-cream lg:col-span-5 lg:border-r lg:border-b-0">
+                  <div>
+                    <div class="servicios-media-frame relative aspect-[16/10] w-full overflow-hidden bg-night sm:aspect-[16/9] lg:aspect-[4/3]">
+                      <img src="/src/assets/images/servicios_superw_editorial_1797114227225.jpg"
+                        width="1200" height="900"
+                        alt="Espacio luminoso de madera natural y lino con sombras de hojas de olivo bañadas en luz cálida de mañana"
+                        loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                        class="h-full w-full object-cover object-center transition-transform duration-700 ease-out" />
+                      <div aria-hidden="true"
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-moss via-moss/28 to-transparent">
+                      </div>
+                    </div>
+
+                    <div class="px-6 pt-5 pb-7 sm:px-8 lg:px-10">
+                      <p class="type-label flex items-center gap-3 text-gold">
+                        <span class="inline-block h-px w-7 bg-gold/75" aria-hidden="true"></span>
+                        <span>Ámbito SuperW</span>
+                      </p>
+                      <h3 class="type-subsection mt-3.5 text-cream text-balance">
+                        Fórmula SuperW para wellness corporativo
+                      </h3>
+                      <p class="type-body mt-4 text-cream/86">
+                        Propuestas que sumamos a las propias para entrenar el bienestar del equipo con otros lenguajes del
+                        cuerpo y del vínculo.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mx-6 mb-7 border-t border-cream/14 pt-6 sm:mx-8 sm:mb-8 lg:mx-10 lg:mb-10">
+                    <p class="type-label text-leaf/90">7 propuestas complementarias</p>
+                    <button type="button" data-select-service="Fórmula SuperW"
+                      class="btn-slide btn-slide-leaf type-cta mt-3.5 min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-3.5 sm:w-auto cursor-pointer">
+                      <span>Consultar ámbito SuperW</span>
+                      <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Columna derecha: Índice curado 01–07 de alta factura editorial -->
+                <div class="flex flex-col justify-between bg-paper lg:col-span-7">
+                  <div class="flex items-center justify-between gap-4 border-b border-line/65 px-6 py-5 sm:px-9 lg:px-11">
+                    <span class="type-label text-olive-ink">Disciplinas y lenguajes</span>
+                    <span class="font-display text-sm italic text-muted">Elegí una propuesta para consultar</span>
+                  </div>
+
+                  <ul class="flex-1 divide-y divide-line/65">
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Biodanza"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">01</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Biodanza</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Body Beats"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">02</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Body Beats</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Constelaciones organizacionales"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">03</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Constelaciones organizacionales</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Bioenergética"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">04</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Bioenergética</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Grafología"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">05</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Grafología</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Team building gastronómico"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">06</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Team building gastronómico</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-select-service="Fórmula SuperW · Armonización de espacios"
+                        class="servicios-superw-row group flex min-h-[74px] w-full items-center justify-between gap-4 px-6 py-4.5 text-left sm:px-9 lg:px-11 cursor-pointer">
+                        <span class="flex items-baseline gap-5">
+                          <span class="font-display num-tabular text-xl text-olive-ink transition-colors group-hover:text-gold-ink">07</span>
+                          <span class="type-card-title text-ink transition-colors group-hover:text-moss">Armonización de espacios</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                          <span class="servicios-superw-hint type-label hidden text-gold-ink sm:inline">Consultar</span>
+                          <svg class="icon-svg shrink-0 text-sm text-olive-ink/75 transition-[transform,color] group-hover:translate-x-1 group-hover:text-gold-ink" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
-          </header>
-
-          <ul data-anim="fade-up" data-delay="0.18"
-            class="servicios-ambito-body servicios-offer-grid mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Biodanza</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Body Beats</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Constelaciones organizacionales</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Bioenergética</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Grafología</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Team building gastronómico</p>
-            </li>
-            <li class="border-t border-line/70 pt-4">
-              <p class="type-card-title text-ink">Armonización de espacios</p>
-            </li>
-          </ul>
-
-          <div data-anim="fade-up" data-delay="0.1" class="servicios-ambito-cta mt-8">
-            <button type="button" data-select-service="Fórmula SuperW"
-              class="type-cta group inline-flex min-h-[44px] items-center gap-2 py-2 text-moss transition-colors hover:text-gold-ink cursor-pointer">
-              <span>Consultar ámbito SuperW</span>
-              <svg class="icon-svg text-[1em] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
-            </button>
           </div>
         </div>
 
@@ -1806,23 +2106,20 @@
 
     <!-- ALIANZA PREVIEW · HERO HUMAN × KAIZEN2B -->
     <section data-section-animate
-      class="surface-dark surface-atmosphere-gold section-space-band relative bg-night text-cream">
-      <div aria-hidden="true"
-        class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent">
-      </div>
+      class="section-space-band relative bg-paper text-ink">
       <div class="layout-container">
         <div data-anim="slide-up" data-delay="0"
-          class="grid grid-cols-1 gap-8 rounded-sm border border-gold/35 bg-panel/85 p-6 shadow-[0_24px_48px_-30px_rgba(14,19,14,0.65)] sm:gap-10 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-12">
+          class="card-editorial card-editorial-featured grid grid-cols-1 gap-8 rounded-sm border border-gold-ink/35 bg-sand/75 p-6 shadow-[0_24px_48px_-34px_rgba(37,46,36,0.22)] sm:gap-10 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-12">
           <div class="lg:col-span-8">
-            <p data-anim="fade-up" data-delay="0.1" class="type-label flex items-center gap-3 text-gold">
-              <span data-anim="line-draw" data-delay="0.1" class="inline-block h-px w-7 bg-gold/75 origin-left"
+            <p data-anim="fade-up" data-delay="0.1" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-anim="line-draw" data-delay="0.1" class="inline-block h-px w-7 bg-gold-ink/65 origin-left"
                 aria-hidden="true"></span>
               <span>Mejora de procesos · junto a Kaizen2B</span>
             </p>
-            <h2 data-anim="fade-up" data-delay="0.22" class="type-section mt-3 text-cream">
+            <h2 data-anim="fade-up" data-delay="0.22" class="type-section mt-3 text-ink">
               Procesos sólidos, equipos preparados.
             </h2>
-            <p data-anim="fade-up" data-delay="0.34" class="type-lede mt-4 text-cream/88">
+            <p data-anim="fade-up" data-delay="0.34" class="type-lede mt-4 text-muted">
               Profesionalizar una empresa es mejorar sus procesos y preparar a su gente para sostenerlos. Integramos
               consultoría de procesos y certificaciones con gestión del cambio y desarrollo de equipos.
             </p>
@@ -1831,11 +2128,11 @@
           <div data-anim="fade-up" data-delay="0.45"
             class="flex flex-col items-stretch gap-3 sm:items-start lg:col-span-4 lg:items-end">
             <a href="#mejora-de-procesos" data-open-procesos
-              class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-7 pe-6.5 py-4 sm:w-auto">
+              class="btn-slide btn-slide-moss type-cta min-h-[48px] w-full justify-center rounded-sm ps-7 pe-6.5 py-4 sm:w-auto">
               <span>Ver Mejora de procesos</span>
               <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
             </a>
-            <p class="text-sm text-cream/74">
+            <p class="text-sm text-muted">
               Propuesta conjunta para PyMEs en crecimiento
             </p>
           </div>
@@ -1940,8 +2237,8 @@
                     Respuesta directa del equipo fundador
                   </p>
                 </div>
-                <span class="type-label inline-flex items-center gap-2 text-leaf">
-                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-leaf" aria-hidden="true"></span>
+                <span class="type-label inline-flex items-center gap-2.5 text-leaf">
+                  <span class="inline-block h-px w-4 bg-leaf/70" aria-hidden="true"></span>
                   <span>Sin compromiso</span>
                 </span>
               </div>
@@ -2424,12 +2721,12 @@
     </section>
 
     <!-- Resultados que buscamos + Para quién + CTA -->
-    <section data-procesos-section class="surface-dark surface-atmosphere-gold section-space-lg bg-night text-cream">
+    <section data-procesos-section class="section-space-lg border-t border-line/70 bg-tint text-ink">
       <div class="layout-container">
         <div class="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:gap-8">
           <!-- Panel 01 · Resultados -->
           <div data-p-anim="slide-up" data-delay="0.06"
-            class="card-editorial card-editorial-dark flex h-full flex-col justify-between rounded-sm border border-cream/14 bg-panel/78 p-7 sm:p-9 lg:p-10">
+            class="surface-dark card-editorial card-editorial-dark flex h-full flex-col justify-between rounded-sm border border-gold/25 bg-night p-7 text-cream shadow-[0_24px_48px_-32px_rgba(37,46,36,0.45)] sm:p-9 lg:p-10">
             <div>
               <div class="flex items-baseline justify-between gap-3 border-b border-cream/12 pb-4">
                 <p class="type-label text-gold">Propósito</p>
@@ -2447,19 +2744,19 @@
             <ul
               class="mt-8 grid grid-cols-1 gap-x-4 gap-y-2 border-t border-cream/12 pt-5 text-sm text-leaf/90 sm:grid-cols-2">
               <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
                 <span>Simples y medibles</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
                 <span>Mayor autonomía</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
                 <span>Adopción efectiva</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
                 <span>Mejora sostenida</span>
               </li>
             </ul>
@@ -2467,7 +2764,7 @@
 
           <!-- Panel 02 · Para quién -->
           <div data-p-anim="slide-up" data-delay="0.2"
-            class="card-editorial card-editorial-dark surface-atmosphere-moss flex h-full flex-col justify-between rounded-sm border border-leaf/22 bg-moss/92 p-7 sm:p-9 lg:p-10">
+            class="surface-dark card-editorial card-editorial-dark surface-atmosphere-moss flex h-full flex-col justify-between rounded-sm border border-leaf/22 bg-moss p-7 text-cream shadow-[0_24px_48px_-32px_rgba(37,46,36,0.4)] sm:p-9 lg:p-10">
             <div>
               <div class="flex items-baseline justify-between gap-3 border-b border-cream/14 pb-4">
                 <p class="type-label text-leaf">A quién acompañamos</p>
@@ -2482,8 +2779,8 @@
               </p>
             </div>
 
-            <div class="mt-8 flex items-center gap-3 border-t border-cream/14 pt-5 text-sm text-cream/80">
-              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-leaf" aria-hidden="true"></span>
+            <div class="mt-8 flex items-center gap-3 border-t border-cream/14 pt-5 text-sm text-cream/82">
+              <span class="inline-block h-px w-4 shrink-0 bg-leaf/80" aria-hidden="true"></span>
               <span>Orden operativo · Sistemas · Certificaciones con el equipo adentro</span>
             </div>
           </div>
@@ -2491,28 +2788,28 @@
 
         <!-- CTA de retorno a Contacto con chip activo -->
         <div data-p-anim="fade-up" data-delay="0.32"
-          class="mt-14 flex flex-col items-stretch justify-between gap-8 border-t border-cream/15 pt-11 sm:mt-16 sm:items-start sm:pt-12 lg:flex-row lg:items-end">
+          class="mt-14 flex flex-col items-stretch justify-between gap-8 border-t border-line/75 pt-11 sm:mt-16 sm:items-start sm:pt-12 lg:flex-row lg:items-end">
           <div>
-            <p class="type-label flex items-center gap-3 text-gold">
-              <span class="inline-block h-px w-7 bg-gold/65" aria-hidden="true"></span>
+            <p class="type-label flex items-center gap-3 text-gold-ink">
+              <span class="inline-block h-px w-7 bg-gold-ink/65" aria-hidden="true"></span>
               <span>Próximo paso</span>
             </p>
-            <p class="type-subsection mt-3 max-w-[34ch] text-cream">
+            <p class="type-subsection mt-3 max-w-[34ch] text-ink">
               ¿Querés ordenar procesos y preparar al equipo en el mismo recorrido?
             </p>
-            <p class="type-body mt-3 text-cream/80">
+            <p class="type-body mt-3 text-muted">
               Coordinemos una primera conversación para revisar tu escenario.
             </p>
           </div>
 
           <div class="flex flex-col items-stretch gap-3 sm:items-start lg:shrink-0 lg:items-end">
             <button type="button" data-select-service="Mejora de procesos"
-              class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-4 text-center whitespace-normal sm:w-auto sm:ps-7 sm:pe-6.5 cursor-pointer">
+              class="btn-slide btn-slide-moss type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-4 text-center whitespace-normal sm:w-auto sm:ps-7 sm:pe-6.5 cursor-pointer">
               <span>Quiero una consulta sobre Mejora de procesos</span>
               <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
             </button>
             <button type="button" data-route-landing
-              class="group inline-flex min-h-[44px] items-center justify-center gap-2 py-2 text-sm text-leaf/90 transition-colors hover:text-gold sm:justify-start cursor-pointer">
+              class="group inline-flex min-h-[44px] items-center justify-center gap-2 py-2 text-sm text-moss transition-colors hover:text-gold-ink sm:justify-start cursor-pointer">
               <svg class="icon-svg text-xs motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" aria-hidden="true" focusable="false"><use href="#icon-arrow-left" /></svg>
               <span>Volver al inicio de Posibilia</span>
             </button>
@@ -2523,24 +2820,24 @@
   </main>
 
   <!-- FOOTER EDITORIAL -->
-  <footer class="surface-dark footer-atmosphere relative overflow-hidden border-t border-cream/12 bg-ink text-cream/82">
+  <footer class="surface-dark footer-atmosphere footer-surface relative overflow-hidden border-t border-gold/20 text-cream/85">
     <!-- Subtle film grain texture -->
     <div class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
     <!-- Luminous top architectural accent rule -->
     <div
       aria-hidden="true"
-      class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-gold/45 to-transparent"
+      class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-gold/55 to-transparent"
     ></div>
 
-    <div class="layout-container footer-safe relative z-10 pt-11 pb-8 sm:pt-12 sm:pb-9 lg:pt-14">
-      <div class="grid grid-cols-1 gap-9 text-center sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:text-left lg:grid-cols-12 lg:items-start lg:gap-0">
+    <div class="layout-container footer-safe relative z-10 pt-12 pb-8 sm:pt-14 sm:pb-10 lg:pt-16">
+      <div class="grid grid-cols-1 divide-y divide-cream/10 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         <!-- Columna 1 · Marca y ubicación -->
-        <div class="flex flex-col items-center sm:col-span-2 sm:items-start lg:col-span-4 lg:pr-10">
+        <div class="flex flex-col items-center pb-8 text-center sm:items-start sm:text-left lg:col-span-5 lg:justify-between lg:pr-12 lg:pb-0">
           <a
             href="#inicio"
             data-route-landing
-            class="brand-lockup brand-lockup-footer group inline-flex items-center gap-3"
+            class="brand-lockup brand-lockup-footer group inline-flex items-center gap-3.5"
             aria-label="Posibilia"
           >
             <svg class="brand-mark shrink-0" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
@@ -2551,25 +2848,27 @@
             </span>
           </a>
 
-          <p class="mt-4 inline-flex items-center gap-2 text-sm text-cream/72">
-            <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false"><use href="#icon-location-dot" /></svg>
-            <span>Buenos Aires · Presencial y remoto</span>
-          </p>
+          <div class="mt-6 flex flex-col items-center gap-3 sm:items-start lg:mt-8">
+            <span class="hidden h-px w-10 bg-gold/45 sm:block" aria-hidden="true"></span>
+            <p class="inline-flex items-center gap-2.5 text-sm tracking-[0.01em] text-cream/76">
+              <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false"><use href="#icon-location-dot" /></svg>
+              <span>Buenos Aires · Presencial y remoto</span>
+            </p>
+          </div>
         </div>
 
         <!-- Columna 2 · Contacto directo -->
-        <div class="flex flex-col items-center sm:items-start lg:col-span-4 lg:border-l lg:border-cream/12 lg:px-10">
+        <div class="flex flex-col items-center py-8 text-center sm:items-start sm:text-left lg:col-span-4 lg:px-10 lg:py-0">
           <p class="type-label inline-flex items-center gap-2.5 text-gold">
             <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
             <span>Contacto</span>
           </p>
 
-          <div class="mt-4 flex flex-col items-center gap-2.5 text-sm sm:items-start">
+          <div class="mt-5 flex flex-col items-center gap-3.5 sm:items-start">
             <a
               href="mailto:hola@herohuman.com.ar"
-              class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-leaf transition-colors hover:text-gold sm:min-h-0"
+              class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 pb-1 font-display text-[1.25rem] leading-snug font-normal tracking-[-0.01em] text-cream transition-colors hover:text-leaf sm:min-h-0 sm:text-[1.375rem]"
             >
-              <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false"><use href="#icon-envelope" /></svg>
               <span>hola@herohuman.com.ar</span>
             </a>
 
@@ -2577,32 +2876,35 @@
               href="https://wa.me/5491100000000?text=Hola%20Posibilia%2C%20les%20escribo%20desde%20la%20web.%20Quiero%20conversar%20sobre%20un%20equipo."
               target="_blank"
               rel="noopener noreferrer"
-              class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-cream/82 transition-colors hover:text-leaf sm:min-h-0"
+              class="footer-link group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-sm font-medium text-leaf/92 transition-colors hover:text-gold sm:min-h-0"
             >
-              <svg class="icon-svg text-xs text-leaf/85" aria-hidden="true" focusable="false"><use href="#icon-whatsapp" /></svg>
+              <svg class="icon-svg text-sm text-leaf" aria-hidden="true" focusable="false"><use href="#icon-whatsapp" /></svg>
               <span>WhatsApp directo</span>
+              <svg class="icon-svg text-[0.75em] opacity-75 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
             </a>
           </div>
         </div>
 
         <!-- Columna 3 · LinkedIn -->
-        <div class="flex flex-col items-center sm:items-start lg:col-span-4 lg:border-l lg:border-cream/12 lg:pl-10">
+        <div class="flex flex-col items-center pt-8 text-center sm:items-start sm:text-left lg:col-span-3 lg:pt-0 lg:pl-10">
           <p class="type-label inline-flex items-center gap-2.5 text-gold">
             <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
             <span>LinkedIn</span>
           </p>
 
-          <div class="mt-4 flex flex-col items-center gap-2.5 text-sm sm:items-start">
+          <div class="mt-4 flex w-full max-w-[240px] flex-col divide-y divide-cream/10 sm:max-w-none">
             <a
               href="https://www.linkedin.com/in/rominaeppel/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Romina Eppel — LinkedIn"
-              class="group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-cream/82 transition-colors hover:text-leaf sm:min-h-0"
+              class="footer-social-link group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm font-medium text-cream/86 transition-colors hover:text-leaf"
             >
-              <svg class="icon-svg text-xs text-leaf/85" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
-              <span>Romina Eppel</span>
-              <svg class="icon-svg text-[0.72em] opacity-60 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
+              <span class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-xs text-leaf/80 transition-colors group-hover:text-gold" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
+                <span>Romina Eppel</span>
+              </span>
+              <svg class="icon-svg text-[0.75em] text-cream/55 transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
             </a>
 
             <a
@@ -2610,19 +2912,21 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Hernán Yanco — LinkedIn"
-              class="group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-cream/82 transition-colors hover:text-leaf sm:min-h-0"
+              class="footer-social-link group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm font-medium text-cream/86 transition-colors hover:text-leaf"
             >
-              <svg class="icon-svg text-xs text-leaf/85" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
-              <span>Hernán Yanco</span>
-              <svg class="icon-svg text-[0.72em] opacity-60 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
+              <span class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-xs text-leaf/80 transition-colors group-hover:text-gold" aria-hidden="true" focusable="false"><use href="#icon-linkedin" /></svg>
+                <span>Hernán Yanco</span>
+              </span>
+              <svg class="icon-svg text-[0.75em] text-cream/55 transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" focusable="false"><use href="#icon-external" /></svg>
             </a>
           </div>
         </div>
       </div>
 
       <!-- Bottom Bar -->
-      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-cream/12 pt-6 text-center sm:flex-row sm:items-center sm:text-left">
-        <span class="text-xs text-cream/72">© 2026 Posibilia</span>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-6 text-center sm:flex-row sm:items-center sm:text-left lg:mt-12">
+        <span class="num-tabular text-xs tracking-[0.04em] text-cream/65">© 2026 Posibilia</span>
 
         <button
           type="button"
@@ -2630,8 +2934,8 @@
           class="control-press type-cta group inline-flex min-h-[44px] shrink-0 items-center gap-3 whitespace-nowrap text-cream/80 transition-[scale,color] duration-150 ease-out hover:text-leaf enabled:active:scale-[0.96] cursor-pointer"
         >
           <span>Volver arriba</span>
-          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cream/35 transition-colors group-hover:border-leaf group-hover:bg-leaf group-hover:text-ink">
-            <svg class="icon-svg text-sm motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-arrow-up" /></svg>
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-cream/28 bg-cream/[0.03] transition-colors group-hover:border-leaf group-hover:bg-leaf group-hover:text-ink">
+            <svg class="icon-svg text-xs motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-arrow-up" /></svg>
           </span>
         </button>
       </div>
