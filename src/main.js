@@ -258,26 +258,31 @@ function setActiveNav(sectionId) {
   });
 }
 
+const AMBITO_HASH_TO_KEY = {
+  'servicios-empresas': 'empresas',
+  'servicios-educativo': 'educativo',
+  'servicios-superw': 'superw',
+};
+
+let activateServiciosAmbitoFn = null;
+
 function scrollToSection(sectionId) {
   if (!sectionId || sectionId === 'inicio') {
     smoothScrollToY(0);
     return;
   }
-  const target = document.getElementById(sectionId);
+  const ambitoKey = AMBITO_HASH_TO_KEY[sectionId];
+  if (ambitoKey && typeof activateServiciosAmbitoFn === 'function') {
+    activateServiciosAmbitoFn(ambitoKey, { animate: false });
+  }
+  const target = ambitoKey
+    ? document.getElementById('servicios')
+    : document.getElementById(sectionId);
   if (!target) {
     smoothScrollToY(0);
     return;
   }
-  let headerOffset = header ? header.offsetHeight + 8 : 78;
-  const ambitoNav = document.querySelector('.servicios-ambito-nav');
-  if (
-    ambitoNav &&
-    (sectionId === 'servicios-empresas' ||
-      sectionId === 'servicios-educativo' ||
-      sectionId === 'servicios-superw')
-  ) {
-    headerOffset += ambitoNav.offsetHeight + 8;
-  }
+  const headerOffset = header ? header.offsetHeight + 8 : 78;
   const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
   smoothScrollToY(targetTop);
 }
@@ -2102,49 +2107,119 @@ function initTestimonialCarousel() {
 }
 
 /* ==========================================================================
-   Servicios · ámbito jump-nav active state
+   Servicios · Selector de ámbitos (Empresas / Educativo / SuperW) + Niveles
    ========================================================================== */
-function initServiciosAmbitoNav() {
-  const nav = document.querySelector('.servicios-ambito-nav');
-  if (!nav) return;
+function bindAccessibleTabs({ tabSelector, panelSelector, tabAttr, panelAttr, onAfterActivate }) {
+  const tabs = Array.from(document.querySelectorAll(tabSelector));
+  const panels = Array.from(document.querySelectorAll(panelSelector));
+  if (!tabs.length || !panels.length) return null;
 
-  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
-  const sections = links
-    .map((link) => {
-      const id = (link.getAttribute('href') || '').slice(1);
-      const el = id ? document.getElementById(id) : null;
-      return el ? { link, el } : null;
-    })
-    .filter(Boolean);
+  const activate = (key, options = {}) => {
+    const { animate = true, focusTab = false, refreshTriggers = true } = options;
+    const activeTab = tabs.find((tab) => tab.getAttribute(tabAttr) === key) || tabs[0];
+    const resolvedKey = activeTab.getAttribute(tabAttr);
 
-  if (!sections.length) return;
-
-  const setActive = (activeLink) => {
-    links.forEach((link) => {
-      const on = link === activeLink;
-      link.classList.toggle('is-active', on);
-      if (on) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+    tabs.forEach((tab) => {
+      const isSelected = tab === activeTab;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
+
+    let activePanel = null;
+    panels.forEach((panel) => {
+      const isMatch = panel.getAttribute(panelAttr) === resolvedKey;
+      panel.hidden = !isMatch;
+      if (isMatch) activePanel = panel;
+    });
+
+    if (focusTab) {
+      activeTab.focus({ preventScroll: true });
+    }
+
+    if (activePanel && animate) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      gsap.killTweensOf(activePanel);
+      if (prefersReduced) {
+        gsap.set(activePanel, { clearProps: 'opacity,transform' });
+      } else {
+        gsap.fromTo(
+          activePanel,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out',
+            clearProps: 'opacity,transform',
+          },
+        );
+      }
+    }
+
+    if (typeof onAfterActivate === 'function') {
+      onAfterActivate(activePanel, resolvedKey);
+    }
+
+    if (refreshTriggers && typeof ScrollTrigger !== 'undefined') {
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (!visible.length) return;
-      const match = sections.find((item) => item.el === visible[0].target);
-      if (match) setActive(match.link);
-    },
-    {
-      rootMargin: '-30% 0px -55% 0px',
-      threshold: [0.08, 0.2, 0.35],
-    },
-  );
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute(tabAttr);
+      if (key) activate(key, { animate: true });
+    });
 
-  sections.forEach(({ el }) => observer.observe(el));
-  setActive(sections[0].link);
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = tabs.length - 1;
+      }
+      if (nextIndex === null) return;
+      event.preventDefault();
+      const nextKey = tabs[nextIndex].getAttribute(tabAttr);
+      if (nextKey) activate(nextKey, { animate: true, focusTab: true });
+    });
+  });
+
+  return activate;
+}
+
+function initServiciosTabs() {
+  activateServiciosAmbitoFn = bindAccessibleTabs({
+    tabSelector: '[data-ambito-tab]',
+    panelSelector: '[data-ambito-panel]',
+    tabAttr: 'data-ambito-tab',
+    panelAttr: 'data-ambito-panel',
+    onAfterActivate: (activePanel) => {
+      if (!activePanel) return;
+      // Ensure any cards inside the newly visible panel are fully legible
+      const hiddenCards = activePanel.querySelectorAll('[data-card-item]');
+      if (hiddenCards.length) {
+        gsap.set(hiddenCards, { opacity: 1, y: 0, clearProps: 'transform' });
+      }
+    },
+  });
+
+  bindAccessibleTabs({
+    tabSelector: '[data-edu-level-tab]',
+    panelSelector: '[data-edu-level-panel]',
+    tabAttr: 'data-edu-level-tab',
+    panelAttr: 'data-edu-level-panel',
+  });
+
+  const initialHashKey = AMBITO_HASH_TO_KEY[(window.location.hash || '').slice(1)];
+  if (initialHashKey && typeof activateServiciosAmbitoFn === 'function') {
+    activateServiciosAmbitoFn(initialHashKey, { animate: false, refreshTriggers: false });
+  }
 }
 
 /* ==========================================================================
@@ -2173,7 +2248,7 @@ function init() {
 
   initGSAPChoreography();
   initTestimonialCarousel();
-  initServiciosAmbitoNav();
+  initServiciosTabs();
   setSelectedService(state.selectedService);
 }
 
