@@ -268,7 +268,16 @@ function scrollToSection(sectionId) {
     smoothScrollToY(0);
     return;
   }
-  const headerOffset = header ? header.offsetHeight + 8 : 78;
+  let headerOffset = header ? header.offsetHeight + 8 : 78;
+  const ambitoNav = document.querySelector('.servicios-ambito-nav');
+  if (
+    ambitoNav &&
+    (sectionId === 'servicios-empresas' ||
+      sectionId === 'servicios-educativo' ||
+      sectionId === 'servicios-superw')
+  ) {
+    headerOffset += ambitoNav.offsetHeight + 8;
+  }
   const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
   smoothScrollToY(targetTop);
 }
@@ -2093,6 +2102,52 @@ function initTestimonialCarousel() {
 }
 
 /* ==========================================================================
+   Servicios · ámbito jump-nav active state
+   ========================================================================== */
+function initServiciosAmbitoNav() {
+  const nav = document.querySelector('.servicios-ambito-nav');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const sections = links
+    .map((link) => {
+      const id = (link.getAttribute('href') || '').slice(1);
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  const setActive = (activeLink) => {
+    links.forEach((link) => {
+      const on = link === activeLink;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (!visible.length) return;
+      const match = sections.find((item) => item.el === visible[0].target);
+      if (match) setActive(match.link);
+    },
+    {
+      rootMargin: '-30% 0px -55% 0px',
+      threshold: [0.08, 0.2, 0.35],
+    },
+  );
+
+  sections.forEach(({ el }) => observer.observe(el));
+  setActive(sections[0].link);
+}
+
+/* ==========================================================================
    Bootstrap Initial Route & Animations
    ========================================================================== */
 function init() {
@@ -2118,6 +2173,7 @@ function init() {
 
   initGSAPChoreography();
   initTestimonialCarousel();
+  initServiciosAmbitoNav();
   setSelectedService(state.selectedService);
 }
 
