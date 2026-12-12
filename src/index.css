@@ -224,20 +224,20 @@
 @layer components {
   .type-hero {
     font-family: var(--font-display);
-    /* Manifiesto multi-línea: voz display sin comerse el viewport */
-    font-size: calc(clamp(1.625rem, 3.4vw, 2.65rem) * var(--type-scale));
-    line-height: 1.18;
+    /* Manifiesto: medida controlada; sin balance (rompe el corte editorial) */
+    font-size: calc(clamp(1.7rem, 3.55vw, 2.85rem) * var(--type-scale));
+    line-height: 1.16;
     letter-spacing: -0.022em;
     font-weight: 400;
     font-optical-sizing: auto;
-    text-wrap: balance;
+    text-wrap: unset;
   }
 
   .type-hero-punch {
     display: inline-block;
-    margin-top: 0.35em;
-    font-size: 0.92em;
-    line-height: 1.22;
+    margin-top: 0.55em;
+    font-size: 0.9em;
+    line-height: 1.2;
     letter-spacing: -0.018em;
   }
 
@@ -265,6 +265,15 @@
     line-height: 1.16;
     letter-spacing: var(--tracking-card);
     font-weight: 400;
+  }
+
+  /* Below section H2; above card titles — clear step for ámbito blocks */
+  .type-ambito {
+    font-family: var(--font-display);
+    font-size: calc(clamp(1.35rem, 2vw, 1.75rem) * var(--type-scale));
+    line-height: 1.2;
+    letter-spacing: var(--tracking-card);
+    font-weight: 500;
   }
 
   .type-statement-lg {
@@ -738,6 +747,176 @@
   background-color: var(--color-gold);
 }
 
+.card-editorial-featured {
+  box-shadow: 0 18px 36px -28px rgba(37, 46, 36, 0.32);
+}
+
+.card-editorial-featured::after {
+  transform: scaleX(1);
+  background-color: var(--color-gold-ink);
+}
+
+/* Servicios · jump nav de ámbitos + shell compartido */
+.servicios-ambito-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0;
+  margin-top: calc(clamp(1.75rem, 2.8vw, 2.5rem) * var(--space-density));
+  padding-block: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
+  position: sticky;
+  top: calc(4.25rem + env(safe-area-inset-top, 0px));
+  z-index: 20;
+  background-color: color-mix(in srgb, var(--color-tint) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.servicios-ambito-nav a {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-cta);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-moss);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.85rem;
+  transition: color var(--dur-base) ease-out;
+}
+
+.servicios-ambito-nav a:not(:last-child) {
+  border-right: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent);
+}
+
+.servicios-ambito-nav a:hover,
+.servicios-ambito-nav a:focus-visible {
+  color: var(--color-gold-ink);
+}
+
+.servicios-ambito-nav a.is-active {
+  color: var(--color-gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 1.5px;
+}
+
+.servicios-ambito-nav a:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 2px;
+}
+
+#servicios-empresas,
+#servicios-educativo,
+#servicios-superw {
+  scroll-margin-top: calc(7.5rem + env(safe-area-inset-top, 0px));
+}
+
+.servicios-ambito + .servicios-ambito {
+  margin-top: calc(clamp(2.75rem, 4.2vw, 4rem) * var(--space-density));
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  padding-top: calc(clamp(2.75rem, 4.2vw, 4rem) * var(--space-density));
+}
+
+.servicios-ambito-cta .type-cta {
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 65%, transparent);
+  padding-top: 0.85rem;
+}
+
+.servicios-offer-grid .type-body {
+  max-width: 36ch;
+}
+
+/* Servicios · disclosure educativo */
+.servicios-disclosure-item {
+  border: 1px solid color-mix(in srgb, var(--color-line) 85%, transparent);
+  border-radius: 2px;
+  background-color: color-mix(in srgb, var(--color-paper) 88%, var(--color-tint));
+}
+
+.servicios-disclosure-summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  align-items: center;
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.servicios-disclosure-summary .type-card-title {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.servicios-disclosure-summary .type-label {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.servicios-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.servicios-disclosure-summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / -1;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.5px solid var(--color-olive-ink);
+  border-bottom: 1.5px solid var(--color-olive-ink);
+  transform: rotate(45deg);
+  transition: transform 220ms var(--ease-out-expo);
+  flex-shrink: 0;
+  align-self: center;
+  justify-self: end;
+}
+
+@media (max-width: 639px) {
+  .servicios-disclosure-tag {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
+
+.servicios-disclosure-item[open] > .servicios-disclosure-summary::after {
+  transform: rotate(225deg);
+  margin-top: 0.2rem;
+}
+
+.servicios-disclosure-summary:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 2px;
+}
+
+.servicios-disclosure-body {
+  padding: 0 1.25rem 1.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  padding-top: 1.15rem;
+}
+
+.servicios-disclosure-body.type-body,
+.servicios-disclosure-body .type-body {
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servicios-disclosure-summary::after {
+    transition: none;
+  }
+}
+
 /* Audience qualification matrix cells (¿Es para vos?) */
 .audience-cell {
   position: relative;
@@ -1060,13 +1239,12 @@
 @media (max-height: 540px) and (orientation: landscape) {
   .hero-landscape-compact {
     min-height: auto;
-    padding-top: 5.5rem;
-    padding-bottom: 4.5rem;
+    padding-top: 5.25rem;
+    padding-bottom: 3.75rem;
   }
 
   .hero-landscape-compact .hero-strip {
-    margin-top: 2rem;
-    padding-top: 1.25rem;
+    margin-top: 1.75rem;
   }
 }
 
