@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 48" width="205" height="39" fill="none">
+  <!-- Sello / Monograma P -->
+  <rect x="2" y="6" width="36" height="36" rx="10" stroke="#D8E1A8" stroke-width="1.8"/>
+  <text x="20" y="31" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="23" font-style="italic" font-weight="600" fill="#D8E1A8">P</text>
+
+  <!-- Nombre completo limpio -->
+  <text x="50" y="32" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" letter-spacing="-0.3">
+    <tspan fill="#F4F4EC" font-weight="500">Posibil</tspan><tspan fill="#D8E1A8" font-style="italic" font-weight="500">ia</tspan>
+  </text>
+</svg>

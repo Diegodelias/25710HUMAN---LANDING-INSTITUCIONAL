@@ -1,4 +1,3 @@
-import '@fortawesome/fontawesome-free/css/all.min.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -6,25 +5,27 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
- * Hero Human — Pure Vanilla JS + GSAP Section-by-Section Choreography
+ * Posibilia — Pure Vanilla JS + GSAP Section-by-Section Choreography
  * Inspired by Efor demo-06 (fadeInDown, staggered fadeInUp 150ms cadence,
  * slideInUp panels, zoomIn portraits, jet-timeline progress & scroll parallax).
  */
 
-const WHATSAPP_NUMBER = '5491100000000';
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5491100000000';
 const CONTACT_EMAIL = 'hola@herohuman.com.ar';
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '';
 
 const state = {
   activeView: 'landing', // 'landing' | 'procesos'
   selectedService: '',
   procesosTriggers: [],
+  procesosTweens: [],
   activeScrollTween: null,
   syncCarouselAutoplay: null,
 };
 
 const PAGE_TITLES = {
-  landing: 'Hero Human — Equipos y liderazgo que rinden sin desgastarse',
-  procesos: 'Mejora de procesos · junto a Kaizen2B — Hero Human',
+  landing: 'Posibilia — Equipos y liderazgo que rinden sin desgastarse',
+  procesos: 'Mejora de procesos · junto a Kaizen2B — Posibilia',
 };
 
 /* ==========================================================================
@@ -34,6 +35,7 @@ const header = document.getElementById('site-header');
 const scrollProgress = document.getElementById('scroll-progress');
 const viewLanding = document.getElementById('view-landing');
 const viewProcesos = document.getElementById('view-procesos');
+const siteFooter = document.querySelector('footer');
 
 const mobileDrawer = document.getElementById('mobile-drawer');
 const mobileOpenBtn = document.getElementById('mobile-menu-open');
@@ -59,20 +61,20 @@ const mobileNavLinks = Array.from(document.querySelectorAll('[data-mobile-nav-li
    Direct Contact Link Prefill + Dismissible Service Chip
    ========================================================================== */
 function buildContactUrls(serviceName) {
-  let waText = 'Hola Hero Human, te escribo desde la web. Quiero conversar sobre un equipo.';
-  let mailSubject = 'Consulta desde la web';
-  let mailBody = 'Hola Hero Human,\n\nQuiero conversar sobre un equipo.';
+  let waText = 'Hola Posibilia, les escribo desde la web. Quiero conversar sobre un equipo.';
+  let mailSubject = 'Consulta desde la web — Posibilia';
+  let mailBody = 'Hola Posibilia,\n\nQuiero conversar sobre un equipo.';
 
   if (serviceName === 'Mejora de procesos') {
     waText =
-      'Hola Hero Human, te escribo desde la web. Quiero consultar por Mejora de procesos junto a Kaizen2B.';
-    mailSubject = 'Consulta sobre Mejora de procesos';
+      'Hola Posibilia, les escribo desde la web. Quiero consultar por Mejora de procesos junto a Kaizen2B.';
+    mailSubject = 'Consulta desde la web — Mejora de procesos';
     mailBody =
-      'Hola Hero Human,\n\nQuiero consultar por Mejora de procesos junto a Kaizen2B.';
+      'Hola Posibilia,\n\nQuiero consultar por Mejora de procesos junto a Kaizen2B.';
   } else if (serviceName) {
-    waText = `Hola Hero Human, te escribo desde la web. Quiero consultar por ${serviceName}.`;
-    mailSubject = `Consulta sobre ${serviceName}`;
-    mailBody = `Hola Hero Human,\n\nQuiero consultar por ${serviceName}.`;
+    waText = `Hola Posibilia, les escribo desde la web. Quiero consultar por ${serviceName}.`;
+    mailSubject = `Consulta desde la web — ${serviceName}`;
+    mailBody = `Hola Posibilia,\n\nQuiero consultar por ${serviceName}.`;
   }
 
   return {
@@ -124,10 +126,18 @@ function getDrawerFocusable() {
   );
 }
 
+function setBackgroundInert(isInert) {
+  [header, viewLanding, viewProcesos, siteFooter].forEach((el) => {
+    if (el) el.inert = isInert;
+  });
+}
+
 function openMobileDrawer() {
   if (!mobileDrawer || !mobileOpenBtn) return;
+  mobileDrawer.inert = false;
   mobileDrawer.setAttribute('aria-hidden', 'false');
   mobileOpenBtn.setAttribute('aria-expanded', 'true');
+  setBackgroundInert(true);
   document.body.style.overflow = 'hidden';
   requestAnimationFrame(() => {
     if (mobileCloseBtn) mobileCloseBtn.focus({ preventScroll: true });
@@ -139,7 +149,9 @@ function closeMobileDrawer(options = {}) {
   if (!mobileDrawer || !mobileOpenBtn) return;
   const wasOpen = mobileDrawer.getAttribute('aria-hidden') === 'false';
   mobileDrawer.setAttribute('aria-hidden', 'true');
+  mobileDrawer.inert = true;
   mobileOpenBtn.setAttribute('aria-expanded', 'false');
+  setBackgroundInert(false);
   document.body.style.overflow = '';
   if (wasOpen && restoreFocus) {
     mobileOpenBtn.focus({ preventScroll: true });
@@ -267,6 +279,8 @@ function scrollToSection(sectionId) {
 function clearProcesosScrollTriggers() {
   state.procesosTriggers.forEach((st) => st.kill());
   state.procesosTriggers = [];
+  state.procesosTweens.forEach((tw) => tw.kill());
+  state.procesosTweens = [];
 }
 
 function initProcesosScrollChoreography() {
@@ -274,18 +288,205 @@ function initProcesosScrollChoreography() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
 
-  gsap.fromTo(
+  const trackTween = (tw) => {
+    if (tw) state.procesosTweens.push(tw);
+    return tw;
+  };
+
+  /* --------------------------------------------------------------------
+     Hero Banner Choreography (Editorial reveal + Kaizen orbital cycles)
+     -------------------------------------------------------------------- */
+  const heroTl = trackTween(gsap.timeline());
+
+  heroTl.fromTo(
     '.procesos-enter',
-    { opacity: 0, y: 16 },
+    { opacity: 0, y: 18 },
     {
       opacity: 1,
       y: 0,
-      duration: 0.48,
-      stagger: { each: 0.05, amount: 0.18 },
+      duration: 0.54,
+      stagger: { each: 0.06, amount: 0.22 },
       ease: 'expo.out',
       clearProps: 'opacity,transform',
-    }
+    },
+    0
   );
+
+  const heroRule = viewProcesos?.querySelector('[data-procesos-hero-rule]');
+  if (heroRule) {
+    heroTl.fromTo(
+      heroRule,
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.56, ease: 'expo.out', clearProps: 'transform' },
+      0.08
+    );
+  }
+
+  const heroCard = viewProcesos?.querySelector('[data-procesos-card]');
+  const heroCardRows = viewProcesos?.querySelectorAll('[data-procesos-card-row]');
+  const heroCardSheen = viewProcesos?.querySelector('[data-procesos-card-sheen]');
+
+  if (heroCard) {
+    heroTl.fromTo(
+      heroCard,
+      { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, duration: 0.64, ease: 'expo.out', clearProps: 'opacity,transform' },
+      0.14
+    );
+  }
+
+  if (heroCardRows?.length) {
+    heroTl.fromTo(
+      heroCardRows,
+      { opacity: 0, x: -10 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.48,
+        stagger: 0.08,
+        ease: 'expo.out',
+        clearProps: 'opacity,transform',
+      },
+      0.28
+    );
+  }
+
+  if (heroCardSheen) {
+    heroTl.fromTo(
+      heroCardSheen,
+      { xPercent: -110, opacity: 0.9 },
+      { xPercent: 320, opacity: 0, duration: 1.25, ease: 'power2.inOut' },
+      0.42
+    );
+  }
+
+  // Architectural Kaizen orbital rings: subtle entrance + slow living counter-rotation
+  const procesosHero = document.getElementById('procesos-hero');
+  const ambientLoops = [];
+
+  if (procesosHero) {
+    const orbitSvg = procesosHero.querySelector('[data-procesos-orbit-svg]');
+    const outerRing = procesosHero.querySelector('[data-orbit-ring="outer"]');
+    const midRing = procesosHero.querySelector('[data-orbit-ring="mid"]');
+    const innerRing = procesosHero.querySelector('[data-orbit-ring="inner"]');
+    const orbitNodes = procesosHero.querySelectorAll('[data-orbit-node]');
+    const heroAura = procesosHero.querySelector('[data-procesos-aura]');
+    const parallaxLayers = procesosHero.querySelectorAll('[data-procesos-parallax]');
+
+    if (orbitSvg) {
+      heroTl.fromTo(
+        orbitSvg,
+        { opacity: 0, scale: 0.92 },
+        { opacity: 1, scale: 1, duration: 1.05, ease: 'expo.out', clearProps: 'opacity,transform' },
+        0.06
+      );
+    }
+
+    if (outerRing) {
+      ambientLoops.push(
+        trackTween(
+          gsap.to(outerRing, {
+            rotation: 360,
+            svgOrigin: '300 300',
+            duration: 92,
+            ease: 'none',
+            repeat: -1,
+          })
+        )
+      );
+    }
+
+    if (midRing) {
+      ambientLoops.push(
+        trackTween(
+          gsap.to(midRing, {
+            rotation: -360,
+            svgOrigin: '300 300',
+            duration: 68,
+            ease: 'none',
+            repeat: -1,
+          })
+        )
+      );
+    }
+
+    if (innerRing) {
+      ambientLoops.push(
+        trackTween(
+          gsap.to(innerRing, {
+            rotation: 360,
+            svgOrigin: '300 300',
+            duration: 120,
+            ease: 'none',
+            repeat: -1,
+          })
+        )
+      );
+    }
+
+    if (orbitNodes.length) {
+      orbitNodes.forEach((node, idx) => {
+        ambientLoops.push(
+          trackTween(
+            gsap.to(node, {
+              opacity: 0.25,
+              duration: 3.2 + idx * 0.7,
+              ease: 'sine.inOut',
+              yoyo: true,
+              repeat: -1,
+              delay: idx * 0.45,
+            })
+          )
+        );
+      });
+    }
+
+    if (heroAura) {
+      ambientLoops.push(
+        trackTween(
+          gsap.to(heroAura, {
+            x: -20,
+            y: 14,
+            scale: 1.04,
+            duration: 11,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+          })
+        )
+      );
+    }
+
+    // Pause ambient loops when hero scrolls off-screen
+    if (ambientLoops.length) {
+      state.procesosTriggers.push(
+        ScrollTrigger.create({
+          trigger: procesosHero,
+          start: 'top bottom',
+          end: 'bottom top',
+          onLeave: () => ambientLoops.forEach((tw) => tw.pause()),
+          onEnterBack: () => ambientLoops.forEach((tw) => tw.resume()),
+        })
+      );
+    }
+
+    // Subtle scroll-linked parallax depth on desktop
+    if (parallaxLayers.length && window.matchMedia('(min-width: 768px)').matches) {
+      const parallaxTw = trackTween(
+        gsap.to(parallaxLayers, {
+          y: 42,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: procesosHero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        })
+      );
+      if (parallaxTw.scrollTrigger) state.procesosTriggers.push(parallaxTw.scrollTrigger);
+    }
+  }
 
   document.querySelectorAll('[data-procesos-section]').forEach((section) => {
     const animItems = Array.from(section.querySelectorAll('[data-p-anim]'));
@@ -433,8 +634,8 @@ function showView(nextView, options = {}) {
     gsap.to(outgoing, {
       opacity: 0,
       y: -8,
-      duration: 0.18,
-      ease: 'power2.in',
+      duration: 0.15,
+      ease: 'power2.out',
       onComplete: () => {
         gsap.set(outgoing, { clearProps: 'opacity,transform' });
         swapViews();
@@ -504,6 +705,15 @@ if (serviceChipBtn) {
 document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
   btn.addEventListener('click', () => {
     smoothScrollToY(0);
+  });
+});
+
+document.querySelectorAll('[data-scroll-local]').forEach((trigger) => {
+  trigger.addEventListener('click', (event) => {
+    const targetId = trigger.getAttribute('data-scroll-local') || '';
+    if (!targetId) return;
+    event.preventDefault();
+    scrollToSection(targetId);
   });
 });
 
@@ -582,8 +792,31 @@ Object.keys(formFields).forEach((key) => {
   });
 });
 
+function showFormFeedback(message, isError = false) {
+  if (!formFeedback) return;
+  formFeedback.textContent = message;
+  formFeedback.classList.toggle('border-danger-border/60', isError);
+  formFeedback.classList.toggle('text-danger', isError);
+  formFeedback.classList.toggle('border-leaf/35', !isError);
+  formFeedback.classList.toggle('text-leaf', !isError);
+  formFeedback.classList.remove('hidden');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.fromTo(
+    formFeedback,
+    prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: prefersReduced ? 0.16 : 0.28,
+      ease: 'expo.out',
+      clearProps: 'opacity,transform',
+    }
+  );
+}
+
 if (contactForm) {
-  contactForm.addEventListener('submit', (event) => {
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (formFeedback) {
@@ -608,17 +841,50 @@ if (contactForm) {
       return;
     }
 
+    const payload = {
+      nombre: formFields.nombre.input?.value.trim() || '',
+      empresa: formFields.empresa.input?.value.trim() || '',
+      whatsapp: formFields.whatsapp.input?.value.trim() || '',
+      consulta: formFields.consulta.input?.value.trim() || '',
+      servicio: state.selectedService || '',
+    };
+
+    if (!CONTACT_ENDPOINT) {
+      const subject = payload.servicio
+        ? `Consulta desde la web — ${payload.servicio}`
+        : 'Consulta desde la web — Posibilia';
+      const bodyLines = [
+        `Nombre: ${payload.nombre}`,
+        `Empresa: ${payload.empresa}`,
+        `WhatsApp: ${payload.whatsapp}`,
+        payload.servicio ? `Servicio de interés: ${payload.servicio}` : null,
+        '',
+        'Consulta:',
+        payload.consulta,
+      ].filter((line) => line !== null);
+      const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      window.location.href = mailtoUrl;
+      showFormFeedback(
+        `Abrimos tu correo con la consulta completa para enviarla a ${CONTACT_EMAIL}. Tus datos siguen cargados por si necesitás copiarlos o volver a intentar.`
+      );
+      return;
+    }
+
     if (contactSubmitBtn && contactSubmitText) {
       contactSubmitBtn.disabled = true;
       contactSubmitBtn.setAttribute('aria-busy', 'true');
       contactSubmitText.textContent = 'Enviando…';
     }
 
-    window.setTimeout(() => {
-      if (contactSubmitBtn && contactSubmitText) {
-        contactSubmitBtn.disabled = false;
-        contactSubmitBtn.setAttribute('aria-busy', 'false');
-        contactSubmitText.textContent = 'Enviar consulta';
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
       }
 
       contactForm.reset();
@@ -629,46 +895,69 @@ if (contactForm) {
         if (cfg.error) cfg.error.classList.add('hidden');
       });
 
-      if (formFeedback) {
-        formFeedback.textContent =
-          'Listo. Recibimos tu consulta y te escribimos por WhatsApp.';
-        formFeedback.classList.remove('hidden');
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        gsap.fromTo(
-          formFeedback,
-          prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: prefersReduced ? 0.16 : 0.28,
-            ease: 'expo.out',
-            clearProps: 'opacity,transform',
-          }
-        );
+      showFormFeedback('Listo. Recibimos tu consulta y te escribimos por WhatsApp.');
+    } catch {
+      showFormFeedback(
+        'No pudimos enviar la consulta. Probá otra vez: tus datos quedan cargados.',
+        true
+      );
+    } finally {
+      if (contactSubmitBtn && contactSubmitText) {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.setAttribute('aria-busy', 'false');
+        contactSubmitText.textContent = 'Enviar consulta';
       }
-    }, 650);
+    }
   });
 }
 
 /* ==========================================================================
-   Header Scroll State, Top Progress Bar & Active Section Scrollspy
+   Header Scroll State, Top Progress Bar (Cached scrollHeight + rAF-batched)
    ========================================================================== */
-function updateScrollChrome() {
+let cachedScrollRange = 0;
+let scrollChromeRafId = 0;
+let lastHeaderScrolled = null;
+
+function measureScrollRange() {
+  cachedScrollRange = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+}
+
+function flushScrollChrome() {
+  scrollChromeRafId = 0;
   const scrollY = window.scrollY || window.pageYOffset;
+
   if (header) {
-    header.classList.toggle('is-scrolled', scrollY > 44);
+    const isScrolled = scrollY > 44;
+    if (isScrolled !== lastHeaderScrolled) {
+      lastHeaderScrolled = isScrolled;
+      header.classList.toggle('is-scrolled', isScrolled);
+    }
   }
 
   if (scrollProgress) {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+    const progress = cachedScrollRange > 0 ? Math.min(1, Math.max(0, scrollY / cachedScrollRange)) : 0;
     scrollProgress.style.transform = `scaleX(${progress})`;
   }
 }
 
+function updateScrollChrome() {
+  if (!scrollChromeRafId) {
+    scrollChromeRafId = requestAnimationFrame(flushScrollChrome);
+  }
+}
+
+function handleViewportMetricsChange() {
+  measureScrollRange();
+  updateScrollChrome();
+}
+
 window.addEventListener('scroll', updateScrollChrome, { passive: true });
-window.addEventListener('resize', updateScrollChrome, { passive: true });
-updateScrollChrome();
+window.addEventListener('resize', handleViewportMetricsChange, { passive: true });
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(handleViewportMetricsChange).observe(document.documentElement);
+}
+measureScrollRange();
+flushScrollChrome();
 
 /* ==========================================================================
    GSAP Section-by-Section ScrollTrigger Engine (Efor demo-06 Fidelity)
@@ -713,6 +1002,20 @@ function initGSAPChoreography() {
     onEnterBack: () => state.activeView === 'landing' && setActiveNav(''),
   });
 
+  // Pause Hero ambient waves whenever #inicio is scrolled off-screen (zero idle GPU work)
+  const heroSection = document.getElementById('inicio');
+  if (heroSection) {
+    ScrollTrigger.create({
+      trigger: heroSection,
+      start: 'top bottom',
+      end: 'bottom top',
+      onEnter: () => heroSection.classList.remove('is-waves-paused'),
+      onEnterBack: () => heroSection.classList.remove('is-waves-paused'),
+      onLeave: () => heroSection.classList.add('is-waves-paused'),
+      onLeaveBack: () => heroSection.classList.add('is-waves-paused'),
+    });
+  }
+
   // Full GSAP motion choreography when user allows motion
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     /* --------------------------------------------------------------------
@@ -730,17 +1033,13 @@ function initGSAPChoreography() {
       );
     }
     heroTl
-      .from('.hero-kicker', { opacity: 0, y: -10, duration: 0.42, clearProps: 'opacity,transform' }, 0.02)
-      .from('.hero-kicker-rule', { scaleX: 0, duration: 0.44, clearProps: 'transform' }, 0.05)
       .from(
         '.hero-line',
         { yPercent: 100, opacity: 0, duration: 0.68, stagger: 0.08, ease: 'expo.out', clearProps: 'opacity,transform' },
-        0.08
+        0.02
       )
-      .from('.hero-accent-underline', { scaleX: 0, duration: 0.54, ease: 'expo.out', clearProps: 'transform' }, 0.28)
-      .from('.hero-lede', { opacity: 0, y: 14, duration: 0.52, clearProps: 'opacity,transform' }, 0.22)
-      .from('.hero-ctas', { opacity: 0, y: 12, duration: 0.48, clearProps: 'opacity,transform' }, 0.3)
-      .from('.hero-strip', { opacity: 0, duration: 0.36, clearProps: 'opacity' }, 0.36)
+      .from('.hero-ctas', { opacity: 0, y: 12, duration: 0.48, clearProps: 'opacity,transform' }, 0.18)
+      .from('.hero-strip', { opacity: 0, duration: 0.36, clearProps: 'opacity' }, 0.28)
       .from(
         '.hero-strip-item',
         { opacity: 0, y: 12, duration: 0.46, stagger: 0.055, clearProps: 'opacity,transform' },
@@ -1123,6 +1422,9 @@ function initTestimonialCarousel() {
   const tabs = Array.from((section || document).querySelectorAll('[data-carousel-tab]'));
   const prevBtn = document.getElementById('carousel-prev');
   const nextBtn = document.getElementById('carousel-next');
+  const toggleAutoplayBtn = document.getElementById('carousel-toggle-autoplay');
+  const pauseIcon = document.getElementById('carousel-icon-pause');
+  const playIcon = document.getElementById('carousel-icon-play');
   const currentCounter = document.getElementById('carousel-current');
   const totalCounter = document.getElementById('carousel-total');
   const contextLabel = document.getElementById('carousel-context');
@@ -1135,7 +1437,8 @@ function initTestimonialCarousel() {
   }
 
   const AUTOPLAY_SECONDS = 7.5;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefersReduced = reducedMotionMql.matches;
 
   let activeIndex = 0;
   let isTransitioning = false;
@@ -1143,6 +1446,7 @@ function initTestimonialCarousel() {
   let progressTimeline = null;
   let isInViewport = false;
   let isUserPaused = false;
+  let isManualPaused = false;
   let pointerStartX = null;
   let pointerStartY = null;
   let activePointerId = null;
@@ -1178,17 +1482,27 @@ function initTestimonialCarousel() {
     tabs.forEach((tab, idx) => {
       const isCurrent = idx === index;
       tab.setAttribute('aria-pressed', String(isCurrent));
-      tab.classList.toggle('opacity-55', !isCurrent);
+      tab.classList.toggle('text-ink', isCurrent);
+      tab.classList.toggle('text-muted', !isCurrent);
+      tab.classList.toggle('hover:text-ink', !isCurrent);
+
+      const num = tab.querySelector('[data-tab-num]');
+      if (num) {
+        num.classList.toggle('text-gold-ink', isCurrent);
+        num.classList.toggle('text-olive-ink', !isCurrent);
+        num.classList.toggle('group-hover:text-gold-ink', !isCurrent);
+      }
+
       const bar = tab.querySelector('[data-tab-progress]');
       if (bar) {
         gsap.killTweensOf(bar);
-        gsap.set(bar, { scaleX: isCurrent && prefersReduced ? 1 : 0 });
+        gsap.set(bar, { scaleX: isCurrent && (prefersReduced || isManualPaused) ? 1 : 0 });
       }
     });
 
     if (meterBar) {
       gsap.killTweensOf(meterBar);
-      gsap.set(meterBar, { scaleX: prefersReduced ? 1 : 0 });
+      gsap.set(meterBar, { scaleX: prefersReduced || isManualPaused ? 1 : 0 });
     }
 
     if (currentCounter) {
@@ -1199,12 +1513,38 @@ function initTestimonialCarousel() {
   function canRunAutoplay() {
     return (
       !prefersReduced &&
+      !isManualPaused &&
       isInViewport &&
       !isUserPaused &&
       !isTransitioning &&
       state.activeView === 'landing' &&
       document.visibilityState === 'visible'
     );
+  }
+
+  function setIconLayerState(el, isVisible) {
+    if (!el) return;
+    el.classList.toggle('scale-100', isVisible);
+    el.classList.toggle('opacity-100', isVisible);
+    el.classList.toggle('blur-[0px]', isVisible);
+    el.classList.toggle('scale-[0.25]', !isVisible);
+    el.classList.toggle('opacity-0', !isVisible);
+    el.classList.toggle('blur-[4px]', !isVisible);
+  }
+
+  function updateAutoplayToggleUI() {
+    if (!toggleAutoplayBtn) return;
+    toggleAutoplayBtn.classList.toggle('hidden', prefersReduced);
+    if (prefersReduced) return;
+    toggleAutoplayBtn.setAttribute('aria-pressed', String(isManualPaused));
+    toggleAutoplayBtn.setAttribute(
+      'aria-label',
+      isManualPaused
+        ? 'Reanudar rotación automática de testimonios'
+        : 'Pausar rotación automática de testimonios'
+    );
+    setIconLayerState(pauseIcon, !isManualPaused);
+    setIconLayerState(playIcon, isManualPaused);
   }
 
   function syncAutoplayState() {
@@ -1321,8 +1661,8 @@ function initTestimonialCarousel() {
           y: -10,
           rotation: direction >= 0 ? -4 : 4,
           scale: 0.96,
-          duration: 0.24,
-          ease: 'power2.in',
+          duration: 0.18,
+          ease: 'power2.out',
         },
         0
       );
@@ -1391,9 +1731,9 @@ function initTestimonialCarousel() {
         opacity: 0,
         y: -10,
         x: -travel * 0.4,
-        duration: 0.22,
+        duration: 0.15,
         stagger: 0.03,
-        ease: 'power2.in',
+        ease: 'power2.out',
       },
       0
     );
@@ -1404,8 +1744,8 @@ function initTestimonialCarousel() {
         {
           opacity: 0,
           y: -4,
-          duration: 0.18,
-          ease: 'power2.in',
+          duration: 0.15,
+          ease: 'power2.out',
           onComplete: () => {
             contextLabel.textContent = nextContext;
           },
@@ -1474,6 +1814,18 @@ function initTestimonialCarousel() {
   });
 
   // Controls
+  if (toggleAutoplayBtn) {
+    toggleAutoplayBtn.addEventListener('click', () => {
+      isManualPaused = !isManualPaused;
+      updateAutoplayToggleUI();
+      if (isManualPaused) {
+        if (progressTimeline) progressTimeline.pause();
+      } else {
+        syncAutoplayState();
+      }
+    });
+  }
+
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       const prevIdx = (activeIndex - 1 + slides.length) % slides.length;
@@ -1579,38 +1931,62 @@ function initTestimonialCarousel() {
     resumeAutoplay();
   });
 
-  // Keep deck offsets responsive on resize
-  window.addEventListener('resize', () => {
-    if (!isTransitioning) applyDeckStaticPoses(activeIndex);
-  });
+  // Keep deck offsets responsive on resize (rAF-throttled & tier-gated)
+  let lastDeckTier = window.innerWidth >= 640 ? 2 : window.innerWidth >= 400 ? 1 : 0;
+  let deckResizeRafId = 0;
+  window.addEventListener(
+    'resize',
+    () => {
+      if (deckResizeRafId) return;
+      deckResizeRafId = requestAnimationFrame(() => {
+        deckResizeRafId = 0;
+        const nextTier = window.innerWidth >= 640 ? 2 : window.innerWidth >= 400 ? 1 : 0;
+        if (nextTier !== lastDeckTier) {
+          lastDeckTier = nextTier;
+          if (!isTransitioning) applyDeckStaticPoses(activeIndex);
+        }
+      });
+    },
+    { passive: true }
+  );
 
   // Initial pose & offscreen-aware autoplay lifecycle
   applyDeckStaticPoses(0);
   updateTabsUI(0);
+  updateAutoplayToggleUI();
 
-  if (!prefersReduced) {
-    ScrollTrigger.create({
-      trigger: carousel,
-      start: 'top 90%',
-      end: 'bottom 10%',
-      onEnter: () => {
-        isInViewport = true;
-        syncAutoplayState();
-      },
-      onEnterBack: () => {
-        isInViewport = true;
-        syncAutoplayState();
-      },
-      onLeave: () => {
-        isInViewport = false;
-        syncAutoplayState();
-      },
-      onLeaveBack: () => {
-        isInViewport = false;
-        syncAutoplayState();
-      },
-    });
-  }
+  ScrollTrigger.create({
+    trigger: carousel,
+    start: 'top 90%',
+    end: 'bottom 10%',
+    onEnter: () => {
+      isInViewport = true;
+      syncAutoplayState();
+    },
+    onEnterBack: () => {
+      isInViewport = true;
+      syncAutoplayState();
+    },
+    onLeave: () => {
+      isInViewport = false;
+      syncAutoplayState();
+    },
+    onLeaveBack: () => {
+      isInViewport = false;
+      syncAutoplayState();
+    },
+  });
+
+  reducedMotionMql.addEventListener('change', (event) => {
+    prefersReduced = event.matches;
+    if (prefersReduced && progressTimeline) {
+      progressTimeline.kill();
+      progressTimeline = null;
+    }
+    updateTabsUI(activeIndex);
+    updateAutoplayToggleUI();
+    syncAutoplayState();
+  });
 }
 
 /* ==========================================================================
@@ -1639,6 +2015,7 @@ function init() {
 
   initGSAPChoreography();
   initTestimonialCarousel();
+  setSelectedService(state.selectedService);
 }
 
 if (document.readyState === 'loading') {

@@ -1,5 +1,5 @@
 {
-  "name": "Hero Human",
+  "name": "Posibilia",
   "description": "Consultora boutique de equipos y liderazgo. Entrenamos las 3 inteligencias —emocional, creativa y artificial— para que tu equipo rinda sin desgastarse.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
