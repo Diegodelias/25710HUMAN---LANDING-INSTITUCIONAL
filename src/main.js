@@ -11,7 +11,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  */
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5491100000000';
-const CONTACT_EMAIL = 'hola@herohuman.com.ar';
+const CONTACT_EMAIL = 'hola@posibilia.com.ar';
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '';
 
 const state = {
@@ -1249,7 +1249,15 @@ function initGSAPChoreography() {
         const delay = Math.min(0.28, parseFloat(el.getAttribute('data-delay') || '0') * 0.7);
         const fromVars = getAnimationFromVars(type);
 
-        if (type === 'line-draw') {
+        if (type === 'title') {
+          // Título que se descubre de abajo hacia arriba
+          sectionTl.fromTo(
+            el,
+            { clipPath: 'inset(0% -4% 100% -4%)', y: 26 },
+            { clipPath: 'inset(-10% -4% -20% -4%)', y: 0, duration: 1, ease: 'power3.out', clearProps: 'clipPath,transform' },
+            delay
+          );
+        } else if (type === 'line-draw') {
           sectionTl.from(
             el,
             {
@@ -1265,8 +1273,8 @@ function initGSAPChoreography() {
             el,
             {
               ...fromVars,
-              duration: type === 'slide-up' || type === 'quote-rise' ? 0.64 : 0.56,
-              ease: 'expo.out',
+              duration: type === 'slide-up' || type === 'quote-rise' ? 0.95 : 0.8,
+              ease: 'power3.out',
               clearProps: 'opacity,transform',
             },
             delay
@@ -1313,6 +1321,22 @@ function initGSAPChoreography() {
           once: true,
         },
       });
+    });
+
+    // Fotos de servicios: se descubren con un leve acercamiento
+    gsap.utils.toArray('#servicios article img').forEach((img) => {
+      gsap.fromTo(
+        img,
+        { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          scale: 1,
+          duration: 1.1,
+          ease: 'power3.out',
+          clearProps: 'clipPath,transform',
+          scrollTrigger: { trigger: img.parentElement, start: 'top 85%', once: true },
+        }
+      );
     });
 
     /* --------------------------------------------------------------------
@@ -1553,7 +1577,11 @@ function initTestimonialCarousel() {
     totalCounter.textContent = String(slides.length).padStart(2, '0');
   }
 
-  const AUTOPLAY_SECONDS = 7.5;
+  // Cada voz queda en pantalla según el largo de la cita (entre 8 y 16 segundos)
+  const autoplaySeconds = (index) => {
+    const words = slides[index]?.querySelector('blockquote')?.textContent.trim().split(/\s+/).length || 0;
+    return Math.min(16, Math.max(8, words * 0.3));
+  };
   const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
   let prefersReduced = reducedMotionMql.matches;
 
@@ -1697,7 +1725,7 @@ function initTestimonialCarousel() {
       { scaleX: 0 },
       {
         scaleX: 1,
-        duration: AUTOPLAY_SECONDS,
+        duration: autoplaySeconds(index),
         ease: 'none',
         paused: !canRunAutoplay(),
         onComplete: () => {
@@ -2257,3 +2285,53 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+/* "Conversemos" del menú: se oculta mientras el botón de la portada está a la vista */
+(() => {
+  const headerCta = document.querySelector('#site-header [data-go-contact]');
+  const heroCtas = document.querySelector('#inicio .hero-ctas');
+  if (!headerCta || !heroCtas || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(
+    ([entry]) => headerCta.classList.toggle('header-cta-hidden', entry.isIntersecting),
+    { rootMargin: '-72px 0px 0px 0px' }
+  ).observe(heroCtas);
+})();
+
+/* Menú: enlaces al borde derecho mientras no está el botón, y subrayado que se desliza */
+(() => {
+  const nav = document.querySelector('#site-header .header-nav');
+  const cta = document.querySelector('#site-header [data-go-contact]');
+  if (!nav || !cta) return;
+  const links = Array.from(nav.querySelectorAll('[data-nav-link]'));
+  const line = document.createElement('span');
+  line.className = 'nav-indicator';
+  line.setAttribute('aria-hidden', 'true');
+  nav.appendChild(line);
+
+  const sync = () => {
+    const gap = parseFloat(getComputedStyle(nav.parentElement).columnGap) || 0;
+    const shift = cta.classList.contains('header-cta-hidden') ? cta.offsetWidth + gap : 0;
+    nav.style.transform = `translateX(${shift}px)`;
+    const active = links.find((link) => link.classList.contains('is-active'));
+    line.style.opacity = active ? '1' : '0';
+    if (active) {
+      line.style.width = `${active.offsetWidth}px`;
+      line.style.translate = `${active.offsetLeft}px 0`;
+    }
+  };
+
+  const observer = new MutationObserver(sync);
+  [cta, ...links].forEach((el) => observer.observe(el, { attributes: true, attributeFilter: ['class'] }));
+  window.addEventListener('resize', sync);
+  document.fonts?.ready.then(sync);
+  sync();
+  requestAnimationFrame(() => nav.classList.add('is-ready'));
+})();
+
+/* Servicios · desplegables: abiertos en pantallas anchas, cerrados en celular */
+(() => {
+  const wide = window.matchMedia('(min-width: 768px)').matches;
+  document.querySelectorAll('#servicios .servicios-fold').forEach((fold) => {
+    fold.open = wide;
+  });
+})();
