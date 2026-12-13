@@ -1052,6 +1052,14 @@ function initGSAPChoreography() {
         { yPercent: 100, opacity: 0, duration: 0.68, stagger: 0.08, ease: 'expo.out', clearProps: 'opacity,transform' },
         0.02
       )
+      // La frase que "no se ve" entra desenfocada y se va enfocando
+      .fromTo(
+        '.hero-punch',
+        { opacity: 0, filter: 'blur(14px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out', clearProps: 'opacity,filter' },
+        0.55
+      )
+      .fromTo('.hero-zoom', { scale: 1.12 }, { scale: 1, duration: 7, ease: 'power2.out' }, 0)
       .from('.hero-ctas', { opacity: 0, y: 12, duration: 0.48, clearProps: 'opacity,transform' }, 0.18)
       .from('.hero-strip', { opacity: 0, duration: 0.36, clearProps: 'opacity' }, 0.28)
       .from(
@@ -1281,6 +1289,17 @@ function initGSAPChoreography() {
           );
         }
       });
+
+      // La palabra de cierre se enfoca al final, como la frase de portada
+      const closingWord = section.querySelector('.cierre-foco');
+      if (closingWord) {
+        sectionTl.fromTo(
+          closingWord,
+          { opacity: 0, filter: 'blur(12px)' },
+          { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out', clearProps: 'opacity,filter' },
+          0.8
+        );
+      }
 
       // Contact form internal rows staggered cascade right after form panel arrives
       const formRows = section.querySelectorAll('[data-form-row]');
@@ -1585,6 +1604,17 @@ function initTestimonialCarousel() {
   const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
   let prefersReduced = reducedMotionMql.matches;
 
+  // La foto activa se acerca muy despacio mientras se lee la cita
+  const zoomPhoto = (index, delay = 0) => {
+    const img = deckCards[index]?.querySelector('img');
+    if (!img || prefersReduced) return;
+    gsap.fromTo(img, { scale: 1 }, { scale: 1.09, duration: autoplaySeconds(index) + 1, delay, ease: 'sine.out', overwrite: true });
+  };
+  const resetPhoto = (index) => {
+    const img = deckCards[index]?.querySelector('img');
+    if (img) gsap.to(img, { scale: 1, duration: 0.6, ease: 'power2.out', overwrite: true });
+  };
+
   let activeIndex = 0;
   let isTransitioning = false;
   let activeSlideTl = null;
@@ -1740,9 +1770,11 @@ function initTestimonialCarousel() {
 
     // Interruptible transition: fast-settle any in-flight shuffle before starting the next
     if (activeSlideTl) {
-      activeSlideTl.progress(1).kill();
+      activeSlideTl.progress(1, false).kill();
       activeSlideTl = null;
       isTransitioning = false;
+      // Si al cerrar la transición ya quedamos en el destino, no hay nada que mover
+      if (nextIndex === activeIndex) return;
     }
 
     const prevIndex = activeIndex;
@@ -1774,7 +1806,8 @@ function initTestimonialCarousel() {
 
     const currentParts = currentSlide.querySelectorAll('[data-slide-part]');
     const nextParts = nextSlide.querySelectorAll('[data-slide-part]');
-    const nextImg = nextCard ? nextCard.querySelector('img') : null;
+    const nextQuote = nextSlide.querySelector('blockquote');
+    const nextRest = Array.from(nextParts).filter((part) => part !== nextQuote);
     const total = deckCards.length;
     const travel = direction >= 0 ? 24 : -24;
     const deckSwing = direction >= 0 ? -48 : 48;
@@ -1786,7 +1819,6 @@ function initTestimonialCarousel() {
         gsap.set(currentSlide, { opacity: 0 });
         gsap.set(currentParts, { clearProps: 'opacity,transform,filter' });
         gsap.set(nextParts, { clearProps: 'opacity,transform,filter' });
-        if (nextImg) gsap.set(nextImg, { clearProps: 'transform' });
         activeSlideTl = null;
         isTransitioning = false;
         startAutoplayProgress(activeIndex);
@@ -1796,7 +1828,8 @@ function initTestimonialCarousel() {
 
     // Tactile 4-card GSAP print-deck fan shuffle (faster exit than arrival)
     if (currentCard && nextCard) {
-      if (nextImg) gsap.set(nextImg, { scale: 1.06 });
+      resetPhoto(prevIndex);
+      zoomPhoto(nextIndex, 0.14);
 
       // Outgoing front card swings cleanly out of the stack
       tl.to(
@@ -1855,18 +1888,6 @@ function initTestimonialCarousel() {
           newDepth === 0 ? 0.14 : 0.18
         );
       });
-
-      if (nextImg) {
-        tl.to(
-          nextImg,
-          {
-            scale: 1,
-            duration: 0.72,
-            ease: 'expo.out',
-          },
-          0.14
-        );
-      }
     }
 
     // Outgoing quote exits quickly
@@ -1910,8 +1931,18 @@ function initTestimonialCarousel() {
     }, 0.24);
 
     // Incoming monumental quote & signature settle into crisp optical focus
+    if (nextQuote) {
+      // La cita entra desenfocada y se va enfocando, como la frase de portada
+      tl.fromTo(
+        nextQuote,
+        { opacity: 0, filter: 'blur(14px)' },
+        { opacity: 1, y: 0, x: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out', immediateRender: false },
+        0.26
+      );
+    }
+
     tl.to(
-      nextParts,
+      nextRest,
       {
         opacity: 1,
         y: 0,
@@ -1941,6 +1972,27 @@ function initTestimonialCarousel() {
         0.26
       );
     }
+  }
+
+  // Primera cita: se enfoca cuando la sección entra en pantalla
+  if (!prefersReduced) {
+    const firstQuote = slides[0].querySelector('blockquote');
+    const intro = firstQuote
+      ? gsap.fromTo(
+          firstQuote,
+          { opacity: 0, filter: 'blur(14px)' },
+          { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out', paused: true, clearProps: 'opacity,filter' }
+        )
+      : null;
+    ScrollTrigger.create({
+      trigger: carousel,
+      start: 'top 70%',
+      once: true,
+      onEnter: () => {
+        intro?.play();
+        if (activeIndex === 0) zoomPhoto(0);
+      },
+    });
   }
 
   // Clicking either photo card in the deck: peeking card brings it forward, front card cycles to next

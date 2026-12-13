@@ -242,7 +242,8 @@
   }
 
   @media (max-width: 639px) {
-    .type-hero .hero-line {
+    .type-hero .hero-line,
+    .type-hero .hero-punch {
       text-wrap: balance;
     }
   }
@@ -1480,17 +1481,9 @@
   background: linear-gradient(90deg, var(--color-gold), var(--color-leaf));
   transition: translate 0.35s cubic-bezier(0.2, 0, 0, 1), width 0.35s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s;
 }
-.logo-ia {
-  display: inline-block;
-  animation: logo-ia-in 0.9s cubic-bezier(0.2, 0, 0, 1) 0.35s both;
-}
-@keyframes logo-ia-in {
-  from { opacity: 0; transform: translateY(0.25em); }
-}
 @media (prefers-reduced-motion: reduce) {
   .header-nav.is-ready,
   .nav-indicator { transition: none; }
-  .logo-ia { animation: none; }
   .header-nav .nav-link.is-active::after { opacity: 0 !important; }
 }
 
