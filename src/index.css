@@ -1515,6 +1515,122 @@
   .voice-tab [data-tab-label] { white-space: nowrap; }
 }
 
+/* Servicios dossier · móvil: capítulos en carrusel, niveles con scroll, kickers apilados */
+@media (max-width: 639.98px) {
+  .servicios-tabs.grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .servicios-tabs.grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .servicios-tabs.grid > .servicios-tab-btn {
+    flex: 0 0 min(82vw, 19.5rem);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 5.5rem;
+    border-bottom: 0 !important;
+    border-right: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
+  }
+
+  .servicios-tabs.grid > .servicios-tab-btn:last-child {
+    border-right: none;
+  }
+
+  .servicios-level-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .servicios-level-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .servicios-level-btn {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .servicios-ambito-panel {
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+
+  #servicios-empresas article[data-card-item] > div > div:first-child,
+  #servicios-empresas .card-editorial-featured > .flex.flex-col > div > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  #servicios-empresas article[data-card-item] .font-display.italic,
+  #servicios-empresas .card-editorial-featured .font-display.italic,
+  #servicios-empresas .servicios-triptych article .font-display.italic {
+    text-align: left;
+  }
+
+  #servicios-empresas .servicios-triptych article > div:first-child > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  #servicios-empresas,
+  #servicios-educativo,
+  #servicios-superw {
+    scroll-margin-top: calc(6.25rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (hover: none) {
+  .servicios-tab-btn:not(.is-active):active {
+    background-color: color-mix(in srgb, var(--color-sand) 72%, var(--color-paper));
+  }
+
+  .servicios-tab-btn.is-active:active {
+    background-color: color-mix(in srgb, var(--color-paper) 88%, var(--color-sand));
+  }
+
+  .servicios-level-btn:active {
+    background-color: rgba(243, 241, 228, 0.24);
+    border-color: rgba(208, 220, 170, 0.55);
+  }
+
+  .servicios-superw-row:active {
+    background-color: color-mix(in srgb, var(--color-sand) 48%, var(--color-paper));
+  }
+
+  .servicios-superw-row:active::after {
+    transform: scaleX(1);
+  }
+
+  .servicios-superw-row:active .servicios-superw-hint {
+    opacity: 0.78;
+    transform: translateX(0);
+  }
+
+  .servicios-triptych-cell:active {
+    background-color: color-mix(in srgb, var(--color-sand) 32%, var(--color-paper));
+  }
+
+  .servicios-triptych-cell:active::after {
+    transform: scaleX(1);
+  }
+}
+
 /* Pestañas de servicios en tablet: número y fórmula en dos renglones */
 @media (min-width: 640px) and (max-width: 1023.98px) {
   .servicios-tab-btn { padding-inline: 1rem; justify-content: flex-start; }

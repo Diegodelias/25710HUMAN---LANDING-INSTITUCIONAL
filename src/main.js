@@ -2279,12 +2279,20 @@ function initServiciosTabs() {
     panelSelector: '[data-ambito-panel]',
     tabAttr: 'data-ambito-tab',
     panelAttr: 'data-ambito-panel',
-    onAfterActivate: (activePanel) => {
+    onAfterActivate: (activePanel, resolvedKey) => {
       if (!activePanel) return;
       // Ensure any cards inside the newly visible panel are fully legible
       const hiddenCards = activePanel.querySelectorAll('[data-card-item]');
       if (hiddenCards.length) {
         gsap.set(hiddenCards, { opacity: 1, y: 0, clearProps: 'transform' });
+      }
+      const activeTab = document.querySelector(`[data-ambito-tab="${resolvedKey}"]`);
+      if (
+        activeTab &&
+        window.matchMedia('(max-width: 639.98px)').matches &&
+        typeof activeTab.scrollIntoView === 'function'
+      ) {
+        activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
     },
   });
