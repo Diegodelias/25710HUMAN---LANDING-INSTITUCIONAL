@@ -6,3 +6,22 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Configuraciones locales de asistentes / herramientas
+.agent/
+.agents/
+.aider-desk/
+.claude/
+.commandcode/
+.continue/
+.cursor/
+.devin/
+.goose/
+.impeccable/
+.impeccable-shots/
+.minimax/
+.qoder/
+.trae/
+.vibe/
+.windsurf/
+skills-lock.json
