@@ -1665,3 +1665,30 @@
   }
   .card-editorial:hover, [data-founder-card]:hover { translate: 0 -4px; }
 }
+
+/* Logo posibilia: "si" destacado y triángulo en dorado sobre fondo oscuro */
+.brand-wordmark .logo-text {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: 0.07em;
+}
+.logo-si { color: var(--color-gold); }
+.logo-mark {
+  flex: none;
+  width: 0.33em;
+  height: 0.66em;
+  margin-left: 0.16em;
+  position: relative;
+  top: 0.1em;
+  fill: var(--color-gold);
+}
+
+/* Testimonios: las tres fotos con el mismo formato cuadrado */
+#testimonial-carousel .voces-deck {
+  flex: none;
+  aspect-ratio: 1 / 1;
+}
