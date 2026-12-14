@@ -92,8 +92,8 @@
       <!-- Zone 1: Brand -->
       <a href="#inicio" data-route-landing aria-label="Posibilia"
         class="brand-lockup group inline-flex min-h-[44px] items-center gap-2.5 justify-self-start shrink-0 sm:gap-3">
-        <span class="brand-wordmark font-display leading-none font-medium tracking-[-0.02em] text-cream transition-colors group-hover:text-cream">
-          <span class="logo-text">Posibil<span class="text-leaf">ia</span></span>
+        <span class="brand-wordmark font-sans leading-none font-normal text-cream transition-colors group-hover:text-cream">
+          <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z" /></svg></span>
         </span>
       </a>
 
@@ -148,8 +148,8 @@
       <div>
         <div class="flex items-center justify-between border-b border-cream/12 pb-4">
           <span class="brand-lockup inline-flex items-center gap-2.5" aria-label="Posibilia">
-            <span class="brand-wordmark font-display leading-none font-medium tracking-[-0.02em] text-cream">
-              <span class="logo-text">Posibil<span class="text-leaf">ia</span></span>
+            <span class="brand-wordmark font-sans leading-none font-normal text-cream">
+              <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z" /></svg></span>
             </span>
           </span>
           <button type="button" id="mobile-menu-close" aria-label="Cerrar menú"
@@ -1538,9 +1538,9 @@
                 <span data-tab-num
                   class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold-ink transition-colors">01</span>
                 <span data-tab-label
-                  class="font-display text-base font-medium transition-colors sm:text-lg">Samantha</span>
+                  class="font-display text-base font-medium transition-colors sm:text-lg">Participante</span>
               </span>
-              <span class="mt-0.5 block text-[0.8125rem] text-olive-ink">Arquitectura</span>
+              <span class="mt-0.5 block text-[0.8125rem] text-olive-ink">Equipos y liderazgo</span>
               <span class="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-line/45" aria-hidden="true">
                 <span data-tab-progress class="block h-full w-full origin-left scale-x-0 bg-moss"></span>
               </span>
@@ -1552,7 +1552,7 @@
                 <span data-tab-num
                   class="num-tabular text-xs font-semibold tracking-[0.14em] text-olive-ink transition-colors group-hover:text-gold-ink">02</span>
                 <span data-tab-label
-                  class="font-display text-base font-medium transition-colors sm:text-lg">Agustín</span>
+                  class="font-display text-base font-medium transition-colors sm:text-lg">En la cancha</span>
               </span>
               <span class="mt-0.5 block text-[0.8125rem] text-olive-ink">Fútbol</span>
               <span class="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-line/45" aria-hidden="true">
@@ -1583,80 +1583,35 @@
               class="surface-dark surface-atmosphere-moss flex flex-col justify-between border-b border-leaf/15 bg-moss p-6 text-cream sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10">
               <div class="voces-deck-wrap relative mx-auto w-full max-w-[440px] pb-8 pr-5 sm:pb-10 sm:pr-10 lg:mx-0 lg:max-w-none">
                 <div class="voces-deck relative aspect-[4/3] w-full">
-                  <!-- Deck Card 01 · Samantha -->
+                  <!-- Deck Card 01 · Participante -->
                   <button type="button" data-deck-card="0"
-                    aria-label="Ver testimonio de Samantha, estudio de arquitectura"
+                    aria-label="Ver testimonio de una participante"
                     class="testimonial-swipe-surface group absolute inset-0 z-40 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_28px_56px_-22px_rgba(14,19,14,0.68)] cursor-pointer">
-                    <img src="/src/assets/images/testimonial_portrait_samantha_1796238100250.webp"
-                      width="960" height="716"
-                      alt="Retrato de Samantha, socia de estudio de arquitectura, en su mesa de trabajo con luz natural"
-                      loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                      class="h-full w-full object-cover object-[50%_22%] outline outline-1 -outline-offset-1 outline-white/10" />
-                    <div aria-hidden="true"
-                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/85 via-night/20 to-transparent">
-                    </div>
-                    <div
-                      class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-cream sm:p-5">
-                      <div>
-                        <p class="type-label text-leaf">
-                          Equipos y liderazgo
-                        </p>
-                        <p class="mt-0.5 font-display text-lg font-normal text-cream">
-                          Samantha · Arquitectura
-                        </p>
-                      </div>
-                      <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">01</span>
-                    </div>
+                    <img src="/assets/testimonios/equipos-liderazgo.webp"
+                      width="1000" height="1000"
+                      alt="Mujer sonriendo con un avión de papel de diario en la mano, sentada a una mesa de madera"
+                      loading="lazy" decoding="async"
+                      class="h-full w-full object-cover object-center outline outline-1 -outline-offset-1 outline-white/10" />
                   </button>
 
-                  <!-- Deck Card 02 · Agustín -->
-                  <button type="button" data-deck-card="1" aria-label="Ver testimonio de Agustín, jugador de fútbol"
+                  <!-- Deck Card 02 · En la cancha -->
+                  <button type="button" data-deck-card="1" aria-label="Ver testimonio de un jugador de fútbol"
                     class="testimonial-swipe-surface group absolute inset-0 z-30 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.56)] cursor-pointer">
-                    <img src="/src/assets/images/testimonial_portrait_agustin_1796238102910.webp"
-                      width="960" height="716"
-                      alt="Retrato de Agustín, jugador de fútbol, en una cancha de césped natural al atardecer"
-                      loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                      class="h-full w-full object-cover object-[50%_20%] outline outline-1 -outline-offset-1 outline-white/10" />
-                    <div aria-hidden="true"
-                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/85 via-night/20 to-transparent">
-                    </div>
-                    <div
-                      class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-cream sm:p-5">
-                      <div>
-                        <p class="type-label text-leaf">
-                          Counseling deportivo
-                        </p>
-                        <p class="mt-0.5 font-display text-lg font-normal text-cream">
-                          Agustín · Fútbol
-                        </p>
-                      </div>
-                      <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">02</span>
-                    </div>
+                    <img src="/assets/testimonios/cancha.webp"
+                      width="1000" height="1000"
+                      alt="Jugador de fútbol con camiseta celeste, en la cancha durante un partido"
+                      loading="lazy" decoding="async"
+                      class="h-full w-full object-cover object-center outline outline-1 -outline-offset-1 outline-white/10" />
                   </button>
 
                   <!-- Deck Card 03 · Equipo -->
-                  <button type="button" data-deck-card="2" aria-label="Ver testimonio de una participante de un encuentro de equipo"
+                  <button type="button" data-deck-card="2" aria-label="Ver testimonio de un encuentro de equipo"
                     class="testimonial-swipe-surface group absolute inset-0 z-20 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.48)] cursor-pointer">
-                    <img src="/src/assets/images/testimonial_equipo_encuentro.webp"
-                      width="1200" height="1600"
-                      alt="Cuatro mujeres de un equipo riendo y trabajando juntas alrededor de una mesa con planos y cuadernos"
-                      loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                      class="h-full w-full object-cover object-[50%_36%] lg:object-center outline outline-1 -outline-offset-1 outline-white/10" />
-                    <div aria-hidden="true"
-                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/85 via-night/20 to-transparent">
-                    </div>
-                    <div
-                      class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-cream sm:p-5">
-                      <div>
-                        <p class="type-label text-leaf">
-                          Encuentro de equipo
-                        </p>
-                        <p class="mt-0.5 font-display text-lg font-normal text-cream">
-                          En equipo
-                        </p>
-                      </div>
-                      <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">03</span>
-                    </div>
+                    <img src="/assets/testimonios/encuentro-equipo.webp"
+                      width="1000" height="1000"
+                      alt="Equipo de siete personas sonriendo alrededor de una mesa de trabajo con afiches y notas de colores"
+                      loading="lazy" decoding="async"
+                      class="h-full w-full object-cover object-center outline outline-1 -outline-offset-1 outline-white/10" />
                   </button>
                 </div>
               </div>
@@ -1697,7 +1652,7 @@
 
                 <!-- Fixed-height stacked quotes (zero layout shift) -->
                 <div class="relative mt-7 grid sm:mt-8">
-                  <!-- Slide 01 · Samantha -->
+                  <!-- Slide 01 · Participante -->
                   <figure data-carousel-slide data-context="Equipos y liderazgo" aria-hidden="false"
                     class="col-start-1 row-start-1 flex flex-col justify-between">
                     <blockquote data-slide-part class="type-statement text-ink">
@@ -1708,25 +1663,24 @@
                     <figcaption data-slide-part class="mt-7 flex items-center gap-4">
                       <span class="inline-block h-px w-9 shrink-0 bg-gold-ink/65" aria-hidden="true"></span>
                       <div>
-                        <p class="font-display text-xl font-medium text-ink">Samantha</p>
-                        <p class="text-sm text-muted">Socia, estudio de arquitectura</p>
+                        <p class="font-display text-xl font-medium text-ink">Participante</p>
+                        <p class="text-sm text-muted">Equipos y liderazgo</p>
                       </div>
                     </figcaption>
                   </figure>
 
-                  <!-- Slide 02 · Agustín -->
+                  <!-- Slide 02 · En la cancha -->
                   <figure data-carousel-slide data-context="Counseling deportivo" aria-hidden="true"
                     class="pointer-events-none col-start-1 row-start-1 flex flex-col justify-between opacity-0">
                     <blockquote data-slide-part class="type-statement text-ink">
-                      «Trabajar sobre mis emociones en la cancha me permitió ver que soy capaz de hacer lo que me
-                      propongo.»
+                      «Hacerme más fuerte por los tropiezos del camino.»
                     </blockquote>
 
                     <figcaption data-slide-part class="mt-7 flex items-center gap-4">
                       <span class="inline-block h-px w-9 shrink-0 bg-gold-ink/65" aria-hidden="true"></span>
                       <div>
-                        <p class="font-display text-xl font-medium text-ink">Agustín</p>
-                        <p class="text-sm text-muted">Jugador de fútbol</p>
+                        <p class="font-display text-xl font-medium text-ink">Participante</p>
+                        <p class="text-sm text-muted">Jugador de fútbol · Historias de cambio</p>
                       </div>
                     </figcaption>
                   </figure>
@@ -2514,8 +2468,8 @@
             class="brand-lockup brand-lockup-footer group inline-flex items-center gap-3.5"
             aria-label="Posibilia"
           >
-            <span class="brand-wordmark font-display leading-none font-medium tracking-[-0.02em] text-cream">
-              <span class="logo-text">Posibil<span class="text-leaf">ia</span></span>
+            <span class="brand-wordmark font-sans leading-none font-normal text-cream">
+              <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z" /></svg></span>
             </span>
           </a>
 
