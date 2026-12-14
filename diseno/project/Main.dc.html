@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Posibilia - Landing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ec7e08f3e7c9493ea8df64df327ea47f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+body{margin:0}
+@layer base{a{color:inherit}a:hover{color:inherit}}
+
+#inicio{min-height:800px}
+#view-procesos,#view-landing{min-height:0}
+.pv-stage{position:relative;aspect-ratio:10/7;overflow:hidden;isolation:isolate}
+.pv-slide{position:absolute;inset:0;overflow:hidden;opacity:0;transform:translateX(5%);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 0s .7s}
+.pv-slide.pv-on{opacity:1;transform:none;z-index:1;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.pv-img{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.1);transition:transform 0s .7s}
+.pv-on .pv-img{transform:scale(1);transition:transform 7s cubic-bezier(.22,1,.36,1)}
+.pv-thumb{position:relative;min-height:96px;overflow:hidden;border:0;padding:0;background:none;cursor:pointer;opacity:.5;transition:opacity .3s}
+.pv-thumb:hover,.pv-thumb:focus-visible,.pv-thumb.pv-on{opacity:1}
+.pv-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(15,20,15,.55)}
+.pv-fill{display:block;height:100%;background:#D0DCAA;transform-origin:left;transform:scaleX(0)}
+.pv-on .pv-fill{animation:pv-load 8s linear forwards}
+@keyframes pv-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pv-paused .pv-fill{animation-play-state:paused}
+.edu-photo{display:block;width:100%;height:auto}
+.edu-list{grid-column:1 / -1}
+@media (min-width:1024px){.edu-text{grid-column:span 5;align-self:center}.edu-media{grid-column:span 7}.edu-items{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sw-media{aspect-ratio:1/1}
+.sw-media img{display:block;width:100%;height:100%}
+.sw-list{display:grid;grid-template-columns:1fr;column-gap:28px;margin-top:12px}
+.sw-item{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid rgba(40,50,35,.14)}
+.sw-item .type-card-title{font-size:1.1rem;line-height:1.35}
+@media (min-width:640px){.sw-list{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.sw-media{grid-column:span 6;aspect-ratio:auto;min-height:100%}.sw-media img{position:absolute;inset:0}.sw-body{grid-column:span 6}}
+.pv .pv-thumb{min-height:72px}
+.pv .pv-fill{animation-duration:5s}
+@media (max-width:640px){.pv .pv-thumb{min-height:48px}}
+.hp{position:absolute;inset:0;opacity:.42}
+.hp-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.76) contrast(1.02) brightness(.8);}
+.hp-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,27,20,.82) 0,rgba(20,27,20,.4) 100px,rgba(20,27,20,0) 30%),linear-gradient(to top,rgba(24,32,24,.94) 0,rgba(24,32,24,.72) 20%,rgba(24,32,24,0) 48%),radial-gradient(120% 90% at 62% 42%,rgba(24,32,24,0) 45%,rgba(24,32,24,.55) 100%)}
+@media (min-width:1024px){
+.hp{left:auto;width:64%;opacity:1;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 17%,rgba(0,0,0,.65) 26%,rgba(0,0,0,.9) 34%,#000 44%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 17%,rgba(0,0,0,.65) 26%,rgba(0,0,0,.9) 34%,#000 44%)}
+}
+.pv-head{display:flex;align-items:center;gap:14px}
+.pv-head::before{content:"";width:32px;height:1px;background:currentColor;opacity:.4}
+.pv-mark{display:block;font-size:5rem;line-height:.6;height:2.5rem;margin-bottom:.75rem}
+.pv-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.pv-count{opacity:.6;font-variant-numeric:tabular-nums}
+.pv-count b{font-weight:600}
+.pv-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.06);cursor:pointer;transition:background .2s,border-color .2s}
+.pv-toggle:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6)}
+.pv-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pv-ico-play,.pv-paused .pv-ico-pause{display:none}
+.pv-paused .pv-ico-play{display:block}
+.pv-quotes{display:grid;align-items:start}
+.pv-quote{grid-area:1/1;margin:0;font-size:1.6rem;line-height:1.45;letter-spacing:-.012em;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .2s,transform .2s,visibility .2s}
+.pv-quote.pv-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .2s,transform .6s .2s cubic-bezier(.22,1,.36,1),visibility 0s .2s}
+@media (max-width:639px){.pv-stage{aspect-ratio:4/3}.pv-thumb{min-height:68px}.pv-quote{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.pv-on .pv-fill{animation:none}.pv-slide,.pv-img,.pv-quote{transition:none!important;transform:none!important}}
+/* entrada del hero en la primera carga (tiempos del sitio original) */
+.hp-img{animation:in-photo .82s cubic-bezier(.16,1,.3,1) backwards}
+.hero-line{animation:in-line .68s cubic-bezier(.16,1,.3,1) .02s backwards}
+.hero-punch{animation:in-focus 1.4s cubic-bezier(.33,1,.68,1) .55s backwards}
+.hero-ctas{animation:in-up .48s cubic-bezier(.16,1,.3,1) .18s backwards}
+.hero-strip{animation:in-fade .36s cubic-bezier(.16,1,.3,1) .28s backwards}
+.hero-strip-item{animation:in-up .46s cubic-bezier(.16,1,.3,1) .38s backwards}
+.hero-strip-item:nth-child(2){animation-delay:.435s}
+.hero-strip-item:nth-child(3){animation-delay:.49s}
+.hero-scroll-cue{animation:in-up .38s cubic-bezier(.16,1,.3,1) .46s backwards}
+@keyframes in-photo{from{transform:scale(1.04);filter:saturate(.76) contrast(1.02) brightness(.8) blur(4px)}}
+@keyframes in-line{from{transform:translateY(100%);opacity:0}}
+@keyframes in-focus{from{opacity:0;filter:blur(14px)}}
+@keyframes in-up{from{opacity:0;transform:translateY(12px)}}
+@keyframes in-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hp-img,.hero-line,.hero-punch,.hero-ctas,.hero-strip,.hero-strip-item,.hero-scroll-cue{animation:none}}
+</style>
+</helmet>
+<div class="bg-paper font-sans text-base leading-[1.7] text-ink antialiased selection:bg-leaf selection:text-ink" style="position: relative; overflow-x: hidden">
+<header id="site-header" class="site-header fixed top-0 left-0 right-0 z-50 border-b border-transparent bg-transparent {{ navState }}">
+    <div class="layout-container flex items-center justify-between gap-2 py-2.5 sm:gap-6 sm:py-3.5 md:grid md:grid-cols-[1fr_auto_auto]">
+      
+      <a href="#inicio" data-route-landing="" aria-label="Posibilia" class="brand-lockup group inline-flex min-h-[44px] items-center gap-2.5 justify-self-start shrink-0 sm:gap-3">
+        <span class="brand-wordmark font-sans leading-none font-normal text-cream transition-colors group-hover:text-cream">
+          <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z"></path></svg></span>
+        </span>
+      </a>
+
+      
+      <nav aria-label="Navegación principal" class="header-nav relative hidden items-center justify-self-end gap-6 md:flex lg:gap-9 is-ready" style="transform: translateX(178px);">
+        <a href="#enfoque" data-nav-link="enfoque" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream is-active" aria-current="location">
+          Enfoque
+        </a>
+        <a href="#servicios" data-nav-link="servicios" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream">
+          Servicios
+        </a>
+        <a href="#equipo" data-nav-link="equipo" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream">
+          Equipo
+        </a>
+        <a href="#contacto" data-nav-link="contacto" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream">
+          Contacto
+        </a>
+      <span class="nav-indicator" aria-hidden="true" style="opacity: 1; width: 59px; translate: 0px;"></span></nav>
+
+      
+      <div class="flex items-center justify-self-end gap-2 sm:gap-3 shrink-0">
+        <a href="#contacto" data-go-contact="" class="btn-slide btn-slide-leaf type-cta inline-flex min-h-[44px] items-center rounded-sm px-3 py-2.5 text-xs whitespace-nowrap shrink-0 sm:px-5 sm:text-[0.8125rem] {{ ctaState }}">
+          <span>Conversemos</span>
+        </a>
+
+        <button type="button" id="mobile-menu-open" aria-label="Abrir menú de navegación" aria-expanded="false" class="control-press inline-flex h-11 w-11 items-center justify-center rounded-sm border border-cream/40 text-cream transition-[scale,color,border-color] duration-150 ease-out hover:border-leaf hover:text-leaf enabled:active:scale-[0.96] md:hidden" onClick="{{ openMenu }}">
+          <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-transparent" aria-hidden="true">
+      <div id="scroll-progress" class="scroll-progress-bar h-full w-full bg-gradient-to-r from-gold via-leaf to-leaf" style="transform: scaleX(0);">
+      </div>
+    </div>
+  </header><div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="{{ menuHidden }}" class="mobile-drawer fixed inset-0 z-[70] md:hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-ink/70 backdrop-blur-xs" onClick="{{ closeMenu }}"></div>
+    <div class="mobile-drawer-panel surface-dark surface-atmosphere-moss absolute top-0 right-0 bottom-0 flex w-[min(86vw,340px)] flex-col justify-between gap-8 overflow-y-auto border-l border-cream/12 bg-night px-6 py-6 text-cream sm:px-7">
+      <div>
+        <div class="flex items-center justify-between border-b border-cream/12 pb-4">
+          <span class="brand-lockup inline-flex items-center gap-2.5" aria-label="Posibilia">
+            <span class="brand-wordmark font-sans leading-none font-normal text-cream">
+              <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z"></path></svg></span>
+            </span>
+          </span>
+          <button type="button" id="mobile-menu-close" aria-label="Cerrar menú" class="control-press inline-flex h-11 w-11 items-center justify-center rounded-sm border border-cream/40 text-cream transition-[scale,color,border-color] duration-150 ease-out hover:border-leaf hover:text-leaf enabled:active:scale-[0.96]" onClick="{{ closeMenu }}">
+            <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+
+        <nav aria-label="Navegación móvil" class="mt-6 flex flex-col">
+          <a href="#enfoque" data-mobile-link="" data-mobile-nav-link="enfoque" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 transition-colors hover:text-leaf active:bg-cream/5 is-active" aria-current="location" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">01</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Enfoque</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+          <a href="#servicios" data-mobile-link="" data-mobile-nav-link="servicios" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 transition-colors hover:text-leaf active:bg-cream/5" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">02</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Servicios</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+          <a href="#equipo" data-mobile-link="" data-mobile-nav-link="equipo" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 transition-colors hover:text-leaf active:bg-cream/5" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">03</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Equipo</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+          <a href="Procesos.dc.html" data-open-procesos="" class="control-press group flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 text-gold transition-colors hover:text-leaf active:bg-cream/5">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">04</span>
+              <span class="font-display text-2xl font-normal">Mejora de procesos</span>
+            </span>
+            <svg class="icon-svg text-xs opacity-75 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+          <a href="#contacto" data-mobile-link="" data-mobile-nav-link="contacto" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 py-3 transition-colors hover:text-leaf active:bg-cream/5" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">05</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Contacto</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-cream/12 pt-5">
+        <a href="#contacto" data-mobile-link="" data-go-contact="" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full rounded-sm px-5 py-3.5 text-center" onClick="{{ closeMenu }}">
+          <span>Conversemos</span>
+        </a>
+        <p class="mt-4 text-sm text-cream/78">
+          Consultora boutique de equipos y liderazgo
+        </p>
+        <p class="mt-1 text-xs text-cream/70">
+          Buenos Aires · Presencial y remoto
+        </p>
+      </div>
+    </div>
+  </div><main id="view-landing" class="app-view">
+    
+    <section id="inicio" class="surface-dark hero-landscape-compact relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-night pt-26 pb-20 text-cream sm:pt-32 sm:pb-28 lg:pt-32 lg:pb-28">
+      
+      <div class="pointer-events-none absolute inset-0 overflow-hidden bg-night">
+        <div class="hero-scrim absolute inset-0"></div>
+        <div class="hero-grain absolute inset-0 mix-blend-overlay" aria-hidden="true"></div>
+        <div class="hp">
+          <div class="hp-move absolute inset-0">
+            <img class="hp-img" src="/_blob/02055cbd340d54676dd2ea272f483cf1" width="1200" height="1600" alt="El equipo reunido alrededor de una mesa con materiales de trabajo de colores">
+          </div>
+          <div class="hp-shade" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      
+      <div class="layout-container relative z-10">
+        <div class="max-w-[36rem] lg:max-w-[48rem]">
+          <p class="mb-5 border-l-2 border-leaf pl-4 font-sans text-[0.9375rem] leading-relaxed text-cream/90 sm:mb-6">
+            Posibilia, del latín <em>«cosas posibles»</em>.<br>Con sabor al SÍ, de posibilidades y apertura.
+          </p>
+          <h1 class="type-hero text-cream">
+            <span class="block overflow-hidden py-0.5">
+              <span class="hero-line block">Las empresas crecen con procesos <br class="hidden sm:block">y se sostienen con personas.</span>
+            </span>
+            <span class="block py-0.5">
+              <span class="hero-punch block">
+                <em class="type-hero-punch font-normal italic text-leaf">Lo que no se ve, también se entrena.</em>
+              </span>
+            </span>
+          </h1>
+
+          <div class="hero-ctas mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+            <a href="#contacto" data-go-contact="" class="btn-slide btn-slide-leaf type-cta min-h-[48px] justify-center rounded-sm ps-7 pe-6.5 py-3.5 sm:py-4">
+              <span>Conversemos</span>
+              <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+
+            <a href="#enfoque" data-nav-link-scroll="enfoque" class="btn-slide btn-slide-ghost-light type-cta min-h-[48px] justify-center rounded-sm px-7 py-3.5 sm:py-4">
+              <span>Conocenos</span>
+            </a>
+          </div>
+        </div>
+
+        
+        <div class="hero-strip mt-9 overflow-hidden rounded-sm border border-cream/14 bg-night/78 shadow-[0_18px_40px_-22px_rgba(12,18,12,0.65)] sm:mt-11 lg:mt-12 lg:flex lg:items-stretch">
+          <div class="grid flex-1 grid-cols-1 divide-y divide-cream/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <a href="#enfoque" data-nav-link-scroll="enfoque" class="hero-strip-item hero-dock-cell group relative flex min-h-[68px] items-start gap-3.5 px-5 py-4 transition-colors sm:px-6 sm:py-5">
+              <span class="font-display num-tabular mt-0.5 text-lg leading-none font-normal text-gold transition-colors group-hover:text-leaf">01</span>
+              <div>
+                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
+                  Emocional</p>
+                <p class="mt-1 text-[0.96875rem] leading-[1.45] text-cream/88">Claridad y gestión de la tensión</p>
+              </div>
+            </a>
+
+            <a href="#enfoque" data-nav-link-scroll="enfoque" class="hero-strip-item hero-dock-cell group relative flex min-h-[68px] items-start gap-3.5 px-5 py-4 transition-colors sm:px-6 sm:py-5">
+              <span class="font-display num-tabular mt-0.5 text-lg leading-none font-normal text-gold transition-colors group-hover:text-leaf">02</span>
+              <div>
+                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
+                  Creativa</p>
+                <p class="mt-1 text-[0.96875rem] leading-[1.45] text-cream/88">Acuerdos nuevos fuera del modo automático</p>
+              </div>
+            </a>
+
+            <a href="#enfoque" data-nav-link-scroll="enfoque" class="hero-strip-item hero-dock-cell group relative flex min-h-[68px] items-start gap-3.5 px-5 py-4 transition-colors sm:px-6 sm:py-5">
+              <span class="font-display num-tabular mt-0.5 text-lg leading-none font-normal text-gold transition-colors group-hover:text-leaf">03</span>
+              <div>
+                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
+                  Artificial</p>
+                <p class="mt-1 text-[0.96875rem] leading-[1.45] text-cream/88">Automatización que devuelve aire al equipo</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="hero-scroll-cue hidden shrink-0 border-l border-cream/10 lg:flex">
+            <a href="#enfoque" data-nav-link-scroll="enfoque" class="hero-dock-cell group inline-flex items-center gap-2.5 ps-6 pe-5.5 text-cream/80 transition-colors hover:text-leaf">
+              <span class="type-label">Recorrido</span>
+              <svg class="icon-svg text-[1em] text-gold transition-colors group-hover:text-leaf motion-safe:transition-[transform,color] motion-safe:group-hover:translate-y-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m6-6-6 6-6-6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="pointer-events-none absolute right-0 -bottom-px left-0 z-20 h-[50px] overflow-hidden leading-none sm:h-[72px] lg:h-[90px]" aria-hidden="true">
+        
+        <svg viewBox="0 0 2880 96" fill="none" preserveAspectRatio="none" class="hero-wave-track hero-horizon-mist absolute inset-y-0 left-0 h-full">
+          <path d="M0 96 V50 C240 16 480 16 720 50 S1200 84 1440 50 C1680 16 1920 16 2160 50 S2640 84 2880 50 V96 Z" fill="#D0DCAA" fill-opacity="0.16"></path>
+        </svg>
+
+        
+        <div class="hero-wave-back absolute inset-0">
+          <svg viewBox="0 0 2880 96" fill="none" preserveAspectRatio="none" class="hero-wave-track hero-horizon-mid absolute inset-y-0 left-0 h-full">
+            <path d="M0 96 V58 C240 24 480 24 720 58 S1200 92 1440 58 C1680 24 1920 24 2160 58 S2640 92 2880 58 V96 Z" fill="#E4E8D3" fill-opacity="0.34"></path>
+          </svg>
+        </div>
+
+        
+        <svg viewBox="0 0 2880 96" fill="none" preserveAspectRatio="none" class="hero-wave-track hero-horizon-front absolute inset-y-0 left-0 h-full">
+          <path d="M0 96 V66 C180 42 540 42 720 66 S1260 90 1440 66 C1620 42 1980 42 2160 66 S2700 90 2880 66 V96 Z" fill="#E4E8D3"></path>
+        </svg>
+      </div>
+    </section>
+
+        
+    <section id="enfoque" data-section-animate="" class="section-space-lg relative border-b border-line/60 bg-tint">
+      <div class="layout-container">
+        
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-6">
+            <p data-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left" aria-hidden="true"></span>
+              <span>Enfoque</span>
+            </p>
+            <h2 data-anim="title" data-delay="0.15" class="type-section mt-3 text-ink">
+              Fórmula de las <span class="whitespace-nowrap">3i <em class="font-normal italic text-moss">+ iV</em></span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:pl-6">
+            <p data-anim="fade-up" data-delay="0.3" class="type-lede text-muted">
+              Detrás de cada resultado hay personas que sostienen, deciden y se desgastan. Hay una diferencia entre
+              sostener el ritmo estratégico de una organización y operar en modo supervivencia. Trabajamos para que
+              puedan elegir lo primero.
+            </p>
+          </div>
+        </div>
+
+        
+        <div data-anim-cards="" class="section-content-gap grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          
+          <article data-card-item="" class="card-editorial pillar-surface-emocional group flex flex-col justify-between rounded-sm border border-line p-6 sm:p-8 lg:p-9">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-5">
+                <span class="font-display num-tabular text-[2.5rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">01</span>
+                <span class="type-label text-right text-gold-ink">Counseling deportivo</span>
+              </div>
+              <h3 class="type-card-title mt-6 text-ink">
+                Inteligencia emocional
+              </h3>
+              <p class="type-body mt-3.5 text-muted">
+                Para diagnosticar lo invisible del equipo, gestionar la emocionalidad y devolverle claridad.
+              </p>
+            </div>
+            <div class="type-label mt-8 flex items-center gap-3 border-t border-line/60 pt-4 text-moss">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-moss" aria-hidden="true"></span>
+              <span>Base del vínculo</span>
+              <span class="inline-block h-px flex-1 bg-line/80" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          
+          <article data-card-item="" class="card-editorial pillar-surface-creativa group flex flex-col justify-between rounded-sm border border-line p-6 sm:p-8 lg:p-9">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-5">
+                <span class="font-display num-tabular text-[2.5rem] leading-none font-normal text-gold-ink transition-colors group-hover:text-ink">02</span>
+                <span class="type-label text-right text-gold-ink">Diseño y acuerdos</span>
+              </div>
+              <h3 class="type-card-title mt-6 text-ink">
+                Inteligencia creativa
+              </h3>
+              <p class="type-body mt-3.5 text-muted">
+                Para salir del modo automático, destrabar procesos y construir acuerdos que se sostienen.
+              </p>
+            </div>
+            <div class="type-label mt-8 flex items-center gap-3 border-t border-line/60 pt-4 text-moss">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-ink" aria-hidden="true"></span>
+              <span>Criterio compartido</span>
+              <span class="inline-block h-px flex-1 bg-line/80" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          
+          <article data-card-item="" class="card-editorial pillar-surface-artificial group flex flex-col justify-between rounded-sm border border-line p-6 sm:p-8 md:col-span-2 lg:col-span-1 lg:p-9">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-5">
+                <span class="font-display num-tabular text-[2.5rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">03</span>
+                <span class="type-label text-right text-gold-ink">Adopción humana</span>
+              </div>
+              <div class="md:grid md:grid-cols-12 md:items-baseline md:gap-6 lg:block">
+                <h3 class="type-card-title mt-6 text-ink md:col-span-5 lg:col-span-12">
+                  Inteligencia artificial
+                </h3>
+                <p class="type-body mt-3.5 text-muted md:col-span-7 md:mt-6 lg:col-span-12 lg:mt-3.5">
+                  Para automatizar la carga operativa, liberar tiempo y devolverle aire a las personas.
+                </p>
+              </div>
+            </div>
+            <div class="type-label mt-8 flex items-center gap-3 border-t border-line/60 pt-4 text-moss">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-olive-ink" aria-hidden="true"></span>
+              <span>Tiempo liberado</span>
+              <span class="inline-block h-px flex-1 bg-line/80" aria-hidden="true"></span>
+            </div>
+          </article>
+        </div>
+
+        
+        <div data-anim="fade-up" data-delay="0.2" class="mt-14 border-t border-line/80 pt-11 text-center sm:pt-13 lg:mt-16">
+          <div class="type-label inline-flex items-center justify-center gap-3.5 text-gold-ink">
+            <span data-anim="line-draw" data-delay="0.1" class="inline-block h-px w-8 bg-gold-ink/55 origin-left sm:w-12" aria-hidden="true"></span>
+            <span>El hilo conductor</span>
+            <span data-anim="line-draw" data-delay="0.1" class="inline-block h-px w-8 bg-gold-ink/55 origin-left sm:w-12" aria-hidden="true"></span>
+          </div>
+          <p class="type-statement mx-auto mt-5 max-w-[46ch] text-ink">
+            Y un hilo que las une, <em class="font-medium italic text-moss">la inteligencia vincular</em>: la confianza
+            y la calidad de las conversaciones. Sin eso, las otras tres no llegan a resultados.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section data-section-animate="" class="surface-dark section-space-band relative overflow-hidden bg-moss text-cream">
+      <div class="pointer-events-none absolute inset-0 opacity-25" aria-hidden="true">
+        <div class="parallax-band-bg h-[140%] w-full -translate-y-[20%]" style="
+              background-image: radial-gradient(circle at 22% 45%, rgba(208, 220, 170, 0.36), transparent 55%),
+                                radial-gradient(circle at 82% 55%, rgba(201, 168, 87, 0.28), transparent 50%);
+            "></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-[980px] px-5 text-center sm:px-8">
+        <p data-anim="fade-down" data-delay="0" class="type-label text-gold">
+          El método D.A.R.
+        </p>
+        <blockquote data-anim="quote-rise" data-delay="0.16" class="type-statement-lg mt-5 text-cream">
+          Un método con estructura, no una conferencia motivacional.
+        </blockquote>
+      </div>
+    </section>
+
+    
+    <section id="metodo" data-section-animate="" class="section-space-lg relative bg-paper">
+      <div class="layout-container">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
+          
+          <div class="lg:col-span-5">
+            <div class="lg:sticky lg:top-28">
+              <p data-anim="fade-up" data-delay="0.05" class="type-label flex items-center gap-3 text-gold-ink">
+                <span data-anim="line-draw" data-delay="0.05" class="inline-block h-px w-7 bg-gold-ink/60 origin-left" aria-hidden="true"></span>
+                <span>Recorrido D.A.R.</span>
+              </p>
+              <h2 data-anim="title" data-delay="0.15" class="type-section mt-3 text-ink">
+                Tres momentos. Un recorrido, no una charla.
+              </h2>
+              <p data-anim="fade-up" data-delay="0.3" class="type-lede mt-5 text-muted">
+                Cada proceso parte de la realidad concreta de tu equipo. Observamos juntos, abrimos margen para probar
+                acuerdos nuevos y acompañamos hasta que el cambio se sostenga en la rutina diaria.
+              </p>
+
+              
+              <div data-anim="slide-up" data-delay="0.38" class="mt-8 rounded-sm border border-line bg-tint/75 p-6 sm:mt-9 sm:p-7">
+                <p class="type-label text-olive-ink">
+                  Cómo empezamos
+                </p>
+                <p class="mt-3 font-display text-xl leading-[1.35] font-medium text-ink">
+                  Todo recorrido comienza con una conversación real sobre tu contexto.
+                </p>
+                <div class="mt-6">
+                  <a href="#contacto" data-select-service="Diagnóstico inicial" class="btn-slide btn-slide-moss type-cta min-h-[48px] w-full rounded-sm px-6 py-3.5 text-center sm:w-auto">
+                    <span>Coordinar diagnóstico inicial</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="lg:col-span-7">
+            <div id="dar-timeline" class="relative pl-11 sm:pl-16">
+              <div class="pointer-events-none absolute top-4 bottom-8 left-[17px] w-[2px] bg-line/65 sm:left-[23px]" aria-hidden="true">
+                <div id="dar-line-progress" class="dar-line-progress h-full w-full bg-moss" style="transform: scaleY(1);"></div>
+              </div>
+
+              <div class="flex flex-col gap-7 sm:gap-9">
+                
+                <article class="dar-item relative is-active">
+                  <div class="dar-node num-tabular absolute top-5 -left-11 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-line bg-paper text-xs font-semibold text-moss sm:-left-16 sm:h-12 sm:w-12 sm:text-sm">
+                    01
+                  </div>
+
+                  <div class="dar-card dar-card-step-1 relative rounded-sm border border-line p-5 text-ink shadow-[0_18px_36px_-22px_rgba(37,46,36,0.3)] sm:p-8 lg:p-9">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/70 pb-4">
+                      <h3 class="type-card-title text-ink">
+                        Darse cuenta
+                      </h3>
+                      <span class="type-label text-gold-ink">
+                        Empatizar
+                      </span>
+                    </div>
+
+                    <div class="mt-5 space-y-4">
+                      <div>
+                        <p class="type-label text-moss">
+                          Qué hacemos
+                        </p>
+                        <p class="type-body mt-1.5 text-muted">
+                          Escuchamos y observamos cómo se trabaja hoy. Construimos un diagnóstico compartido, no un
+                          informe que nadie lee.
+                        </p>
+                      </div>
+
+                      <div class="border-t border-line/70 pt-4">
+                        <p class="type-label text-gold-ink">
+                          Qué queda
+                        </p>
+                        <p class="mt-1.5 font-display text-lg leading-[1.42] font-normal text-ink">
+                          Una mirada común sobre lo que está pasando.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                
+                <article class="dar-item relative is-active">
+                  <div class="dar-node num-tabular absolute top-5 -left-11 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-line bg-paper text-xs font-semibold text-moss sm:-left-16 sm:h-12 sm:w-12 sm:text-sm">
+                    02
+                  </div>
+
+                  <div class="dar-card dar-card-step-2 relative rounded-sm border border-line p-5 text-ink shadow-[0_18px_36px_-22px_rgba(37,46,36,0.3)] sm:p-8 lg:p-9">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/70 pb-4">
+                      <h3 class="type-card-title text-ink">
+                        Ajustar
+                      </h3>
+                      <span class="type-label text-gold-ink">
+                        Idear
+                      </span>
+                    </div>
+
+                    <div class="mt-5 space-y-4">
+                      <div>
+                        <p class="type-label text-moss">
+                          Qué hacemos
+                        </p>
+                        <p class="type-body mt-1.5 text-muted">
+                          Revisamos foco, decisiones y vínculos. Probamos otras formas de trabajar juntos.
+                        </p>
+                      </div>
+
+                      <div class="border-t border-line/70 pt-4">
+                        <p class="type-label text-gold-ink">
+                          Qué queda
+                        </p>
+                        <p class="mt-1.5 font-display text-lg leading-[1.42] font-normal text-ink">
+                          Nuevas preguntas para decidir mejor.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                
+                <article class="dar-item relative is-active">
+                  <div class="dar-node num-tabular absolute top-5 -left-11 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-line bg-paper text-xs font-semibold text-moss sm:-left-16 sm:h-12 sm:w-12 sm:text-sm">
+                    03
+                  </div>
+
+                  <div class="dar-card dar-card-step-3 relative rounded-sm border border-line p-5 text-ink shadow-[0_18px_36px_-22px_rgba(37,46,36,0.3)] sm:p-8 lg:p-9">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/70 pb-4">
+                      <h3 class="type-card-title text-ink">
+                        Rendir
+                      </h3>
+                      <span class="type-label text-gold-ink">
+                        Materializar
+                      </span>
+                    </div>
+
+                    <div class="mt-5 space-y-4">
+                      <div>
+                        <p class="type-label text-moss">
+                          Qué hacemos
+                        </p>
+                        <p class="type-body mt-1.5 text-muted">
+                          Convertimos lo trabajado en acuerdos y prácticas sostenibles.
+                        </p>
+                      </div>
+
+                      <div class="border-t border-line/70 pt-4">
+                        <p class="type-label text-gold-ink">
+                          Qué queda
+                        </p>
+                        <p class="mt-1.5 font-display text-lg leading-[1.42] font-normal text-ink">
+                          Compromisos que siguen vivos al día siguiente.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="servicios" data-section-animate="" class="section-space-lg relative border-y border-line/70 bg-tint">
+      <div class="layout-container">
+        
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-6">
+            <p data-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left" aria-hidden="true"></span>
+              <span>Servicios</span>
+            </p>
+            <h2 data-anim="title" data-delay="0.15" class="type-section mt-3 text-ink">
+              Primero definimos qué trabajar. Después, el formato.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:pl-6">
+            <p data-anim="fade-up" data-delay="0.3" class="type-lede text-muted">
+              <strong class="font-medium text-ink">¿Es para vos?</strong> Si liderás una empresa o formás parte de una
+              institución educativa, sí. Empezamos con una conversación y diseñamos la propuesta a tu medida.
+            </p>
+          </div>
+        </div>
+
+        
+        <div data-anim="fade-up" data-delay="0.28" class="section-content-gap">
+          <div class="servicios-dossier overflow-hidden rounded-sm border border-line/90 bg-paper shadow-[0_32px_68px_-44px_rgba(37,46,36,0.3)]">
+            
+            <div role="tablist" aria-label="Ámbitos de servicios" class="servicios-tabs grid grid-cols-1 divide-y divide-line/75 border-b border-line/80 bg-sand/45 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <button type="button" role="tab" id="tab-servicios-empresas" aria-selected="true" data-ambito-tab="empresas" class="servicios-tab-btn  group flex min-h-[84px] flex-col justify-between gap-2.5 px-6 py-5 text-left sm:px-7 sm:py-6 cursor-pointer {{ tab0 }}" onClick="{{ pickTab0 }}">
+                <span class="flex items-center justify-between gap-3">
+                  <span class="servicios-tab-num font-display num-tabular text-xl leading-none font-normal">01</span>
+                  <span class="servicios-tab-meta type-label">Fórmula 3i + iV</span>
+                </span>
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="servicios-tab-title font-display text-[1.3rem] leading-tight font-normal sm:text-[1.45rem]">
+                    Ámbito empresas
+                  </span>
+                  <span class="servicios-tab-indicator inline-block h-[1.5px] w-5 shrink-0 origin-left" aria-hidden="true"></span>
+                </span>
+              </button>
+
+              <button type="button" role="tab" id="tab-servicios-educativo" aria-selected="false" tabindex="-1" data-ambito-tab="educativo" class="servicios-tab-btn group flex min-h-[84px] flex-col justify-between gap-2.5 px-6 py-5 text-left sm:px-7 sm:py-6 cursor-pointer {{ tab1 }}" onClick="{{ pickTab1 }}">
+                <span class="flex items-center justify-between gap-3">
+                  <span class="servicios-tab-num font-display num-tabular text-xl leading-none font-normal">02</span>
+                  <span class="servicios-tab-meta type-label">Fórmula 3i + iV</span>
+                </span>
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="servicios-tab-title font-display text-[1.3rem] leading-tight font-normal sm:text-[1.45rem]">
+                    Ámbito educativo
+                  </span>
+                  <span class="servicios-tab-indicator inline-block h-[1.5px] w-5 shrink-0 origin-left" aria-hidden="true"></span>
+                </span>
+              </button>
+
+              <button type="button" role="tab" id="tab-servicios-superw" aria-selected="false" tabindex="-1" data-ambito-tab="superw" class="servicios-tab-btn group flex min-h-[84px] flex-col justify-between gap-2.5 px-6 py-5 text-left sm:px-7 sm:py-6 cursor-pointer {{ tab2 }}" onClick="{{ pickTab2 }}">
+                <span class="flex items-center justify-between gap-3">
+                  <span class="servicios-tab-num font-display num-tabular text-xl leading-none font-normal">03</span>
+                  <span class="servicios-tab-meta type-label">Wellness corporativo</span>
+                </span>
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="servicios-tab-title font-display text-[1.3rem] leading-tight font-normal sm:text-[1.45rem]">
+                    Fórmula SuperW
+                  </span>
+                  <span class="servicios-tab-indicator inline-block h-[1.5px] w-5 shrink-0 origin-left" aria-hidden="true"></span>
+                </span>
+              </button>
+            </div>
+
+            
+            <sc-if value="{{ amb0 }}" hint-placeholder-val="{{ true }}"><div id="servicios-empresas" role="tabpanel" aria-labelledby="tab-servicios-empresas" data-ambito-panel="empresas" class="servicios-ambito-panel px-5 py-7 sm:px-8 sm:py-10 lg:px-11 lg:py-12">
+              <header class="grid grid-cols-1 gap-5 pb-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-10">
+                <div class="lg:col-span-6">
+                  <p class="type-label flex items-center gap-3 text-gold-ink">
+                    <span class="inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+                    <span>Ámbito empresas</span>
+                  </p>
+                  <h3 class="type-ambito mt-3 text-ink text-balance">
+                    La fórmula 3i + iV para el ámbito empresas
+                  </h3>
+                </div>
+                <div class="lg:col-span-6 lg:pl-6">
+                  <p class="type-lede text-muted">
+                    Formatos para equipos y liderazgo: del diagnóstico al fortalecimiento, con la alianza Kaizen2B cuando
+                    hace falta ordenar procesos y personas juntos.
+                  </p>
+                </div>
+              </header>
+
+              <div data-anim-cards="" class="space-y-6">
+                
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  
+                  <article data-card-item="" class="card-editorial card-editorial-featured grid grid-cols-1 overflow-hidden rounded-sm border border-gold-ink/40 bg-sand/75 sm:grid-cols-12 lg:col-span-7">
+                    <div class="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7 lg:p-8">
+                      <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                          <span class="font-display num-tabular text-2xl leading-none font-normal text-gold-ink">01</span>
+                          <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                            Siempre es el punto de partida.
+                          </span>
+                        </div>
+                        <h4 class="type-card-title mt-5 text-ink">
+                          Diagnóstico inicial
+                        </h4>
+                        <p class="type-body mt-3 text-muted">
+                          Conversamos y observamos en conjunto qué está pasando hoy en el equipo y en el liderazgo. De ahí sale la
+                          propuesta, no de un catálogo.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="servicios-media-frame relative min-h-[210px] overflow-hidden bg-tint sm:col-span-5 sm:min-h-full">
+                      <img src="/_blob/bab05ec81f80a498bdbc9a3627dbb20d" width="1200" height="900" alt="Equipo de liderazgo conversando con atención alrededor de una mesa de madera en un estudio luminoso" class="h-full w-full object-cover object-center transition-transform duration-700 ease-out">
+                      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/28 via-transparent to-transparent sm:bg-gradient-to-r sm:from-sand/20 sm:via-transparent sm:to-transparent">
+                      </div>
+                    </div>
+                  </article>
+
+                  
+                  <article data-card-item="" class="card-editorial flex flex-col justify-between rounded-sm border border-line/85 bg-tint/45 p-6 sm:p-7 lg:col-span-5 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">02</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Cuando hace falta mover algo ya.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Experiencia Reset
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Un encuentro breve e intenso para detener la inercia, abrir conversaciones nuevas y empezar a instalar
+                        el camino de mejora.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                
+                <div class="grid grid-cols-1 divide-y divide-line/75 overflow-hidden rounded-sm border border-line/85 bg-paper servicios-triptych lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+                  
+                  <article data-card-item="" class="servicios-triptych-cell flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">03</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Cuando el problema tiene nombre.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Talleres y team building
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Encuentros sobre un tema puntual: decisiones, comunicación o vínculos, a partir de desafíos reales del
+                        equipo.
+                      </p>
+                    </div>
+                  </article>
+
+                  
+                  <article data-card-item="" class="servicios-triptych-cell flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">04</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Cuando el equipo tiene que poder solo.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Programa de fortalecimiento de equipos
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Cuatro encuentros con entregables, para ganar autonomía, calidad de conversación y decisiones que no
+                        dependan de una sola persona.
+                      </p>
+                    </div>
+                  </article>
+
+                  
+                  <article data-card-item="" class="servicios-triptych-cell flex flex-col justify-between p-6 sm:p-7 lg:p-8">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="font-display num-tabular text-2xl leading-none font-normal text-olive-ink">05</span>
+                        <span class="font-display text-[0.9375rem] italic leading-snug text-gold-ink text-right">
+                          Para líderes y mandos medios.
+                        </span>
+                      </div>
+                      <h4 class="type-card-title mt-5 text-ink">
+                        Counseling estratégico
+                      </h4>
+                      <p class="type-body mt-3 text-muted">
+                        Encuentros individuales para pensar las decisiones que importan, gestionar la presión y afirmarse en el
+                        rol.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                
+                <article data-card-item="" class="surface-dark surface-atmosphere-moss card-editorial card-editorial-dark grid grid-cols-1 gap-6 rounded-sm border border-gold/25 bg-night p-6 text-cream sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-10 lg:py-9">
+                  <div class="lg:col-span-8">
+                    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <span class="font-display num-tabular text-2xl leading-none font-normal text-gold">06</span>
+                      <span class="font-display text-[0.95rem] italic text-gold">
+                        Para PyMEs que están profesionalizándose.
+                      </span>
+                    </div>
+                    <h4 class="font-display mt-3 text-[1.6rem] leading-[1.2] font-normal text-cream sm:text-[1.85rem]">
+                      Mejora de procesos <span class="text-leaf">· junto a Kaizen2B</span>
+                    </h4>
+                    <p class="type-body mt-3 max-w-[58ch] text-cream/86">
+                      Procesos y personas en el mismo movimiento: ordenamos la operación y preparamos a quien tiene que
+                      sostenerla.
+                    </p>
+                  </div>
+                  <div class="flex lg:col-span-4 lg:justify-end">
+                    <a href="Procesos.dc.html" data-open-procesos="" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-3.5 sm:w-auto">
+                      <span>Ver Mejora de procesos</span>
+                      <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              
+              <div class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-line/70 pt-6 sm:flex-row sm:items-center">
+                <p class="text-sm text-muted">
+                  ¿No sabés qué formato conviene hoy? Empezamos siempre por una conversación breve.
+                </p>
+                <button type="button" data-select-service="Ámbito empresas" class="btn-slide btn-slide-moss type-cta min-h-[46px] shrink-0 rounded-sm ps-6 pe-5.5 py-3 cursor-pointer">
+                  <span>Consultar ámbito empresas</span>
+                  <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                </button>
+              </div>
+            </div></sc-if>
+
+            
+            <sc-if value="{{ amb1 }}" hint-placeholder-val="{{ false }}"><div id="servicios-educativo" role="tabpanel" aria-labelledby="tab-servicios-educativo" data-ambito-panel="educativo" class="servicios-ambito-panel">
+              
+              <div class="grid grid-cols-1 border-b border-line/75 lg:grid-cols-12">
+                <div class="px-5 py-8 sm:px-8 sm:py-10 lg:col-span-7 lg:px-11 lg:py-12 edu-text">
+                  <p class="type-label flex items-center gap-3 text-gold-ink">
+                    <span class="inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+                    <span>Ámbito educativo</span>
+                  </p>
+                  <h3 class="type-ambito mt-3 text-ink text-balance">
+                    La fórmula 3i + iV para el ámbito educativo
+                  </h3>
+                  <p class="type-lede mt-4 text-muted">
+                    La propuesta se adapta a cada colegio y puede trabajar con toda la comunidad educativa.
+                    Sugerimos comenzar por el equipo adulto, que luego sostiene el trabajo con los estudiantes.
+                  </p>
+
+                  
+                  
+                </div>
+
+                
+                <div class="servicios-media-frame relative overflow-hidden lg:col-span-5 edu-media">
+                  <img class="edu-photo" src="/_blob/35350a7c5db5897b1f05fa59bd86a99a" width="1200" height="819" alt="Grupo numeroso riendo y posando con las manos en alto en un estudio">
+                </div>
+                <div class="edu-list border-t border-line/70 px-5 py-8 sm:px-8 lg:px-11">
+                    <p class="type-label text-olive-ink">A quién va dirigido</p>
+                    <ul class="mt-4 grid grid-cols-1 gap-x-7 gap-y-5 sm:grid-cols-2 edu-items">
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">01</span>
+                          <p class="font-medium text-ink">Estudiantes</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Nivel inicial, primario y secundario, con dinámicas pensadas para cada edad.</p>
+                      </li>
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">02</span>
+                          <p class="font-medium text-ink">Docentes</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Herramientas para el trabajo cotidiano en el aula y el cuidado de su propio bienestar.</p>
+                      </li>
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">03</span>
+                          <p class="font-medium text-ink">Equipo directivo y no docente</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Preceptores, equipos de orientación y personal de apoyo.</p>
+                      </li>
+                      <li class="border-t border-line/55 pt-3.5">
+                        <div class="flex items-baseline gap-3">
+                          <span class="font-display num-tabular text-lg leading-none text-gold-ink">04</span>
+                          <p class="font-medium text-ink">Familias</p>
+                        </div>
+                        <p class="mt-1.5 text-sm leading-[1.6] text-muted">Encuentros complementarios que acompañan en casa lo que se vive en la escuela.</p>
+                      </li>
+                    </ul>
+                  </div>
+              </div>
+
+              
+              <div class="px-5 py-8 sm:px-8 sm:py-10 lg:px-11 lg:py-12">
+                
+
+                
+                <details class="servicios-fold mt-0 border-t border-line/70 pt-6">
+                  <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4"><span><span class="type-label block text-gold-ink">A partir del marco normativo</span><span class="font-display mt-1 block text-[1.4rem] leading-[1.25] text-ink">Cinco ejes de trabajo</span><span class="type-body mt-1 block text-muted">Abordaje según nivel escolar: Inicial · Primario · Secundario · Staff educativo</span></span><span class="servicios-chevron text-xl text-gold-ink" aria-hidden="true">+</span></summary>
+                  <ol class="divide-y divide-line/65 border-t border-line/65 mt-4">
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">01</span>
+                      <div>
+                        <p class="font-medium text-ink">Reconocer y nombrar lo que sentimos y necesitamos</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Cumplimiento directo del desarrollo del autoconocimiento.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">02</span>
+                      <div>
+                        <p class="font-medium text-ink">Gestionar la presión juntos, sin reprimir</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Respuesta activa a la exigencia de autorregulación y manejo de tensiones.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">03</span>
+                      <div>
+                        <p class="font-medium text-ink">Empatía, confianza y cooperación (el curso como equipo)</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Construcción de vínculos positivos y resolución pacífica de conflictos.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">04</span>
+                      <div>
+                        <p class="font-medium text-ink">Cuidado mutuo y salud mental comunitaria</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Instrumentación de dispositivos de escucha y contención social.</p>
+                      </div>
+                    </li>
+                    <li class="servicios-axis-row grid grid-cols-1 gap-1.5 px-3 py-4 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
+                      <span class="font-display num-tabular text-xl text-gold-ink">05</span>
+                      <div>
+                        <p class="font-medium text-ink">Cuidar a quienes cuidan</p>
+                        <p class="mt-1 text-sm leading-[1.6] text-muted">Resguardo del clima de trabajo y prevención del desgaste para docentes, preceptores y directivos.</p>
+                      </div>
+                    </li>
+                  </ol>
+                </details>
+
+                
+                <details open="{{ true }}" class="servicios-fold mt-4 border-t border-line/70 pt-6">
+                  <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4"><span><span class="type-label block text-gold-ink">Cómo proponemos empezar</span><span class="font-display mt-1 block text-[1.4rem] leading-[1.25] text-ink">Un recorrido gradual en cuatro pasos</span></span><span class="servicios-chevron text-xl text-gold-ink" aria-hidden="true">+</span></summary>
+                  <ol class="servicios-steps-track relative mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">01</span>
+                      <p class="mt-4 font-medium text-ink">Encuentro con la conducción</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Escuchar necesidades y conocer lo que el colegio ya hace.</p>
+                    </li>
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">02</span>
+                      <p class="mt-4 font-medium text-ink">Experiencia con el equipo adulto</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Vivir la metodología.</p>
+                    </li>
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">03</span>
+                      <p class="mt-4 font-medium text-ink">Prueba piloto</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Un nivel o algunos cursos, junto al Equipo de Orientación Escolar.</p>
+                    </li>
+                    <li class="relative">
+                      <span class="servicios-step-node font-display num-tabular inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-ink/45 bg-sand text-base text-gold-ink">04</span>
+                      <p class="mt-4 font-medium text-ink">Evaluación y continuidad</p>
+                      <p class="mt-1.5 text-sm leading-[1.6] text-muted">Revisar aprendizajes y ajustar el programa.</p>
+                    </li>
+                  </ol>
+                </details>
+                <div class="mt-8 flex justify-center border-t border-line/70 pt-8"><button type="button" data-select-service="Ámbito educativo" class="btn-slide btn-slide-moss type-cta min-h-[46px] shrink-0 self-center rounded-sm ps-6 pe-5.5 py-3 cursor-pointer">
+                      <span>Consultar ámbito educativo</span>
+                      <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                    </button></div>
+              </div>
+            </div></sc-if>
+
+            
+            <sc-if value="{{ amb2 }}" hint-placeholder-val="{{ false }}"><div id="servicios-superw" role="tabpanel" aria-labelledby="tab-servicios-superw" data-ambito-panel="superw" class="servicios-ambito-panel">
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="servicios-media-frame relative overflow-hidden bg-night sw-media">
+                  <img src="/_blob/fdcdf5bc5a59393353300f8c977b76c6" width="1200" height="1200" alt="Dos personas jugando al Twister en una terraza mientras otra canta las jugadas" class="h-full w-full object-cover transition-transform duration-700 ease-out" style="object-position: center">
+                </div>
+                <div class="flex flex-col bg-paper sw-body">
+                  <div class="surface-dark surface-atmosphere-moss bg-moss text-cream px-6 py-8 sm:px-9 lg:px-11">
+                    <p class="type-label flex items-center gap-3 text-gold">
+                      <span class="inline-block h-px w-7 bg-gold/75" aria-hidden="true"></span>
+                      <span>Ámbito SuperW</span>
+                    </p>
+                    <h3 class="type-subsection mt-3.5 text-cream text-balance">Fórmula SuperW para wellness corporativo</h3>
+                    <p class="type-body mt-4 text-cream/86">Propuestas que sumamos a las propias para entrenar el bienestar del equipo con otros lenguajes del cuerpo y del vínculo.</p>
+                    <div style="margin-top: 24px">
+                      <button type="button" data-select-service="Fórmula SuperW" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-3.5 sm:w-auto cursor-pointer">
+                      <span>Consultar ámbito SuperW</span>
+                      <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                    </button>
+                    </div>
+                  </div>
+                  <div class="px-6 sm:px-9 lg:px-11" style="padding-top: 24px; padding-bottom: 24px">
+                    <p class="type-label text-olive-ink">7 propuestas complementarias</p>
+                    <ul class="sw-list">
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">01</span><span class="type-card-title text-ink">Biodanza</span></li>
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">02</span><span class="type-card-title text-ink">Body Beats</span></li>
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">03</span><span class="type-card-title text-ink">Constelaciones organizacionales</span></li>
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">04</span><span class="type-card-title text-ink">Bioenergética</span></li>
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">05</span><span class="type-card-title text-ink">Grafología</span></li>
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">06</span><span class="type-card-title text-ink">Team building gastronómico</span></li>
+                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">07</span><span class="type-card-title text-ink">Armonización de espacios</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div></sc-if>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="equipo" data-section-animate="" class="section-space-lg relative border-t border-line/60 bg-paper">
+      <div class="layout-container">
+        
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-6">
+            <p data-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left" aria-hidden="true"></span>
+              <span>Equipo</span>
+            </p>
+            <h2 data-anim="title" data-delay="0.15" class="type-section mt-3 text-ink">
+              Dos recorridos, <em class="font-normal italic text-moss">una misma convicción</em>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:pl-6">
+            <p data-anim="fade-up" data-delay="0.3" class="type-lede text-muted">
+              Venimos de mundos distintos —tecnología y diseño por un lado, counseling y deporte por el otro— y nos
+              encontramos en algo que vemos igual: el rendimiento de una empresa depende de cómo sus personas piensan,
+              se vinculan y deciden, incluso bajo presión.
+            </p>
+          </div>
+        </div>
+
+        
+        <div class="section-content-gap grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-10">
+          
+          <article data-founder-card="" class="portrait-card card-editorial founder-card-romina group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-paper shadow-[0_24px_52px_-36px_rgba(37,46,36,0.26)]">
+            
+            <div class="founder-stage-romina border-b border-line/75 px-6 pt-6 pb-6 sm:px-8 sm:pt-7 sm:pb-7 lg:px-9 lg:pt-8 lg:pb-8">
+              
+              <div class="flex items-baseline gap-3 border-b border-line/60 pb-4.5">
+                <span class="font-display num-tabular text-[2.15rem] leading-none font-normal text-gold-ink transition-colors group-hover:text-ink">01</span>
+                <span class="type-label text-gold-ink">Tecnología y diseño</span>
+              </div>
+
+              
+              <div class="mt-6 flex items-center gap-5 sm:gap-6">
+                <div data-portrait-zoom="" class="w-24 shrink-0 rounded-full bg-paper p-1.5 ring-1 ring-line/90 sm:w-28">
+                  <div class="aspect-square w-full overflow-hidden rounded-full bg-tint outline outline-1 -outline-offset-1 outline-ink/10">
+                    <img src="/_blob/64a6d540a47fe60399717f23b380573b" width="420" height="420" alt="Romina Eppel" class="portrait-img portrait-reveal h-full w-full object-cover object-center">
+                  </div>
+                </div>
+
+                <div class="min-w-0">
+                  <h3 data-founder-line="" class="font-display text-[clamp(1.7rem,2.3vw,2.2rem)] leading-[1.12] font-normal tracking-[-0.02em] text-ink">
+                    Romina Eppel
+                  </h3>
+                  <div data-founder-rule="" class="step-rule mt-3 h-px w-12 bg-gold-ink/55" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 lg:px-9 lg:pb-9">
+              <div class="space-y-4">
+                <p data-founder-line="" class="type-body text-ink/90">
+                  Hace más de 20&nbsp;años acompaño equipos de tecnología, aplicando una mirada proyectual en los procesos de cambio de las personas y las organizaciones.
+                </p>
+                <p data-founder-line="" class="type-body text-muted">
+                  Facilito la adopción humana de la tecnología y entreno la Inteligencia Creativa para el desarrollo de líderes y equipos. También soy docente de formación complementaria en el ámbito educativo.
+                </p>
+              </div>
+
+              <div data-founder-line="" class="mt-auto pt-6 sm:pt-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line/65 pt-3.5">
+                  <span class="type-label inline-flex items-center gap-2.5 text-olive-ink">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-ink" aria-hidden="true"></span>
+                    <span>Inteligencia creativa e IA</span>
+                  </span>
+                  <a href="https://www.linkedin.com/in/rominaeppel/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Romina Eppel" class="type-cta group/link inline-flex min-h-[44px] items-center gap-2 py-2 text-moss transition-colors hover:text-gold-ink">
+                    <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                    <span>LinkedIn</span>
+                    <svg class="icon-svg text-[0.95em] opacity-70 motion-safe:transition-transform motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5m0-5L10 14M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          
+          <article data-founder-card="" class="portrait-card card-editorial group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-paper shadow-[0_24px_52px_-36px_rgba(37,46,36,0.26)]">
+            
+            <div class="founder-stage-hernan border-b border-line/75 px-6 pt-6 pb-6 sm:px-8 sm:pt-7 sm:pb-7 lg:px-9 lg:pt-8 lg:pb-8">
+              
+              <div class="flex items-baseline gap-3 border-b border-line/60 pb-4.5">
+                <span class="font-display num-tabular text-[2.15rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">02</span>
+                <span class="type-label text-moss">Counseling y deporte</span>
+              </div>
+
+              
+              <div class="mt-6 flex items-center gap-5 sm:gap-6">
+                <div data-portrait-zoom="" class="w-24 shrink-0 rounded-full bg-paper p-1.5 ring-1 ring-line/90 sm:w-28">
+                  <div class="aspect-square w-full overflow-hidden rounded-full bg-moss outline outline-1 -outline-offset-1 outline-ink/10">
+                    <div class="h-full w-full scale-[1.08]">
+                      <img src="/_blob/df6ccc1301cf5ab64d1512781856c883" width="400" height="400" alt="Hernán Yanco" class="portrait-img portrait-reveal h-full w-full object-cover object-center">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="min-w-0">
+                  <h3 data-founder-line="" class="font-display text-[clamp(1.7rem,2.3vw,2.2rem)] leading-[1.12] font-normal tracking-[-0.02em] text-ink">
+                    Hernán Yanco
+                  </h3>
+                  <div data-founder-rule="" class="step-rule mt-3 h-px w-12 bg-moss/55" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 lg:px-9 lg:pb-9">
+              <div class="space-y-4">
+                <p data-founder-line="" class="type-body text-ink/90">
+                  Mi recorrido no fue lineal: pasé por el derecho, el teatro y el counseling. Los tres convergen en lo
+                  mismo: acompañar cómo las personas piensan, sienten y deciden.
+                </p>
+                <p data-founder-line="" class="type-body text-muted">
+                  Me especializo en rendimiento emocional y aplico Procesos Invisibles y La Trastienda del Deporte en organizaciones. Creé el Método DAR para la autorregulación y la toma de decisiones en equipos de alta exigencia.
+                </p>
+              </div>
+
+              <div data-founder-line="" class="mt-auto pt-6 sm:pt-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line/65 pt-3.5">
+                  <span class="type-label inline-flex items-center gap-2.5 text-olive-ink">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-moss" aria-hidden="true"></span>
+                    <span>Inteligencia emocional y D.A.R.</span>
+                  </span>
+                  <a href="https://www.linkedin.com/in/hernanyanco/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Hernán Yanco" class="type-cta group/link inline-flex min-h-[44px] items-center gap-2 py-2 text-moss transition-colors hover:text-gold-ink">
+                    <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                    <span>LinkedIn</span>
+                    <svg class="icon-svg text-[0.95em] opacity-70 motion-safe:transition-transform motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5m0-5L10 14M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        
+        <div data-anim-subgroup="" class="surface-dark surface-atmosphere-moss section-content-gap relative overflow-hidden rounded-sm border border-leaf/15 bg-moss px-6 py-10 text-center text-cream sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div data-sub-item="" class="type-label inline-flex items-center justify-center gap-3.5 text-gold">
+            <span class="inline-block h-px w-8 bg-gold/45 sm:w-12" aria-hidden="true"></span>
+            <span>Una misma convicción</span>
+            <span class="inline-block h-px w-8 bg-gold/45 sm:w-12" aria-hidden="true"></span>
+          </div>
+          <blockquote data-sub-item="" class="type-statement mx-auto mt-5 max-w-[44ch] italic text-cream">
+            «La felicidad de las personas depende de tres cosas: de la voluntad, de las ideas y del uso que se les da a
+            ellas.»
+          </blockquote>
+          <div data-sub-item="" class="type-label mt-6 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-leaf">
+            <cite class="not-italic">Epicteto</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section data-section-animate="" class="section-space-lg overflow-hidden border-y border-line/70 bg-tint">
+      <div class="layout-container">
+        
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-6">
+            <p data-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 bg-gold-ink/60 origin-left" aria-hidden="true"></span>
+              <span>Voces de procesos</span>
+            </p>
+            <h2 data-anim="title" data-delay="0.14" class="type-section mt-3 text-ink">
+              Lo que queda después de trabajar juntos
+            </h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:pl-6">
+            <p data-anim="fade-up" data-delay="0.24" class="type-lede text-muted">
+              Momentos de trabajo en equipo y algunas palabras de quienes participaron.
+            </p>
+          </div>
+        </div>
+
+        
+        <div class="section-content-gap grid grid-cols-1 overflow-hidden rounded-sm bg-night shadow-[0_32px_68px_-40px_rgba(37,46,36,0.55)] lg:grid-cols-12 pv {{ pvState }}">
+<div class="flex flex-col lg:col-span-7" style="min-width: 0; gap: 4px">
+<div class="pv-stage">
+<div class="pv-slide {{ on0 }}">
+<img class="pv-img" src="/_blob/27ef79bba0a19043f1903ddb934cd63a" alt="Grupo trabajando alrededor de una mesa con papeles de colores y marcadores" style="object-fit: cover; object-position: center 55%">
+</div>
+<div class="pv-slide {{ on1 }}">
+<img class="pv-img" src="/_blob/6f86b628be62eb7de4159bb6c0f48246" alt="Participantes conversando y señalando sobre una mesa de trabajo con papel y marcadores" style="object-fit: cover; object-position: center">
+</div>
+<div class="pv-slide {{ on2 }}">
+<img class="pv-img" src="/_blob/220585f1a2d4c8e0c43d12fb63b69828" alt="Grupo armando un tangram de colores sentado en el piso" style="object-fit: cover; object-position: center 28%">
+</div>
+<div class="pv-slide {{ on3 }}">
+<img class="pv-img" src="/_blob/566fedf21ea0e4a7d6e7c2f6c7018007" alt="Participante sonriendo con un avión de papel de diario en la mano" style="object-fit: cover; object-position: center 56%">
+</div>
+</div>
+<div class="grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; flex: 1">
+<button type="button" class="pv-thumb {{ on0 }}" onClick="{{ go0 }}" aria-label="Ver foto 1">
+<img src="/_blob/27ef79bba0a19043f1903ddb934cd63a" alt="" style="object-position: center 55%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" onAnimationEnd="{{ next }}"></span></span>
+</button>
+<button type="button" class="pv-thumb {{ on1 }}" onClick="{{ go1 }}" aria-label="Ver foto 2">
+<img src="/_blob/6f86b628be62eb7de4159bb6c0f48246" alt="" style="object-position: center">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" onAnimationEnd="{{ next }}"></span></span>
+</button>
+<button type="button" class="pv-thumb {{ on2 }}" onClick="{{ go2 }}" aria-label="Ver foto 3">
+<img src="/_blob/220585f1a2d4c8e0c43d12fb63b69828" alt="" style="object-position: center 28%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" onAnimationEnd="{{ next }}"></span></span>
+</button>
+<button type="button" class="pv-thumb {{ on3 }}" onClick="{{ go3 }}" aria-label="Ver foto 4">
+<img src="/_blob/566fedf21ea0e4a7d6e7c2f6c7018007" alt="" style="object-position: center 56%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" onAnimationEnd="{{ next }}"></span></span>
+</button>
+</div>
+</div>
+<div class="surface-dark surface-atmosphere-moss flex flex-col justify-between gap-8 bg-moss p-6 sm:p-9 lg:col-span-5 lg:p-11" style="min-width: 0">
+<div class="pv-head"><span class="type-label text-leaf">Testimonios de participantes</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<div class="pv-quotes">
+<blockquote class="pv-quote font-display text-cream {{ q0 }}">Nos tomamos un día para dedicárselo al equipo. Me llevé un aprendizaje: dedicar tiempo a observarnos no es tiempo perdido, es una inversión.</blockquote>
+<blockquote class="pv-quote font-display text-cream {{ q1 }}">Nos ayudó a conectar, escucharnos y afirmar nuestra visión.</blockquote>
+<blockquote class="pv-quote font-display text-cream {{ q2 }}">Fue un momento lindo, divertido y muy valioso para el equipo. Nos fuimos con ganas de seguir compartiendo ideas y apoyarnos.</blockquote>
+</div>
+</div>
+<div class="pv-foot">
+<span class="pv-count type-label text-cream" aria-hidden="true"><b>{{ pvNum }}</b> / 04</span>
+<button type="button" class="pv-toggle text-cream" onClick="{{ togglePv }}" aria-label="{{ pvLabel }}" title="{{ pvLabel }}">
+<svg class="pv-ico-pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg>
+<svg class="pv-ico-play" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8v10.4a.6.6 0 0 0 .92.5l8-5.2a.6.6 0 0 0 0-1l-8-5.2a.6.6 0 0 0-.92.5z"></path></svg>
+</button>
+</div>
+</div>
+</div>
+      </div>
+    </section>
+
+    
+    <section data-section-animate="" class="section-space-band relative bg-paper text-ink">
+      <div class="layout-container">
+        <div data-anim="slide-up" data-delay="0" class="card-editorial card-editorial-featured grid grid-cols-1 gap-8 rounded-sm border border-gold-ink/35 bg-sand/75 p-6 shadow-[0_24px_48px_-34px_rgba(37,46,36,0.22)] sm:gap-10 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-12">
+          <div class="lg:col-span-8">
+            <p data-anim="fade-up" data-delay="0.1" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-anim="line-draw" data-delay="0.1" class="inline-block h-px w-7 bg-gold-ink/65 origin-left" aria-hidden="true"></span>
+              <span>Mejora de procesos · junto a Kaizen2B</span>
+            </p>
+            <h2 data-anim="title" data-delay="0.22" class="type-section mt-3 text-ink">
+              Procesos sólidos, equipos preparados.
+            </h2>
+            <p data-anim="fade-up" data-delay="0.34" class="type-lede mt-4 text-muted">
+              Profesionalizar una empresa es mejorar sus procesos y preparar a su gente para sostenerlos. Integramos
+              consultoría de procesos y certificaciones con gestión del cambio y desarrollo de equipos.
+            </p>
+          </div>
+
+          <div data-anim="fade-up" data-delay="0.45" class="flex flex-col items-stretch gap-3 sm:items-start lg:col-span-4 lg:items-end">
+            <a href="Procesos.dc.html" data-open-procesos="" class="btn-slide btn-slide-moss type-cta min-h-[48px] w-full justify-center rounded-sm ps-7 pe-6.5 py-4 sm:w-auto">
+              <span>Ver Mejora de procesos</span>
+              <svg class="icon-svg text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+            <p class="text-sm text-muted">
+              Propuesta conjunta para PyMEs en crecimiento
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contacto" data-section-animate="" class="surface-dark contacto-atmosphere section-space-lg relative overflow-hidden border-t border-leaf/15 bg-moss text-cream">
+      
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-leaf/40 to-transparent">
+      </div>
+      <div class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="layout-container relative z-10">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-12">
+          
+          <div class="flex flex-col lg:col-span-5">
+            <p data-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold">
+              <span data-anim="line-draw" data-delay="0" class="inline-block h-px w-7 origin-left bg-gold/75" aria-hidden="true"></span>
+              <span>Contacto</span>
+            </p>
+            <h2 data-anim="title" data-delay="0.14" class="type-section mt-3 text-cream">
+              Si querés que tu equipo entrene para rendir con <em class="font-normal italic text-leaf">perspectiva y energía,</em> <span class="cierre-foco inline-block">conversemos.</span>
+            </h2>
+            <p data-anim="fade-up" data-delay="0.28" class="type-lede mt-5 text-cream/88">
+              Contanos en dos líneas qué está pasando en tu equipo. Te respondemos y coordinamos una primera
+              conversación para entender el caso.
+            </p>
+
+            
+            <div data-anim="fade-up" data-delay="0.38" class="mt-8 flex flex-col gap-3.5 sm:flex-row lg:flex-col">
+              <a id="whatsapp-direct-link" href="https://wa.me/541145581425?text=Hola%20Posibilia%2C%20les%20escribo%20desde%20la%20web.%20Quiero%20conversar%20sobre%20un%20equipo." target="_blank" rel="noopener noreferrer" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-5.5 pe-6 py-4 sm:flex-1 lg:w-full">
+                <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.24.69-1.41 1.32-1.95 1.4-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.72-.17 1.41Z"></path></svg>
+                <span>Escribinos por WhatsApp</span>
+                <svg class="icon-svg shrink-0 text-[0.95em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </a>
+
+              <a id="email-direct-link" href="mailto:hola@posibilia.com.ar?subject=Consulta%20desde%20la%20web%20%E2%80%94%20Posibilia&amp;body=Hola%20Posibilia%2C%0A%0AQuiero%20conversar%20sobre%20un%20equipo." class="btn-slide btn-slide-ghost-light type-cta min-h-[48px] w-full justify-center rounded-sm ps-5.5 pe-6 py-4 sm:flex-1 lg:w-full">
+                <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <span>Mandanos un mail</span>
+              </a>
+            </div>
+
+            
+            <div data-anim="fade-up" data-delay="0.48" class="mt-10 border-t border-cream/15 pt-7">
+              <p class="type-label text-gold">Cómo sigue</p>
+              <ol class="mt-4 space-y-3 text-sm text-cream/85">
+                <li class="flex items-baseline gap-3">
+                  <span class="font-display num-tabular text-base font-normal text-gold">01</span>
+                  <span>Nos contás brevemente el momento de tu equipo.</span>
+                </li>
+                <li class="flex items-baseline gap-3">
+                  <span class="font-display num-tabular text-base font-normal text-gold">02</span>
+                  <span>Romina y Hernán leen tu consulta en forma directa.</span>
+                </li>
+                <li class="flex items-baseline gap-3">
+                  <span class="font-display num-tabular text-base font-normal text-gold">03</span>
+                  <span>Coordinamos una primera charla sin compromiso.</span>
+                </li>
+              </ol>
+            </div>
+
+            
+            <div data-anim="fade-up" data-delay="0.56" class="mt-7 flex flex-col gap-2 border-t border-cream/12 pt-6 text-sm text-cream/78">
+              <p class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
+                <span>Buenos Aires, Argentina · Trabajo presencial y remoto</span>
+              </p>
+              <p class="inline-flex items-center gap-2.5 text-cream/74">
+                <svg class="icon-svg text-xs text-gold/85" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <span>hola@posibilia.com.ar</span>
+              </p>
+            </div>
+          </div>
+
+          
+          <div class="lg:col-span-7">
+            <div data-anim="slide-up" data-delay="0.16" class="relative overflow-hidden rounded-sm border border-cream/18 bg-night/88 shadow-[0_32px_68px_-34px_rgba(14,19,14,0.72)]">
+              
+              <div aria-hidden="true" class="h-[2px] w-full bg-gradient-to-r from-gold/85 via-leaf/60 to-transparent"></div>
+
+              
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream/12 px-6 py-5 sm:px-9 sm:py-6 lg:px-10">
+                <div>
+                  <p class="font-display text-[1.375rem] leading-tight text-cream">
+                    Primera conversación
+                  </p>
+                  <p class="mt-0.5 text-sm text-cream/75">
+                    Respuesta directa del equipo fundador
+                  </p>
+                </div>
+                <span class="type-label inline-flex items-center gap-2.5 text-leaf">
+                  <span class="inline-block h-px w-4 bg-leaf/70" aria-hidden="true"></span>
+                  <span>Sin compromiso</span>
+                </span>
+              </div>
+
+              
+              <div class="p-6 sm:p-9 lg:p-10">
+                
+                <div id="service-chip-wrap" class="mb-6 hidden">
+                  <button type="button" id="service-chip-btn" class="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-gold/55 bg-panel ps-4 pe-3.5 py-2 text-left text-sm font-medium text-cream transition-colors hover:border-leaf hover:text-leaf cursor-pointer">
+                    <span>Consulta sobre: <strong id="service-chip-label" class="font-medium text-gold"></strong><span class="sr-only"> — quitar selección</span></span>
+                    <svg class="icon-svg shrink-0 text-[1em] opacity-75 transition-opacity group-hover:opacity-100" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                  </button>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                  <input type="hidden" id="field-servicio" name="servicio" value="">
+
+                  <div data-form-row="" class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    
+                    <div>
+                      <label for="field-nombre" class="type-label flex items-center gap-2 text-cream/90">
+                        <span class="num-tabular text-gold/90" aria-hidden="true">01</span>
+                        <span>Nombre</span>
+                      </label>
+                      <input id="field-nombre" name="nombre" type="text" aria-required="true" placeholder="Cómo te llamás" aria-describedby="error-nombre" class="field-input mt-2 min-h-[48px] w-full rounded-sm border border-cream/45 bg-panel/85 px-4 py-3 text-base text-cream placeholder:text-cream/65 focus:border-leaf">
+                      <p id="error-nombre" class="mt-1.5 hidden text-sm text-danger"></p>
+                    </div>
+
+                    
+                    <div>
+                      <label for="field-empresa" class="type-label flex items-center gap-2 text-cream/90">
+                        <span class="num-tabular text-gold/90" aria-hidden="true">02</span>
+                        <span>Empresa</span>
+                      </label>
+                      <input id="field-empresa" name="empresa" type="text" aria-required="true" placeholder="Dónde trabajás" aria-describedby="error-empresa" class="field-input mt-2 min-h-[48px] w-full rounded-sm border border-cream/45 bg-panel/85 px-4 py-3 text-base text-cream placeholder:text-cream/65 focus:border-leaf">
+                      <p id="error-empresa" class="mt-1.5 hidden text-sm text-danger"></p>
+                    </div>
+                  </div>
+
+                  
+                  <div data-form-row="">
+                    <label for="field-whatsapp" class="type-label flex items-center gap-2 text-cream/90">
+                      <span class="num-tabular text-gold/90" aria-hidden="true">03</span>
+                      <span>WhatsApp</span>
+                    </label>
+                    <input id="field-whatsapp" name="whatsapp" type="tel" aria-required="true" inputmode="tel" placeholder="11 5555 5555" aria-describedby="help-whatsapp error-whatsapp" class="field-input mt-2 min-h-[48px] w-full rounded-sm border border-cream/45 bg-panel/85 px-4 py-3 text-base text-cream placeholder:text-cream/65 focus:border-leaf">
+                    <p id="help-whatsapp" class="mt-1.5 text-sm text-cream/72">
+                      Lo usamos solo para responderte.
+                    </p>
+                    <p id="error-whatsapp" class="mt-1 hidden text-sm text-danger"></p>
+                  </div>
+
+                  
+                  <div data-form-row="">
+                    <label for="field-consulta" class="type-label flex items-center gap-2 text-cream/90">
+                      <span class="num-tabular text-gold/90" aria-hidden="true">04</span>
+                      <span>Consulta</span>
+                    </label>
+                    <textarea id="field-consulta" name="consulta" rows="4" aria-required="true" placeholder="Qué está pasando en tu equipo" aria-describedby="help-consulta error-consulta" class="field-input mt-2 w-full resize-y rounded-sm border border-cream/45 bg-panel/85 px-4 py-3.5 text-base leading-[1.6] text-cream placeholder:text-cream/65 focus:border-leaf"></textarea>
+                    <p id="help-consulta" class="mt-1.5 text-sm text-cream/72">
+                      Cuanto más concreto, mejor podemos responder.
+                    </p>
+                    <p id="error-consulta" class="mt-1 hidden text-sm text-danger"></p>
+                  </div>
+
+                  
+                  <div data-form-row="" class="flex flex-col gap-3.5 border-t border-cream/12 pt-6">
+                    <button id="contact-submit" type="submit" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-7 pe-6.5 py-4 cursor-pointer disabled:cursor-not-allowed disabled:opacity-65">
+                      <span id="contact-submit-text">Enviar consulta</span>
+                      <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                    </button>
+
+                    <p class="flex items-start gap-2.5 text-xs leading-[1.55] text-cream/75 sm:justify-center">
+                      <svg class="icon-svg mt-0.5 shrink-0 text-[0.6875rem] text-gold/85" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 1 1 8 0v3"></path></svg>
+                      <span>Usamos tus datos solo para responderte. No los compartimos con terceros.</span>
+                    </p>
+                  </div>
+
+                  
+                  <div id="form-feedback-region" role="status" aria-live="polite" aria-atomic="true">
+                    <div id="form-feedback" class="hidden max-w-[56ch] wrap-break-word rounded-sm border border-leaf/35 bg-moss/90 px-5 py-4 text-base leading-[1.6] text-leaf">
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><footer class="surface-dark footer-atmosphere footer-surface relative overflow-hidden border-t border-gold/20 text-cream/85">
+    
+    <div class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    
+    <div aria-hidden="true" class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-gold/55 to-transparent"></div>
+
+    <div class="layout-container footer-safe relative z-10 pt-10 pb-6 lg:pt-12">
+      <div class="grid grid-cols-1 divide-y divide-cream/10 md:grid-cols-[1fr_auto_auto] md:gap-12 md:divide-y-0 lg:gap-24">
+        
+        <div class="flex flex-col items-center pb-8 text-center sm:items-start sm:text-left md:pb-0">
+          <a href="#inicio" data-route-landing="" class="brand-lockup brand-lockup-footer group inline-flex items-center gap-3.5" aria-label="Posibilia">
+            <span class="brand-wordmark font-sans leading-none font-normal text-cream">
+              <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z"></path></svg></span>
+            </span>
+          </a>
+
+          <div class="mt-5 flex flex-col items-center gap-3 sm:items-start">
+            <span class="hidden h-px w-10 bg-gold/45 sm:block" aria-hidden="true"></span>
+            <p class="inline-flex items-center gap-2.5 text-sm tracking-[0.01em] text-cream/76">
+              <svg class="icon-svg text-xl text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 23s-8-6.9-8-13.5a8 8 0 0 1 16 0C20 16.1 12 23 12 23Zm0-10.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"></path></svg>
+              <span>Buenos Aires, Argentina</span>
+            </p>
+          </div>
+        </div>
+
+        
+        <div class="flex flex-col items-center py-7 text-center sm:items-start sm:text-left md:py-0">
+          <p class="type-label inline-flex items-center gap-2.5 text-gold">
+            <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
+            <span>Contacto</span>
+          </p>
+
+          <div class="mt-5 flex flex-col items-center gap-3.5 sm:items-start">
+            <a href="mailto:hola@posibilia.com.ar" class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 pb-1 font-display text-[1.25rem] leading-snug font-normal tracking-[-0.01em] text-cream transition-colors hover:text-leaf sm:min-h-0 sm:text-[1.375rem]">
+              <span>hola@posibilia.com.ar</span>
+            </a>
+
+            <a href="https://wa.me/541145581425?text=Hola%20Posibilia%2C%20les%20escribo%20desde%20la%20web.%20Quiero%20conversar%20sobre%20un%20equipo." target="_blank" rel="noopener noreferrer" class="footer-link group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-sm font-medium text-leaf/92 transition-colors hover:text-gold sm:min-h-0">
+              <svg class="icon-svg text-lg text-leaf" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.24.69-1.41 1.32-1.95 1.4-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.72-.17 1.41Z"></path></svg>
+              <span>WhatsApp directo</span>
+              <svg class="icon-svg text-sm opacity-75 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        
+        <div class="flex flex-col items-center pt-7 text-center sm:items-start sm:text-left md:min-w-[11rem] md:pt-0">
+          <p class="type-label inline-flex items-center gap-2.5 text-gold">
+            <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
+            <span>LinkedIn</span>
+          </p>
+
+          <div class="mt-4 flex w-full max-w-[240px] flex-col divide-y divide-cream/10 sm:max-w-none">
+            <a href="https://www.linkedin.com/in/rominaeppel/" target="_blank" rel="noopener noreferrer" aria-label="Romina Eppel — LinkedIn" class="footer-social-link group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm font-medium text-cream/86 transition-colors hover:text-leaf">
+              <span class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-lg text-leaf/80 transition-colors group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                <span>Romina Eppel</span>
+              </span>
+              <svg class="icon-svg text-sm text-cream/70 transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5m0-5L10 14M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/hernanyanco/" target="_blank" rel="noopener noreferrer" aria-label="Hernán Yanco — LinkedIn" class="footer-social-link group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm font-medium text-cream/86 transition-colors hover:text-leaf">
+              <span class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-lg text-leaf/80 transition-colors group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                <span>Hernán Yanco</span>
+              </span>
+              <svg class="icon-svg text-sm text-cream/70 transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5m0-5L10 14M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-cream/10 pt-4 text-center sm:flex-row sm:items-center sm:text-left">
+        <span class="num-tabular text-xs tracking-[0.04em] text-cream/65">© 2026 Posibilia</span>
+
+        <button type="button" data-scroll-top="" class="control-press type-cta group inline-flex min-h-[44px] shrink-0 items-center gap-3 whitespace-nowrap text-cream/80 transition-[scale,color] duration-150 ease-out hover:text-leaf enabled:active:scale-[0.96] cursor-pointer">
+          <span>Volver arriba</span>
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-cream/28 bg-cream/[0.03] transition-colors group-hover:border-leaf group-hover:bg-leaf group-hover:text-ink">
+            <svg class="icon-svg text-xs motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":8810}}'>
+class Component extends DCLogic {
+state = { amb: 0, paused: false, slide: 0, menu: false };
+componentDidMount() {
+this.onScroll = () => {
+this.syncCta();
+const hero = document.getElementById("inicio");
+if (!hero) return;
+const y = -hero.getBoundingClientRect().top;
+const photo = hero.querySelector(".hp-move");
+if (photo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+photo.style.transform = "translate3d(0," + Math.max(0, Math.min(y, hero.offsetHeight)) * 0.4 + "px,0)";
+}
+const scrolled = y > 44;
+if (scrolled !== !!this.state.scrolled) this.setState({ scrolled });
+const bar = document.getElementById("scroll-progress");
+const range = document.documentElement.scrollHeight - window.innerHeight;
+if (bar) bar.style.transform = "scaleX(" + (range > 0 ? Math.min(1, Math.max(0, y / range)) : 0) + ")";
+};
+this.syncCta = () => {
+const ctas = document.querySelector("#inicio .hero-ctas");
+const nav = document.querySelector("#site-header .header-nav");
+const btn = document.querySelector("#site-header [data-go-contact]");
+if (!ctas || !nav || !btn) return;
+const showCta = ctas.getBoundingClientRect().bottom <= 72;
+if (showCta !== !!this.state.showCta) this.setState({ showCta });
+const gap = parseFloat(getComputedStyle(nav.parentElement).columnGap) || 0;
+nav.style.transform = "translateX(" + (showCta ? 0 : btn.offsetWidth + gap) + "px)";
+};
+document.addEventListener("scroll", this.onScroll, { capture: true, passive: true });
+this.onScroll();
+window.addEventListener("resize", this.onScroll);
+}
+componentWillUnmount() {
+window.removeEventListener("resize", this.onScroll);
+document.removeEventListener("scroll", this.onScroll, { capture: true });
+}
+renderVals() {
+const s = this.state;
+const out = { menuHidden: s.menu ? "false" : "true", openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }) };
+[0, 1, 2].forEach((i) => { out["amb" + i] = s.amb === i; out["tab" + i] = s.amb === i ? "is-active" : ""; out["pickTab" + i] = () => this.setState({ amb: i }); });
+out.ctaState = s.showCta ? "" : "header-cta-hidden";
+out.navState = s.scrolled ? "is-scrolled" : "";
+out.pvState = s.paused ? "pv-paused" : "";
+out.pvLabel = s.paused ? "Reanudar" : "Pausar";
+out.pvNum = "0" + (s.slide + 1);
+out.togglePv = () => this.setState({ paused: !this.state.paused });
+[0, 1, 2, 3].forEach((i) => { out["on" + i] = s.slide === i ? "pv-on" : ""; out["go" + i] = () => this.setState({ slide: i }); });
+[0, 1, 2].forEach((i) => { out["q" + i] = s.slide % 3 === i ? "pv-on" : ""; });
+out.next = () => this.setState({ slide: (this.state.slide + 1) % 4 });
+return out;
+}
+}
+</script>
+</body>
+</html>

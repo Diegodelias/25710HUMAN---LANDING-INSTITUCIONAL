@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Posibilia - Mejora de procesos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ec7e08f3e7c9493ea8df64df327ea47f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+body{margin:0}
+@layer base{a{color:inherit}a:hover{color:inherit}}
+#site-header{position:absolute}
+#inicio{min-height:800px}
+#view-procesos,#view-landing{min-height:0}
+</style>
+</helmet>
+<div class="bg-paper font-sans text-base leading-[1.7] text-ink antialiased selection:bg-leaf selection:text-ink" style="position: relative; overflow-x: hidden">
+<header id="site-header" class="site-header fixed top-0 left-0 right-0 z-50 border-b border-transparent bg-transparent">
+    <div class="layout-container flex items-center justify-between gap-2 py-2.5 sm:gap-6 sm:py-3.5 md:grid md:grid-cols-[1fr_auto_auto]">
+      
+      <a href="Main.dc.html" data-route-landing="" aria-label="Posibilia" class="brand-lockup group inline-flex min-h-[44px] items-center gap-2.5 justify-self-start shrink-0 sm:gap-3">
+        <span class="brand-wordmark font-sans leading-none font-normal text-cream transition-colors group-hover:text-cream">
+          <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z"></path></svg></span>
+        </span>
+      </a>
+
+      
+      <nav aria-label="Navegación principal" class="header-nav relative hidden items-center justify-self-end gap-6 md:flex lg:gap-9 is-ready" style="transform: translateX(178px);">
+        <a href="Main.dc.html" data-nav-link="enfoque" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream is-active" aria-current="location">
+          Enfoque
+        </a>
+        <a href="Main.dc.html" data-nav-link="servicios" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream">
+          Servicios
+        </a>
+        <a href="Main.dc.html" data-nav-link="equipo" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream">
+          Equipo
+        </a>
+        <a href="Main.dc.html" data-nav-link="contacto" class="nav-link inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.03em] text-cream/85 whitespace-nowrap shrink-0 transition-colors hover:text-cream">
+          Contacto
+        </a>
+      <span class="nav-indicator" aria-hidden="true" style="opacity: 1; width: 59px; translate: 0px;"></span></nav>
+
+      
+      <div class="flex items-center justify-self-end gap-2 sm:gap-3 shrink-0">
+        <a href="Main.dc.html" data-go-contact="" class="btn-slide btn-slide-leaf type-cta inline-flex min-h-[44px] items-center rounded-sm px-3 py-2.5 text-xs whitespace-nowrap shrink-0 sm:px-5 sm:text-[0.8125rem] header-cta-hidden">
+          <span>Conversemos</span>
+        </a>
+
+        <button type="button" id="mobile-menu-open" aria-label="Abrir menú de navegación" aria-expanded="false" class="control-press inline-flex h-11 w-11 items-center justify-center rounded-sm border border-cream/40 text-cream transition-[scale,color,border-color] duration-150 ease-out hover:border-leaf hover:text-leaf enabled:active:scale-[0.96] md:hidden" onClick="{{ openMenu }}">
+          <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-transparent" aria-hidden="true">
+      <div id="scroll-progress" class="scroll-progress-bar h-full w-full bg-gradient-to-r from-gold via-leaf to-leaf" style="transform: scaleX(0);">
+      </div>
+    </div>
+  </header><div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="{{ menuHidden }}" class="mobile-drawer fixed inset-0 z-[70] md:hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-ink/70 backdrop-blur-xs" onClick="{{ closeMenu }}"></div>
+    <div class="mobile-drawer-panel surface-dark surface-atmosphere-moss absolute top-0 right-0 bottom-0 flex w-[min(86vw,340px)] flex-col justify-between gap-8 overflow-y-auto border-l border-cream/12 bg-night px-6 py-6 text-cream sm:px-7">
+      <div>
+        <div class="flex items-center justify-between border-b border-cream/12 pb-4">
+          <span class="brand-lockup inline-flex items-center gap-2.5" aria-label="Posibilia">
+            <span class="brand-wordmark font-sans leading-none font-normal text-cream">
+              <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z"></path></svg></span>
+            </span>
+          </span>
+          <button type="button" id="mobile-menu-close" aria-label="Cerrar menú" class="control-press inline-flex h-11 w-11 items-center justify-center rounded-sm border border-cream/40 text-cream transition-[scale,color,border-color] duration-150 ease-out hover:border-leaf hover:text-leaf enabled:active:scale-[0.96]" onClick="{{ closeMenu }}">
+            <svg class="icon-svg text-base" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+
+        <nav aria-label="Navegación móvil" class="mt-6 flex flex-col">
+          <a href="Main.dc.html" data-mobile-link="" data-mobile-nav-link="enfoque" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 transition-colors hover:text-leaf active:bg-cream/5 is-active" aria-current="location" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">01</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Enfoque</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+          <a href="Main.dc.html" data-mobile-link="" data-mobile-nav-link="servicios" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 transition-colors hover:text-leaf active:bg-cream/5" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">02</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Servicios</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+          <a href="Main.dc.html" data-mobile-link="" data-mobile-nav-link="equipo" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 transition-colors hover:text-leaf active:bg-cream/5" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">03</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Equipo</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+          <a href="Procesos.dc.html" data-open-procesos="" class="control-press group flex min-h-[54px] items-center justify-between gap-3 border-b border-cream/8 py-3 text-gold transition-colors hover:text-leaf active:bg-cream/5">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">04</span>
+              <span class="font-display text-2xl font-normal">Mejora de procesos</span>
+            </span>
+            <svg class="icon-svg text-xs opacity-75 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+          <a href="Main.dc.html" data-mobile-link="" data-mobile-nav-link="contacto" class="mobile-nav-link flex min-h-[54px] items-center justify-between gap-3 py-3 transition-colors hover:text-leaf active:bg-cream/5" onClick="{{ closeMenu }}">
+            <span class="flex items-baseline gap-3.5">
+              <span class="num-tabular text-xs font-semibold tracking-[0.14em] text-gold">05</span>
+              <span class="font-display text-2xl font-normal text-cream/90">Contacto</span>
+            </span>
+            <span class="mobile-nav-dot h-1.5 w-1.5 rounded-full bg-leaf opacity-0 transition-opacity" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-cream/12 pt-5">
+        <a href="Main.dc.html" data-mobile-link="" data-go-contact="" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full rounded-sm px-5 py-3.5 text-center" onClick="{{ closeMenu }}">
+          <span>Conversemos</span>
+        </a>
+        <p class="mt-4 text-sm text-cream/78">
+          Consultora boutique de equipos y liderazgo
+        </p>
+        <p class="mt-1 text-xs text-cream/70">
+          Buenos Aires · Presencial y remoto
+        </p>
+      </div>
+    </div>
+  </div><main id="view-procesos" class="app-view">
+    
+    <section id="procesos-hero" class="surface-dark hero-landscape-compact relative overflow-hidden bg-night pt-28 pb-16 text-cream sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+      
+      <div data-procesos-aura="" class="pointer-events-none absolute -inset-10" aria-hidden="true" style="
+            background-image:
+              radial-gradient(circle at 80% 28%, rgba(201, 168, 87, 0.22), transparent 48%),
+              radial-gradient(circle at 18% 80%, rgba(208, 220, 170, 0.14), transparent 50%);
+          "></div>
+      <div data-procesos-parallax="" class="procesos-blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      
+      <div data-procesos-parallax="" class="pointer-events-none absolute -top-16 -right-24 w-[340px] opacity-45 select-none sm:-top-20 sm:-right-20 sm:w-[480px] sm:opacity-55 lg:-top-24 lg:-right-12 lg:w-[620px]" aria-hidden="true">
+        <svg data-procesos-orbit-svg="" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-auto w-full">
+          
+          <line x1="300" y1="36" x2="300" y2="112" stroke="#D0DCAA" stroke-opacity="0.16" stroke-width="0.75"></line>
+          <line x1="300" y1="488" x2="300" y2="564" stroke="#D0DCAA" stroke-opacity="0.16" stroke-width="0.75"></line>
+          <line x1="36" y1="300" x2="112" y2="300" stroke="#D0DCAA" stroke-opacity="0.16" stroke-width="0.75"></line>
+          <line x1="488" y1="300" x2="564" y2="300" stroke="#D0DCAA" stroke-opacity="0.16" stroke-width="0.75"></line>
+
+          
+          <g data-orbit-ring="outer">
+            <circle cx="300" cy="300" r="248" stroke="#D0DCAA" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 11"></circle>
+            <circle data-orbit-node="" cx="548" cy="300" r="3" fill="#D0DCAA" fill-opacity="0.7"></circle>
+            <circle data-orbit-node="" cx="124" cy="124" r="2.25" fill="#C9A857" fill-opacity="0.65"></circle>
+          </g>
+
+          
+          <g data-orbit-ring="mid">
+            <circle data-orbit-draw="" cx="300" cy="300" r="192" stroke="#C9A857" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="320 110 95 110"></circle>
+            <circle data-orbit-node="" cx="300" cy="108" r="3" fill="#C9A857" fill-opacity="0.85"></circle>
+          </g>
+
+          
+          <g data-orbit-ring="inner">
+            <circle data-orbit-draw="" cx="300" cy="300" r="134" stroke="#F3F1E4" stroke-opacity="0.14" stroke-width="0.75" stroke-dasharray="220 65"></circle>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="layout-container relative z-10">
+        
+        <a data-route-landing="" class="procesos-enter type-cta group -ml-1 inline-flex min-h-[44px] items-center gap-2.5 py-2 pr-3 pl-1 text-leaf transition-colors hover:text-gold cursor-pointer" href="Main.dc.html">
+          <svg class="icon-svg text-[0.95em] motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"></path></svg>
+          <span>Posibilia</span>
+        </a>
+
+        
+        <div class="mt-8 grid grid-cols-1 gap-10 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          
+          <div class="lg:col-span-7">
+            <p class="procesos-enter type-label flex items-center gap-3 text-gold">
+              <span data-procesos-hero-rule="" class="inline-block h-px w-8 origin-left bg-gold/75" aria-hidden="true"></span>
+              <span>Mejora de procesos · junto a Kaizen2B</span>
+            </p>
+
+            <h1 class="procesos-enter type-hero-sub mt-4 text-cream">
+              Procesos sólidos, <em class="font-normal italic text-leaf">equipos preparados.</em>
+            </h1>
+
+            <p class="procesos-enter type-lede mt-6 text-cream/90">
+              Profesionalizar una empresa es mejorar sus procesos y preparar a su gente para sostenerlos. Integramos
+              consultoría de procesos y certificaciones con gestión del cambio y desarrollo de equipos.
+            </p>
+
+            <div class="procesos-enter mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+              <a data-select-service="Mejora de procesos" class="btn-slide btn-slide-leaf type-cta min-h-[48px] justify-center rounded-sm ps-7 pe-6.5 py-4 cursor-pointer" href="Main.dc.html">
+                <span>Consultar por este servicio</span>
+                <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </a>
+              <a data-scroll-local="procesos-metodologia" class="btn-slide btn-slide-ghost-light type-cta min-h-[48px] justify-center rounded-sm ps-6 pe-5.5 py-4 cursor-pointer" href="#procesos-metodologia">
+                <span>Cómo trabajamos</span>
+                <svg class="icon-svg shrink-0 text-[0.95em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m6-6-6 6-6-6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          
+          <div class="lg:col-span-5">
+            <div data-procesos-card="" class="relative overflow-hidden rounded-sm border border-cream/15 bg-panel/72 p-6 backdrop-blur-xs sm:p-7">
+              
+              <span data-procesos-card-sheen="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-px w-1/2 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0"></span>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream/12 pb-4">
+                <p class="type-label text-leaf">
+                  Posibilia <span class="mx-1 text-gold">×</span> Kaizen2B
+                </p>
+                <span class="type-label text-gold">Alianza operativa</span>
+              </div>
+
+              <dl class="divide-y divide-cream/12">
+                <div data-procesos-card-row="" class="flex items-start gap-4 py-4">
+                  <dt class="font-display num-tabular pt-0.5 text-2xl leading-none font-normal text-gold">01</dt>
+                  <dd class="min-w-0">
+                    <p class="type-label text-cream">Procesos y sistemas</p>
+                    <p class="mt-1 text-sm leading-relaxed text-cream/78">
+                      Circuitos claros, ERP, CRM, automatizaciones y normas de calidad.
+                    </p>
+                  </dd>
+                </div>
+                <div data-procesos-card-row="" class="flex items-start gap-4 py-4">
+                  <dt class="font-display num-tabular pt-0.5 text-2xl leading-none font-normal text-leaf">02</dt>
+                  <dd class="min-w-0">
+                    <p class="type-label text-cream">Personas y adopción</p>
+                    <p class="mt-1 text-sm leading-relaxed text-cream/78">
+                      Gestión del cambio, liderazgo, decisiones y acuerdos que quedan vivos.
+                    </p>
+                  </dd>
+                </div>
+              </dl>
+
+              <div data-procesos-card-row="" class="flex items-center gap-2.5 border-t border-cream/12 pt-4 text-sm text-cream/80">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+                <span>Un solo recorrido integrado, de diagnóstico a mejora continua.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent">
+      </div>
+    </section>
+
+    
+    <section data-procesos-section="" class="section-space-band border-b border-line/70 bg-paper">
+      <div class="layout-container">
+        <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div class="lg:col-span-4">
+            <p data-p-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-p-rule="" class="step-rule inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+              <span>Punto de partida</span>
+            </p>
+            <h2 data-p-anim="fade-up" data-delay="0.14" class="type-section mt-3 text-ink">
+              El desafío
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 lg:border-l lg:border-line/75 lg:pl-10">
+            <p data-p-anim="fade-up" data-delay="0.22" class="type-statement max-w-[48ch] text-ink">
+              Muchas implementaciones de sistemas y certificaciones no logran el impacto esperado porque el foco quedó
+              en el procedimiento. <em class="font-normal italic text-moss">Un proceso bien diseñado genera valor cuando
+                el equipo lo comprende, lo adopta y lo sostiene.</em>
+            </p>
+
+            <div data-p-anim="fade-up" data-delay="0.34" class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2.5 border-t border-line/65 pt-5">
+              <span class="type-label inline-flex items-center gap-2 text-olive-ink">
+                <span class="num-tabular font-semibold text-gold-ink">01</span>
+                <span>Comprender</span>
+              </span>
+              <span class="type-label inline-flex items-center gap-2 text-olive-ink">
+                <span class="num-tabular font-semibold text-gold-ink">02</span>
+                <span>Adoptar</span>
+              </span>
+              <span class="type-label inline-flex items-center gap-2 text-olive-ink">
+                <span class="num-tabular font-semibold text-gold-ink">03</span>
+                <span>Sostener</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section data-procesos-section="" class="section-space-lg border-b border-line/70 bg-tint">
+      <div class="layout-container">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-7">
+            <p data-p-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-p-rule="" class="step-rule inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+              <span>Dos miradas integradas</span>
+            </p>
+            <h2 data-p-anim="fade-up" data-delay="0.14" class="type-section mt-3 text-ink">
+              Un abordaje integral
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5 lg:text-right">
+            <p data-p-anim="fade-up" data-delay="0.24" class="type-label text-olive-ink">
+              Kaizen2B · Sistemas &nbsp;/&nbsp; Posibilia · Personas
+            </p>
+          </div>
+        </div>
+
+        <div class="section-content-gap grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          
+          <article data-p-anim="slide-up" data-delay="0.2" class="card-editorial procesos-pillar-kaizen group flex h-full flex-col justify-between rounded-sm border border-line p-6 sm:p-8 lg:p-10">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-5">
+                <span class="font-display num-tabular text-[2.5rem] leading-none font-normal text-gold-ink transition-colors group-hover:text-ink">01</span>
+                <span class="type-label text-right text-gold-ink">Kaizen2B</span>
+              </div>
+              <h3 class="type-card-title mt-6 text-ink">
+                Procesos y sistemas de gestión
+              </h3>
+              <p class="type-body mt-4 text-muted">
+                Diagnóstico y relevamiento de procesos, rediseño y simplificación de circuitos, implementación de ERP,
+                CRM y automatizaciones, y preparación para certificaciones de calidad.
+              </p>
+            </div>
+            <div class="type-label mt-8 flex items-center gap-3 border-t border-line/60 pt-4 text-olive-ink">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-ink" aria-hidden="true"></span>
+              <span>Circuitos · Sistemas · Calidad</span>
+              <span class="inline-block h-px flex-1 bg-line/80" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          
+          <article data-p-anim="slide-up" data-delay="0.34" class="card-editorial procesos-pillar-human group flex h-full flex-col justify-between rounded-sm border border-line p-6 sm:p-8 lg:p-10">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-5">
+                <span class="font-display num-tabular text-[2.5rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">02</span>
+                <span class="type-label text-right text-moss">Posibilia</span>
+              </div>
+              <h3 class="type-card-title mt-6 text-ink">
+                Personas y gestión del cambio
+              </h3>
+              <p class="type-body mt-4 text-muted">
+                Diagnóstico del equipo, plan de gestión del cambio, entrenamiento en liderazgo, decisiones y vínculos, y
+                seguimiento posterior a la implementación con acuerdos que quedan vivos.
+              </p>
+            </div>
+            <div class="type-label mt-8 flex items-center gap-3 border-t border-line/60 pt-4 text-olive-ink">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-moss" aria-hidden="true"></span>
+              <span>Liderazgo · Cambio · Acuerdos vivos</span>
+              <span class="inline-block h-px flex-1 bg-line/80" aria-hidden="true"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="procesos-metodologia" data-procesos-section="" class="section-space-lg border-b border-line/70 bg-paper">
+      <div class="layout-container">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-7">
+            <p data-p-anim="fade-up" data-delay="0" class="type-label flex items-center gap-3 text-gold-ink">
+              <span data-p-rule="" class="step-rule inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+              <span>Metodología conjunta</span>
+            </p>
+            <h2 data-p-anim="fade-up" data-delay="0.14" class="type-section mt-3 text-ink">
+              Cómo trabajamos
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5 lg:text-right">
+            <p data-p-anim="fade-up" data-delay="0.24" class="type-label text-olive-ink">
+              01 a 04 · Ciclo continuo en operación
+            </p>
+          </div>
+        </div>
+
+        <div class="section-content-gap overflow-hidden rounded-sm border border-line/85 bg-line/65">
+          <ol class="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
+            <li data-p-anim="fade-up" data-delay="0.14" class="procesos-step audience-cell group flex flex-col justify-between gap-7 p-6 sm:p-7 lg:p-8">
+              <div>
+                <div class="flex items-baseline justify-between gap-3 border-b border-line/65 pb-4">
+                  <span class="font-display num-tabular text-[2.25rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">01</span>
+                  <svg class="icon-svg text-xs text-gold-ink/80" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                </div>
+                <h3 class="type-card-title mt-5 text-ink">
+                  Diagnóstico integral
+                </h3>
+                <p class="type-body mt-2.5 text-muted">
+                  Procesos y equipo, mirados juntos.
+                </p>
+              </div>
+              <div class="flex items-center gap-3" aria-hidden="true">
+                <span data-p-rule="" class="step-rule inline-block h-[2px] w-10 bg-moss"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-gold-ink/70"></span>
+              </div>
+            </li>
+
+            <li data-p-anim="fade-up" data-delay="0.24" class="procesos-step audience-cell group flex flex-col justify-between gap-7 p-6 sm:p-7 lg:p-8">
+              <div>
+                <div class="flex items-baseline justify-between gap-3 border-b border-line/65 pb-4">
+                  <span class="font-display num-tabular text-[2.25rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">02</span>
+                  <svg class="icon-svg text-xs text-gold-ink/80" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                </div>
+                <h3 class="type-card-title mt-5 text-ink">
+                  Diseño de la solución
+                </h3>
+                <p class="type-body mt-2.5 text-muted">
+                  El circuito nuevo y quién lo va a operar.
+                </p>
+              </div>
+              <div class="flex items-center gap-3" aria-hidden="true">
+                <span data-p-rule="" class="step-rule inline-block h-[2px] w-10 bg-moss"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-gold-ink/70"></span>
+              </div>
+            </li>
+
+            <li data-p-anim="fade-up" data-delay="0.34" class="procesos-step audience-cell group flex flex-col justify-between gap-7 p-6 sm:p-7 lg:p-8">
+              <div>
+                <div class="flex items-baseline justify-between gap-3 border-b border-line/65 pb-4">
+                  <span class="font-display num-tabular text-[2.25rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">03</span>
+                  <svg class="icon-svg text-xs text-gold-ink/80" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                </div>
+                <h3 class="type-card-title mt-5 text-ink">
+                  Implementación y adopción
+                </h3>
+                <p class="type-body mt-2.5 text-muted">
+                  El cambio ocurre, no se anuncia.
+                </p>
+              </div>
+              <div class="flex items-center gap-3" aria-hidden="true">
+                <span data-p-rule="" class="step-rule inline-block h-[2px] w-10 bg-moss"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-gold-ink/70"></span>
+              </div>
+            </li>
+
+            <li data-p-anim="fade-up" data-delay="0.44" class="procesos-step audience-cell group flex flex-col justify-between gap-7 p-6 sm:p-7 lg:p-8">
+              <div>
+                <div class="flex items-baseline justify-between gap-3 border-b border-line/65 pb-4">
+                  <span class="font-display num-tabular text-[2.25rem] leading-none font-normal text-olive-ink transition-colors group-hover:text-moss">04</span>
+                  <svg class="icon-svg text-xs text-gold-ink/85" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8m0-4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16m0 4v-4h-4"></path></svg>
+                </div>
+                <h3 class="type-card-title mt-5 text-ink">
+                  Seguimiento y mejora continua
+                </h3>
+                <p class="type-body mt-2.5 text-muted">
+                  En ciclos. El proceso sigue vivo después de la entrega.
+                </p>
+              </div>
+              <div class="flex items-center gap-3" aria-hidden="true">
+                <span data-p-rule="" class="step-rule inline-block h-[2px] w-10 bg-moss"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-gold-ink/70"></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    
+    <section data-procesos-section="" class="section-space-lg border-t border-line/70 bg-tint text-ink">
+      <div class="layout-container">
+        <div class="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:gap-8">
+          
+          <div data-p-anim="slide-up" data-delay="0.06" class="surface-dark card-editorial card-editorial-dark flex h-full flex-col justify-between rounded-sm border border-gold/25 bg-night p-7 text-cream shadow-[0_24px_48px_-32px_rgba(37,46,36,0.45)] sm:p-9 lg:p-10">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-cream/12 pb-4">
+                <p class="type-label text-gold">Propósito</p>
+                <span class="font-display num-tabular text-2xl leading-none font-normal text-gold/90">01</span>
+              </div>
+              <h2 class="type-subsection mt-6 text-cream">
+                Resultados que buscamos
+              </h2>
+              <p class="type-body mt-4 text-cream/88">
+                Procesos más simples y medibles, equipos con mayor autonomía, adopción efectiva de los sistemas y una
+                mejora que se sostiene en el tiempo.
+              </p>
+            </div>
+
+            <ul class="mt-8 grid grid-cols-1 gap-x-4 gap-y-2 border-t border-cream/12 pt-5 text-sm text-leaf/90 sm:grid-cols-2">
+              <li class="flex items-center gap-2">
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
+                <span>Simples y medibles</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
+                <span>Mayor autonomía</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
+                <span>Adopción efectiva</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="inline-block h-px w-3 shrink-0 bg-gold" aria-hidden="true"></span>
+                <span>Mejora sostenida</span>
+              </li>
+            </ul>
+          </div>
+
+          
+          <div data-p-anim="slide-up" data-delay="0.2" class="surface-dark card-editorial card-editorial-dark surface-atmosphere-moss flex h-full flex-col justify-between rounded-sm border border-leaf/22 bg-moss p-7 text-cream shadow-[0_24px_48px_-32px_rgba(37,46,36,0.4)] sm:p-9 lg:p-10">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-cream/14 pb-4">
+                <p class="type-label text-leaf">A quién acompañamos</p>
+                <span class="font-display num-tabular text-2xl leading-none font-normal text-leaf/90">02</span>
+              </div>
+              <h2 class="type-subsection mt-6 text-cream">
+                Para quién
+              </h2>
+              <p class="type-body mt-4 text-cream/88">
+                PyMEs y empresas en crecimiento que quieren ordenar su operación, implementar un sistema o certificar
+                una norma, y necesitan que su gente acompañe ese camino.
+              </p>
+            </div>
+
+            <div class="mt-8 flex items-center gap-3 border-t border-cream/14 pt-5 text-sm text-cream/82">
+              <span class="inline-block h-px w-4 shrink-0 bg-leaf/80" aria-hidden="true"></span>
+              <span>Orden operativo · Sistemas · Certificaciones con el equipo adentro</span>
+            </div>
+          </div>
+        </div>
+
+        
+        <div data-p-anim="fade-up" data-delay="0.32" class="mt-14 flex flex-col items-stretch justify-between gap-8 border-t border-line/75 pt-11 sm:mt-16 sm:items-start sm:pt-12 lg:flex-row lg:items-end">
+          <div>
+            <p class="type-label flex items-center gap-3 text-gold-ink">
+              <span class="inline-block h-px w-7 bg-gold-ink/65" aria-hidden="true"></span>
+              <span>Próximo paso</span>
+            </p>
+            <p class="type-subsection mt-3 max-w-[34ch] text-ink">
+              ¿Querés ordenar procesos y preparar al equipo en el mismo recorrido?
+            </p>
+            <p class="type-body mt-3 text-muted">
+              Coordinemos una primera conversación para revisar tu escenario.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-stretch gap-3 sm:items-start lg:shrink-0 lg:items-end">
+            <a data-select-service="Mejora de procesos" class="btn-slide btn-slide-moss type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-4 text-center whitespace-normal sm:w-auto sm:ps-7 sm:pe-6.5 cursor-pointer" href="Main.dc.html">
+              <span>Quiero una consulta sobre Mejora de procesos</span>
+              <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+            <a data-route-landing="" class="group inline-flex min-h-[44px] items-center justify-center gap-2 py-2 text-sm text-moss transition-colors hover:text-gold-ink sm:justify-start cursor-pointer" href="Main.dc.html">
+              <svg class="icon-svg text-xs motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"></path></svg>
+              <span>Volver al inicio de Posibilia</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main><footer class="surface-dark footer-atmosphere footer-surface relative overflow-hidden border-t border-gold/20 text-cream/85">
+    
+    <div class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    
+    <div aria-hidden="true" class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-gold/55 to-transparent"></div>
+
+    <div class="layout-container footer-safe relative z-10 pt-10 pb-6 lg:pt-12">
+      <div class="grid grid-cols-1 divide-y divide-cream/10 md:grid-cols-[1fr_auto_auto] md:gap-12 md:divide-y-0 lg:gap-24">
+        
+        <div class="flex flex-col items-center pb-8 text-center sm:items-start sm:text-left md:pb-0">
+          <a href="Main.dc.html" data-route-landing="" class="brand-lockup brand-lockup-footer group inline-flex items-center gap-3.5" aria-label="Posibilia">
+            <span class="brand-wordmark font-sans leading-none font-normal text-cream">
+              <span class="logo-text">po<span class="logo-si">si</span>bilia<svg class="logo-mark" viewBox="0 0 64 130" aria-hidden="true" focusable="false"><path d="M0 0L64 65L0 130Z"></path></svg></span>
+            </span>
+          </a>
+
+          <div class="mt-5 flex flex-col items-center gap-3 sm:items-start">
+            <span class="hidden h-px w-10 bg-gold/45 sm:block" aria-hidden="true"></span>
+            <p class="inline-flex items-center gap-2.5 text-sm tracking-[0.01em] text-cream/76">
+              <svg class="icon-svg text-xl text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 23s-8-6.9-8-13.5a8 8 0 0 1 16 0C20 16.1 12 23 12 23Zm0-10.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"></path></svg>
+              <span>Buenos Aires, Argentina</span>
+            </p>
+          </div>
+        </div>
+
+        
+        <div class="flex flex-col items-center py-7 text-center sm:items-start sm:text-left md:py-0">
+          <p class="type-label inline-flex items-center gap-2.5 text-gold">
+            <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
+            <span>Contacto</span>
+          </p>
+
+          <div class="mt-5 flex flex-col items-center gap-3.5 sm:items-start">
+            <a href="mailto:hola@posibilia.com.ar" class="footer-link inline-flex min-h-[40px] w-fit items-center gap-2.5 pb-1 font-display text-[1.25rem] leading-snug font-normal tracking-[-0.01em] text-cream transition-colors hover:text-leaf sm:min-h-0 sm:text-[1.375rem]">
+              <span>hola@posibilia.com.ar</span>
+            </a>
+
+            <a href="https://wa.me/541145581425?text=Hola%20Posibilia%2C%20les%20escribo%20desde%20la%20web.%20Quiero%20conversar%20sobre%20un%20equipo." target="_blank" rel="noopener noreferrer" class="footer-link group inline-flex min-h-[40px] w-fit items-center gap-2.5 py-0.5 text-sm font-medium text-leaf/92 transition-colors hover:text-gold sm:min-h-0">
+              <svg class="icon-svg text-lg text-leaf" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.24.69-1.41 1.32-1.95 1.4-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.72-.17 1.41Z"></path></svg>
+              <span>WhatsApp directo</span>
+              <svg class="icon-svg text-sm opacity-75 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        
+        <div class="flex flex-col items-center pt-7 text-center sm:items-start sm:text-left md:min-w-[11rem] md:pt-0">
+          <p class="type-label inline-flex items-center gap-2.5 text-gold">
+            <span class="hidden h-px w-5 bg-gold/60 sm:inline-block" aria-hidden="true"></span>
+            <span>LinkedIn</span>
+          </p>
+
+          <div class="mt-4 flex w-full max-w-[240px] flex-col divide-y divide-cream/10 sm:max-w-none">
+            <a href="https://www.linkedin.com/in/rominaeppel/" target="_blank" rel="noopener noreferrer" aria-label="Romina Eppel — LinkedIn" class="footer-social-link group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm font-medium text-cream/86 transition-colors hover:text-leaf">
+              <span class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-lg text-leaf/80 transition-colors group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                <span>Romina Eppel</span>
+              </span>
+              <svg class="icon-svg text-sm text-cream/70 transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5m0-5L10 14M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/hernanyanco/" target="_blank" rel="noopener noreferrer" aria-label="Hernán Yanco — LinkedIn" class="footer-social-link group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm font-medium text-cream/86 transition-colors hover:text-leaf">
+              <span class="inline-flex items-center gap-2.5">
+                <svg class="icon-svg text-lg text-leaf/80 transition-colors group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                <span>Hernán Yanco</span>
+              </span>
+              <svg class="icon-svg text-sm text-cream/70 transition-[transform,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5m0-5L10 14M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-cream/10 pt-4 text-center sm:flex-row sm:items-center sm:text-left">
+        <span class="num-tabular text-xs tracking-[0.04em] text-cream/65">© 2026 Posibilia</span>
+
+        <button type="button" data-scroll-top="" class="control-press type-cta group inline-flex min-h-[44px] shrink-0 items-center gap-3 whitespace-nowrap text-cream/80 transition-[scale,color] duration-150 ease-out hover:text-leaf enabled:active:scale-[0.96] cursor-pointer">
+          <span>Volver arriba</span>
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-cream/28 bg-cream/[0.03] transition-colors group-hover:border-leaf group-hover:bg-leaf group-hover:text-ink">
+            <svg class="icon-svg text-xs motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3575}}'>
+class Component extends DCLogic {
+state = { amb: 0, niv: 0, voz: 0, menu: false };
+renderVals() {
+const s = this.state;
+const out = { menuHidden: s.menu ? "false" : "true", openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }) };
+[0, 1, 2].forEach((i) => { out["amb" + i] = s.amb === i; out["tab" + i] = s.amb === i ? "is-active" : ""; out["pickTab" + i] = () => this.setState({ amb: i }); out["voz" + i] = s.voz === i; out["pickVoice" + i] = () => this.setState({ voz: i }); });
+[0, 1, 2, 3].forEach((i) => { out["niv" + i] = s.niv === i; out["lv" + i] = s.niv === i ? "is-active" : ""; out["pickLevel" + i] = () => this.setState({ niv: i }); });
+const cards = [{"c": "testimonial-swipe-surface group absolute inset-0 z-40 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_28px_56px_-22px_rgba(14,19,14,0.68)] cursor-pointer", "s": "z-index: 40; opacity: 1; transform: translate(0px, 0px);"}, {"c": "testimonial-swipe-surface group absolute inset-0 z-30 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.56)] cursor-pointer", "s": "z-index: 30; opacity: 0.86; transform: translate(14px, 12px) rotate(2.1deg) scale(0.95, 0.95);"}, {"c": "testimonial-swipe-surface group absolute inset-0 z-20 block w-full overflow-hidden rounded-sm border border-transparent bg-night text-left shadow-[0_24px_48px_-22px_rgba(14,19,14,0.48)] cursor-pointer", "s": "z-index: 20; opacity: 0.62; transform: translate(27.3px, 22.8px) rotate(3.99deg) scale(0.9, 0.9);"}];
+[0, 1, 2].forEach((i) => { out["card" + i] = cards[(i - s.voz + 3) % 3]; });
+out.vozNum = "0" + (s.voz + 1);
+out.nextVoice = () => this.setState({ voz: (this.state.voz + 1) % 3 });
+out.prevVoice = () => this.setState({ voz: (this.state.voz + 2) % 3 });
+return out;
+}
+}
+</script>
+</body>
+</html>
