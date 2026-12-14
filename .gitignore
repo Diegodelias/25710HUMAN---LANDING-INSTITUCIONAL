@@ -7,6 +7,10 @@ coverage/
 .env*
 !.env.example
 
+# Material interno y especificaciones: no se publican en la maqueta
+contexto/
+openspec/
+
 # Configuraciones locales de asistentes / herramientas
 .agent/
 .agents/

@@ -44,9 +44,9 @@ src/main.js         Componentes y lógica de la landing
 src/index.css       Estilos globales y tokens (Tailwind)
 src/assets/images/  Imágenes de hero, servicios y testimonios
 public/assets/      Branding, flyers y recursos optimizados
-contexto/           Material de referencia (brief, copys, paleta)
-openspec/           Especificaciones y cambios de alcance
 ```
+
+El material de referencia interno (`contexto/`) y las especificaciones (`openspec/`) se mantienen fuera de este repositorio.
 
 ## Notas sobre este repositorio
 
