@@ -1554,31 +1554,11 @@
 
 /* Servicios dossier · móvil: capítulos en carrusel, niveles con scroll, kickers apilados */
 @media (max-width: 639.98px) {
-  .servicios-tabs.grid {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .servicios-tabs.grid::-webkit-scrollbar {
-    display: none;
-  }
-
+  /* Ámbitos apilados, uno por renglón: se leen completos sin deslizar (el divisor viene de divide-y) */
   .servicios-tabs.grid > .servicios-tab-btn {
-    flex: 0 0 min(82vw, 19.5rem);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    min-height: 5.5rem;
-    border-bottom: 0 !important;
-    border-right: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
-  }
-
-  .servicios-tabs.grid > .servicios-tab-btn:last-child {
-    border-right: none;
+    min-height: 4.5rem;
+    padding-block: 0.875rem;
+    padding-inline: 1.125rem;
   }
 
   .servicios-level-tabs {
@@ -1681,7 +1661,7 @@
 
 /* Pestañas de servicios en tablet: número y fórmula en dos renglones */
 @media (min-width: 640px) and (max-width: 1023.98px) {
-  .servicios-tab-btn { padding-inline: 1rem; justify-content: flex-start; }
+  .servicios-tab-btn { padding-inline: 1rem; justify-content: space-between; }
   .servicios-tab-btn > span:first-child { flex-direction: column; align-items: flex-start; gap: 0.375rem; }
   .servicios-tab-indicator { display: none; }
   .servicios-tab-title { font-size: 1.2rem; }
@@ -1778,97 +1758,193 @@
 .pv .pv-thumb{min-height:72px}
 .pv .pv-fill{animation-duration:5s}
 @media (max-width:640px){.pv .pv-thumb{min-height:48px}}
-.hp{position:absolute;inset:0;opacity:.48}
-.hp-img{display:block;width:100%;height:100%;object-fit:cover;object-position:75% 45%;filter:saturate(calc(0.78 + 0.2 * var(--color-amount))) contrast(1.04) brightness(0.86);}
+/* ========================================================================
+   Hero (#inicio) — mobile-first
+   Base: photo band → copy (same content & display face).
+   lg+: left measure reserved for copy; full frame sits to the right so both
+   founders stay visible. Shared --hero-copy-w keeps text/image gap stable
+   under browser zoom (rem tokens, not font×vw estimates).
+   ======================================================================== */
+#inicio{
+  --hero-fs:calc(1.8125rem * var(--type-scale));
+  --hero-punch-fs:calc(1.125rem * var(--type-scale));
+  --hero-copy-w:min(22.5rem,100%);
+  /* Photo band short enough that manifesto + punch + CTAs stay in the first screen */
+  --hp-h:min(36svh,calc(100vw * 0.92));
+  --hero-gutter:1.25rem;
+  justify-content:flex-start;
+  /* Pull copy into the photo fade (~nav height) so faces stay above the type */
+  padding-top:calc(var(--hp-h) - 0.5rem);
+  padding-bottom:4.75rem;
+}
+#inicio .type-hero{
+  font-size:var(--hero-fs);
+  line-height:1.14;
+  letter-spacing:-0.02em;
+}
+#inicio .type-hero-punch{
+  font-size:var(--hero-punch-fs);
+  margin-top:0.5em;
+  line-height:1.22;
+}
+#inicio .type-cta{font-size:0.8125rem}
+#inicio .hero-copy{
+  max-width:var(--hero-copy-w);
+  padding-top:0.25rem;
+}
+#inicio .hero-etymology{
+  margin-bottom:1rem;
+  font-size:0.875rem;
+  letter-spacing:0.01em;
+  text-wrap:pretty;
+}
+#inicio .hero-ctas{margin-top:1.5rem}
+
+.hp{position:absolute;inset:4.5rem 0 auto 0;height:var(--hp-h);opacity:1;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 52%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 52%,transparent 100%)}
+.hp-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%;
+  filter:saturate(calc(0.78 + 0.2 * var(--color-amount))) contrast(1.04) brightness(0.86)}
 .hp-shade{position:absolute;inset:0;background:
-  linear-gradient(to bottom,color-mix(in srgb,var(--color-night) 84%,transparent) 0,color-mix(in srgb,var(--color-moss) 42%,transparent) 100px,transparent 32%),
-  linear-gradient(to top,color-mix(in srgb,var(--color-night) 94%,transparent) 0,color-mix(in srgb,var(--color-moss) 70%,transparent) 18%,transparent 50%),
-  radial-gradient(120% 90% at 62% 42%,transparent 42%,color-mix(in srgb,var(--color-night) 58%,transparent) 100%)}
-/* Hero photo, art-directed so both founders stay in frame at every width.
-   Phones and portrait tablets (up to a 12.9" iPad): the photo stacked above the copy,
-   near-square crop (portada-m) below 1024px, the centred full frame above.
-   Small landscape: the crop as a dimmed backdrop. Desktop: the full frame, never cropped. */
-@media (max-width:1023px) and (orientation:portrait), (max-width:1366px) and (max-aspect-ratio:4/5){
-/* The copy starts 4.5rem above the photo's bottom edge, inside its fade */
-#inicio{--hp-h:min(calc(100vw * 966 / 960), 50svh);justify-content:flex-start;padding-top:var(--hp-h)}
-.hp{inset:4.5rem 0 auto 0;height:var(--hp-h);opacity:1;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 60%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 60%,transparent 100%)}
-.hp-img{object-position:50% 0%}
-.hp-shade{background:
-  linear-gradient(to top,color-mix(in srgb,var(--color-night) 82%,transparent) 0,color-mix(in srgb,var(--color-night) 45%,transparent) 22%,transparent 42%),
-  radial-gradient(130% 95% at 50% 38%,transparent 55%,color-mix(in srgb,var(--color-night) 55%,transparent) 100%)}
-}
-@media (min-width:640px) and (orientation:portrait){
-#inicio{--hp-h:min(calc(100vw * 966 / 960), 58svh)}
-}
-@media (max-width:1023px) and (orientation:landscape){
-.hp-img{object-position:50% 30%}
-}
-@media (min-width:1024px){
-#inicio{--hero-fs:calc(clamp(2.125rem, 3.1vw, 2.7rem) * var(--type-scale))}
-#inicio .type-hero{font-size:var(--hero-fs)}
-.hero-photo-plane{container-type:inline-size}
-}
-@media (min-width:1367px), (min-width:1024px) and (min-aspect-ratio:4/5){
-  /* La foto topea en 68rem; en pantallas más altas el hero deja de crecer
-     (nav 4.5rem + foto 68rem) para no abrir una franja verde vacía arriba. */
-  #inicio{min-height:min(100svh,72.5rem)}
-/* The full frame is placed from where the copy ends, not from the viewport edge:
-   Romina's hair (16% into the frame) starts a gap after the headline's measured width,
-   the height is capped so Hernán's face (80.5%) stays on screen,
-   and when there is room to spare the frame sits flush right. */
-.hp{--copy-r:calc(max(0px, (100cqw - var(--container-max)) / 2) + 2.5rem + 13.9 * var(--hero-fs));
-  inset:auto auto 0 0;width:auto;aspect-ratio:1280 / 996;opacity:1;
-  height:min(calc(100% - 4.5rem), 68rem, calc((100cqw - var(--copy-r) - 3rem) / 0.645 / 1.285));
-  translate:max(calc(var(--copy-r) + 1.5rem - 16%), calc(100cqw - 100%)) 0;
-  -webkit-mask-image:linear-gradient(to right,transparent 1.5%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.42) 12%,rgba(0,0,0,.88) 16.5%,#000 20%);
-  mask-image:linear-gradient(to right,transparent 1.5%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.42) 12%,rgba(0,0,0,.88) 16.5%,#000 20%);
-  /* One mask only: two composited masks leak a 1px bright column at the left edge while the entrance zoom runs */
-  }
-.hp-img{object-position:50% 50%}
-.hp-shade{background:
-  linear-gradient(to bottom,var(--color-night) 0,transparent 16%),
-  linear-gradient(to right,color-mix(in srgb,var(--color-night) 70%,transparent) 0,transparent 22%),
-  linear-gradient(to top,color-mix(in srgb,var(--color-night) 94%,transparent) 0,color-mix(in srgb,var(--color-moss) 70%,transparent) 18%,transparent 50%),
-  radial-gradient(120% 90% at 62% 42%,transparent 42%,color-mix(in srgb,var(--color-night) 58%,transparent) 100%)}
-}
-/* Ultra-wide: bigger headline; the frame is flush right there, so the copy has room */
-@media (min-width:2200px){ #inicio{--hero-fs:calc(2.875rem*var(--type-scale))} }
-/* 1024–1229: the headline breaks into three short lines; the italic line sets the width */
-@media (min-width:1024px) and (max-width:1229px){
-.hp{--copy-r:calc(2.5rem + max(9.6 * var(--hero-fs), 22.5rem))}
-}
+  linear-gradient(to top,color-mix(in srgb,var(--color-night) 94%,transparent) 0,color-mix(in srgb,var(--color-night) 62%,transparent) 28%,transparent 52%),
+  radial-gradient(130% 95% at 50% 32%,transparent 52%,color-mix(in srgb,var(--color-night) 58%,transparent) 100%)}
 .hp-grain{opacity:.05!important;pointer-events:none}
-/* Hero type. The headline breaks between phrases, never after a function word:
-   two lines where the measure allows, four short lines where it does not (phones, 1024–1229px). */
-.hero-br-n{display:none}
-@media (max-width:639px),(min-width:1024px) and (max-width:1229px){.hero-br-n{display:block}}
-.hero-etymology{letter-spacing:.01em;text-wrap:pretty}
-@media (min-width:640px){.hero-etymology{font-size:1rem}}
-/* "SÍ" is the brand's pun: set it in the display face, a step larger, echoing the wordmark's gold "si" */
-.hero-si{font-family:var(--font-display);font-weight:500;font-size:1.4em;line-height:0;letter-spacing:.03em}
-#inicio .type-cta{font-size:.875rem}
-#inicio .type-hero{line-height:1.12}
-.servicios-tabs{background-color:#41533e;border-bottom:1px solid #41533e}
-.servicios-tabs.grid{border-color:#f3f1e41f}
-.servicios-tabs>.servicios-tab-btn{border-color:#f3f1e41f}
+.hp::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;
+  opacity:var(--hp-grade,.2);
+  background:
+    radial-gradient(55% 50% at 78% 26%,var(--color-gold) 0%,transparent 72%),
+    linear-gradient(var(--color-olive),var(--color-olive))}
+
+/* Phrase breaks: four short lines on narrow measures; two clauses when wide */
+.hero-br-n{display:block}
+@media (min-width:640px) and (max-width:1023px){.hero-br-n{display:none}}
+
+/* "SÍ" echoes the wordmark gold accent */
+.hero-si{font-family:var(--font-display);font-weight:500;font-size:1.35em;line-height:0;letter-spacing:.03em}
+
+/* sm: a bit more type + photo room; still stacked */
+@media (min-width:640px){
+  #inicio{
+    --hero-fs:calc(2.0625rem * var(--type-scale));
+    --hero-punch-fs:calc(1.25rem * var(--type-scale));
+    --hero-copy-w:min(28rem,100%);
+    --hp-h:min(40svh,calc(100vw * 0.88));
+    padding-bottom:5.5rem;
+  }
+  #inicio .hero-etymology{margin-bottom:1.25rem;font-size:0.9375rem}
+  #inicio .hero-ctas{margin-top:1.75rem}
+  #inicio .type-cta{font-size:0.875rem}
+}
+
+/* Phone landscape: photo as dimmed full-bleed backdrop, copy centered */
+@media (max-width:1023px) and (orientation:landscape){
+  #inicio{
+    --hp-h:auto;
+    justify-content:center;
+    padding-top:5rem;
+    padding-bottom:4rem;
+  }
+  .hp{inset:0;height:auto;opacity:.42;
+    -webkit-mask-image:none;mask-image:none}
+  .hp-img{object-position:50% 28%}
+  .hp-shade{background:
+    linear-gradient(to bottom,color-mix(in srgb,var(--color-night) 84%,transparent) 0,color-mix(in srgb,var(--color-moss) 42%,transparent) 100px,transparent 32%),
+    linear-gradient(to top,color-mix(in srgb,var(--color-night) 94%,transparent) 0,color-mix(in srgb,var(--color-moss) 70%,transparent) 18%,transparent 50%),
+    radial-gradient(120% 90% at 62% 42%,transparent 42%,color-mix(in srgb,var(--color-night) 58%,transparent) 100%)}
+}
+
+/* iPad portrait / tall tablets: keep stack, taller photo */
+@media (min-width:768px) and (max-width:1366px) and (max-aspect-ratio:4/5){
+  #inicio{
+    --hero-fs:calc(2.25rem * var(--type-scale));
+    --hero-punch-fs:calc(1.3125rem * var(--type-scale));
+    --hero-copy-w:min(32rem,100%);
+    --hp-h:min(44svh,calc(100vw * 0.85));
+  }
+  .hero-br-n{display:none}
+}
+
+/* lg+: side composition — copy measure left, founders panel right */
+@media (min-width:1024px) and (min-aspect-ratio:4/5), (min-width:1367px){
+  #inicio{
+    --hero-fs:calc(clamp(1.9375rem,1.35rem + 0.85vw,2.375rem) * var(--type-scale));
+    --hero-punch-fs:calc(clamp(1.1875rem,1.05rem + 0.35vw,1.375rem) * var(--type-scale));
+    --hero-copy-w:min(30rem,36%);
+    --hero-gutter:1.5rem;
+    justify-content:center;
+    min-height:min(100svh,72.5rem);
+    padding-top:7.5rem;
+    padding-bottom:6.5rem;
+  }
+  .hero-photo-plane{container-type:inline-size}
+  .hero-br-n{display:block}
+  .hp{
+    --copy-r:calc(max(0px,(100cqw - var(--container-max)) / 2) + 2.5rem + var(--hero-copy-w));
+    inset:auto auto 0 0;width:auto;aspect-ratio:1280 / 996;opacity:1;
+    /* Prefer filling the hero height; horizontal place is gated by --copy-r + mask */
+    height:min(calc(100% - 4.5rem),64rem);
+    max-width:calc(100cqw - (var(--copy-r) * 0.42));
+    translate:max(calc(var(--copy-r) + var(--hero-gutter) - 14%),calc(100cqw - 100%)) 0;
+    -webkit-mask-image:linear-gradient(to right,transparent 1%,rgba(0,0,0,.06) 6%,rgba(0,0,0,.4) 11%,rgba(0,0,0,.88) 16%,#000 20%);
+    mask-image:linear-gradient(to right,transparent 1%,rgba(0,0,0,.06) 6%,rgba(0,0,0,.4) 11%,rgba(0,0,0,.88) 16%,#000 20%);
+  }
+  .hp-img{object-position:50% 46%}
+  .hp-shade{background:
+    linear-gradient(to bottom,var(--color-night) 0,transparent 14%),
+    linear-gradient(to right,color-mix(in srgb,var(--color-night) 72%,transparent) 0,transparent 20%),
+    linear-gradient(to top,color-mix(in srgb,var(--color-night) 94%,transparent) 0,color-mix(in srgb,var(--color-moss) 70%,transparent) 18%,transparent 50%),
+    radial-gradient(120% 90% at 62% 42%,transparent 42%,color-mix(in srgb,var(--color-night) 58%,transparent) 100%)}
+  #inicio .hero-etymology{margin-bottom:1.25rem;font-size:0.9375rem}
+  #inicio .hero-ctas{margin-top:1.75rem}
+}
+
+/* Mid desktop / zoom band: tighter copy so the panel keeps both faces */
+@media (min-width:1024px) and (max-width:1279px) and (min-aspect-ratio:4/5){
+  #inicio{--hero-copy-w:min(24rem,40%);--hero-gutter:1.25rem}
+}
+
+/* xl: two-line manifesto; photo can breathe */
+@media (min-width:1280px){
+  #inicio{
+    --hero-fs:calc(clamp(2.125rem,1.5rem + 0.9vw,2.5rem) * var(--type-scale));
+    --hero-punch-fs:calc(1.375rem * var(--type-scale));
+    --hero-copy-w:min(32rem,34%);
+  }
+  .hero-br-n{display:none}
+}
+
+@media (min-width:1600px){
+  #inicio{
+    --hero-fs:calc(2.625rem * var(--type-scale));
+    --hero-punch-fs:calc(1.5rem * var(--type-scale));
+    --hero-copy-w:34rem;
+    --hero-gutter:1.75rem;
+  }
+}
+.servicios-tabs{background-color:var(--color-sand)}
+.servicios-tabs.grid{border-color:var(--color-line);border-bottom:1px solid var(--color-line)}
+.servicios-tabs>.servicios-tab-btn{border-color:var(--color-line)}
 .servicios-tabs>.servicios-tab-btn:before{content:none}
-.servicios-tabs>.servicios-tab-btn .servicios-tab-num{color:var(--color-gold)}
-.servicios-tabs>.servicios-tab-btn .servicios-tab-meta{color:#f3f1e499}
-.servicios-tabs>.servicios-tab-btn .servicios-tab-title{color:#f3f1e4c7}
-.servicios-tabs>.servicios-tab-btn:after{background-color:var(--color-gold);height:3px}
-.servicios-tabs>.servicios-tab-btn:not(.is-active):hover{background-color:#54694f}
-.servicios-tabs>.servicios-tab-btn:not(.is-active):hover:after{transform:scaleX(1);background-color:#c9a85780}
-.servicios-tabs>.servicios-tab-btn:not(.is-active):hover .servicios-tab-title{color:#fff}
-.servicios-tabs>.servicios-tab-btn:not(.is-active):hover .servicios-tab-meta,.servicios-tabs>.servicios-tab-btn:not(.is-active):hover .servicios-tab-num{color:var(--color-leaf)}
-.servicios-tabs>.servicios-tab-btn.is-active{background-color:#41533e}
+.servicios-tabs>.servicios-tab-btn .servicios-tab-num{color:var(--color-gold-ink)}
+.servicios-tabs>.servicios-tab-btn .servicios-tab-meta{color:var(--color-muted)}
+.servicios-tabs>.servicios-tab-btn .servicios-tab-title{color:var(--color-moss)}
+.servicios-tabs>.servicios-tab-btn:after{background-color:var(--color-gold-ink);height:3px}
+.servicios-tabs>.servicios-tab-btn:not(.is-active):hover{background-color:var(--color-tint)}
+.servicios-tabs>.servicios-tab-btn:not(.is-active):hover:after{transform:scaleX(1);background-color:var(--color-gold-ink)}
+.servicios-tabs>.servicios-tab-btn:not(.is-active):hover .servicios-tab-title{color:var(--color-ink)}
+.servicios-tabs>.servicios-tab-btn:not(.is-active):hover .servicios-tab-meta{color:var(--color-moss)}
+.servicios-tabs>.servicios-tab-btn:not(.is-active):hover .servicios-tab-num{color:var(--color-gold-ink)}
+/* Active ámbito = deep moss block with cream/gold/leaf, contrasting cleanly against both sand inactive tabs and the paper panel */
+.servicios-tabs>.servicios-tab-btn.is-active{background-color:var(--color-moss);border-color:transparent}
+.servicios-tabs>.servicios-tab-btn.is-active+.servicios-tab-btn{border-left-color:transparent}
+.servicios-tabs>.servicios-tab-btn:has(+.is-active){border-right-color:transparent}
 .servicios-tabs>.servicios-tab-btn.is-active:after{background-color:var(--color-gold)}
 .servicios-tabs>.servicios-tab-btn.is-active .servicios-tab-num{color:var(--color-gold)}
 .servicios-tabs>.servicios-tab-btn.is-active .servicios-tab-meta{color:var(--color-leaf)}
-.servicios-tabs>.servicios-tab-btn.is-active .servicios-tab-title{color:#fff}
-.servicios-tabs>.servicios-tab-btn.is-active .servicios-tab-indicator{background-color:var(--color-gold)}
-@media (hover:none){.servicios-tabs>.servicios-tab-btn:not(.is-active):active{background-color:#54694f}}
+.servicios-tabs>.servicios-tab-btn.is-active .servicios-tab-title{color:var(--color-cream)}
+.servicios-tabs>.servicios-tab-btn.is-active .servicios-tab-indicator{display:none}
+.servicios-tabs>.servicios-tab-btn.is-active:focus-visible{outline:2px solid var(--color-leaf);outline-offset:-2px}
+@media (hover:none),(pointer:coarse){.servicios-tabs>.servicios-tab-btn:not(.is-active):active{background-color:var(--color-tint)}.servicios-tabs>.servicios-tab-btn.is-active:active{background-color:var(--color-moss)}}
 .brand-lockup-footer .brand-wordmark{font-size:1.4rem}
 @media (width>=640px){.brand-lockup-footer .brand-wordmark{font-size:2rem}}
 @media (width>=1024px){.brand-lockup-footer .brand-wordmark{font-size:2.3rem}}

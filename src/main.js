@@ -13,6 +13,10 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '541145581425';
 const CONTACT_EMAIL = 'hola@posibilia.com.ar';
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '';
+const TURNSTILE_SITEKEY = import.meta.env.VITE_TURNSTILE_SITEKEY || '';
+const REQUEST_TIMEOUT_MS = 15000;
+const TURNSTILE_WAIT_MS = 12000;
+const pageLoadedAt = performance.now();
 
 const state = {
   activeView: 'landing', // 'landing' | 'procesos'
@@ -800,9 +804,21 @@ Object.keys(formFields).forEach((key) => {
   });
 });
 
-function showFormFeedback(message, isError = false) {
+/**
+ * Muestra el resultado del envío. Si se pasa `mailtoUrl`, agrega un enlace para
+ * abrir el correo con la consulta (alternativa cuando el envío falla).
+ */
+function showFormFeedback(message, isError = false, mailtoUrl = '') {
   if (!formFeedback) return;
   formFeedback.textContent = message;
+  if (mailtoUrl) {
+    formFeedback.append(' ');
+    const link = document.createElement('a');
+    link.href = mailtoUrl;
+    link.textContent = 'Abrir mi correo con la consulta';
+    link.className = 'underline underline-offset-4 decoration-current/60 hover:decoration-current';
+    formFeedback.append(link);
+  }
   formFeedback.classList.toggle('border-danger-border/60', isError);
   formFeedback.classList.toggle('text-danger', isError);
   formFeedback.classList.toggle('border-leaf/35', !isError);
@@ -823,9 +839,184 @@ function showFormFeedback(message, isError = false) {
   );
 }
 
+function buildMailtoUrl(payload) {
+  const subject = payload.servicio
+    ? `Consulta desde la web — ${payload.servicio}`
+    : 'Consulta desde la web — Posibilia';
+  const bodyLines = [
+    `Nombre: ${payload.nombre}`,
+    `Empresa: ${payload.empresa}`,
+    `WhatsApp: ${payload.whatsapp}`,
+    payload.servicio ? `Servicio de interés: ${payload.servicio}` : null,
+    '',
+    'Consulta:',
+    payload.consulta,
+  ].filter((line) => line !== null);
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
+function markFieldInvalid(key) {
+  const cfg = formFields[key];
+  if (!cfg || !cfg.input || !cfg.error) return null;
+  cfg.input.setAttribute('aria-invalid', 'true');
+  cfg.error.textContent = cfg.message;
+  cfg.error.classList.remove('hidden');
+  return cfg.input;
+}
+
+/* --------------------------------------------------------------------------
+   Cloudflare Turnstile: se carga recién cuando el formulario se acerca a la
+   pantalla y solo se muestra si hace falta interactuar. El token es de un solo
+   uso: se pide uno nuevo después de cada envío.
+   -------------------------------------------------------------------------- */
+const turnstileState = { widgetId: null, token: '', scriptPromise: null, waiters: [] };
+
+function flushTurnstileWaiters(token) {
+  turnstileState.waiters.splice(0).forEach((fn) => fn(token));
+}
+
+function loadTurnstile() {
+  const container = document.getElementById('turnstile-widget');
+  if (!TURNSTILE_SITEKEY || !CONTACT_ENDPOINT || !container) return Promise.resolve(false);
+  if (turnstileState.scriptPromise) return turnstileState.scriptPromise;
+
+  turnstileState.scriptPromise = new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => {
+      try {
+        turnstileState.widgetId = window.turnstile.render(container, {
+          sitekey: TURNSTILE_SITEKEY,
+          theme: 'dark',
+          language: 'es',
+          appearance: 'interaction-only',
+          callback: (token) => {
+            turnstileState.token = token;
+            flushTurnstileWaiters(token);
+          },
+          'expired-callback': () => resetTurnstile(),
+          'timeout-callback': () => resetTurnstile(),
+          'error-callback': () => {
+            turnstileState.token = '';
+            flushTurnstileWaiters('');
+          },
+        });
+        resolve(true);
+      } catch {
+        turnstileState.scriptPromise = null;
+        resolve(false);
+      }
+    };
+    script.onerror = () => {
+      script.remove();
+      turnstileState.scriptPromise = null; // permite reintentar en el próximo envío
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return turnstileState.scriptPromise;
+}
+
+function resetTurnstile() {
+  turnstileState.token = '';
+  if (turnstileState.widgetId !== null && window.turnstile) {
+    window.turnstile.reset(turnstileState.widgetId);
+  }
+}
+
+/** Devuelve el token, '' si no hay verificación configurada, o lanza si no se pudo obtener. */
+async function getTurnstileToken() {
+  if (!TURNSTILE_SITEKEY || !CONTACT_ENDPOINT) return '';
+  const ready = await loadTurnstile();
+  if (!ready) throw new Error('turnstile-unavailable');
+  if (turnstileState.token) return turnstileState.token;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      turnstileState.waiters = turnstileState.waiters.filter((fn) => fn !== waiter);
+      reject(new Error('turnstile-timeout'));
+    }, TURNSTILE_WAIT_MS);
+    const waiter = (token) => {
+      clearTimeout(timer);
+      if (token) resolve(token);
+      else reject(new Error('turnstile-error'));
+    };
+    turnstileState.waiters.push(waiter);
+  });
+}
+
+if (contactForm && 'IntersectionObserver' in window) {
+  const turnstileObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        turnstileObserver.disconnect();
+        loadTurnstile();
+      }
+    },
+    { rootMargin: '600px 0px' }
+  );
+  turnstileObserver.observe(contactForm);
+}
+
+/* --------------------------------------------------------------------------
+   Envío del formulario
+   -------------------------------------------------------------------------- */
+let isSubmitting = false;
+
+function setSubmitting(on, label = 'Enviar consulta') {
+  isSubmitting = on;
+  if (contactSubmitBtn) {
+    contactSubmitBtn.disabled = on;
+    contactSubmitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+  if (contactSubmitText) contactSubmitText.textContent = label;
+}
+
+function handleServerError(status, data, payload) {
+  const error = data && data.error;
+  const mailto = buildMailtoUrl(payload);
+  const alternativa = `Podés escribirnos a ${CONTACT_EMAIL}.`;
+
+  if (status === 400 && error === 'validacion' && Array.isArray(data.campos) && data.campos.length) {
+    let primero = null;
+    data.campos.forEach((key) => {
+      const input = markFieldInvalid(key);
+      if (input && !primero) primero = input;
+    });
+    if (primero) primero.focus();
+    showFormFeedback('Revisá los campos marcados: no pudimos aceptar esos datos.', true);
+    return;
+  }
+  if (status === 400 && error === 'tiempo') {
+    showFormFeedback('Enviaste la consulta demasiado rápido. Esperá un instante y probá otra vez.', true);
+    return;
+  }
+  if (status === 400 && error === 'expirado') {
+    showFormFeedback('La página estuvo abierta mucho tiempo. Recargala y volvé a enviar la consulta.', true);
+    return;
+  }
+  if (status === 403 && error === 'verificacion') {
+    showFormFeedback('No pudimos verificar que sos una persona. Probá de nuevo: tus datos quedan cargados.', true);
+    return;
+  }
+  if (status === 429) {
+    const minutos = Math.ceil((Number(data && data.retry_after) || 0) / 60);
+    const espera = minutos > 1 ? `en unos ${minutos} minutos` : 'en un rato';
+    showFormFeedback(`Hiciste varios envíos seguidos. Probá de nuevo ${espera}. ${alternativa}`, true, mailto);
+    return;
+  }
+  if (status === 503 && error === 'verificacion_no_disponible') {
+    showFormFeedback(`El servicio de verificación no está disponible en este momento. ${alternativa}`, true, mailto);
+    return;
+  }
+  showFormFeedback(`No pudimos enviar la consulta en este momento. ${alternativa} Tus datos quedan cargados.`, true, mailto);
+}
+
 if (contactForm) {
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
 
     if (formFeedback) {
       formFeedback.classList.add('hidden');
@@ -858,63 +1049,73 @@ if (contactForm) {
     };
 
     if (!CONTACT_ENDPOINT) {
-      const subject = payload.servicio
-        ? `Consulta desde la web — ${payload.servicio}`
-        : 'Consulta desde la web — Posibilia';
-      const bodyLines = [
-        `Nombre: ${payload.nombre}`,
-        `Empresa: ${payload.empresa}`,
-        `WhatsApp: ${payload.whatsapp}`,
-        payload.servicio ? `Servicio de interés: ${payload.servicio}` : null,
-        '',
-        'Consulta:',
-        payload.consulta,
-      ].filter((line) => line !== null);
-      const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-      window.location.href = mailtoUrl;
+      window.location.href = buildMailtoUrl(payload);
       showFormFeedback(
         `Abrimos tu correo con la consulta completa para enviarla a ${CONTACT_EMAIL}. Tus datos siguen cargados por si necesitás copiarlos o volver a intentar.`
       );
       return;
     }
 
-    if (contactSubmitBtn && contactSubmitText) {
-      contactSubmitBtn.disabled = true;
-      contactSubmitBtn.setAttribute('aria-busy', 'true');
-      contactSubmitText.textContent = 'Enviando…';
-    }
+    setSubmitting(true, 'Enviando…');
+    const usaVerificacion = Boolean(TURNSTILE_SITEKEY);
 
     try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      let token = '';
+      try {
+        if (usaVerificacion) setSubmitting(true, 'Verificando…');
+        token = await getTurnstileToken();
+      } catch {
+        showFormFeedback(
+          `No pudimos cargar la verificación de seguridad (puede ser un bloqueador de contenido o la conexión). Probá de nuevo o escribinos a ${CONTACT_EMAIL}.`,
+          true,
+          buildMailtoUrl(payload)
+        );
+        return;
+      }
+      setSubmitting(true, 'Enviando…');
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      let response;
+      try {
+        response = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...payload,
+            website: document.getElementById('field-website')?.value || '',
+            t: Math.round(performance.now() - pageLoadedAt),
+            cf_token: token,
+          }),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timer);
       }
 
-      contactForm.reset();
-      setSelectedService('');
-      keys.forEach((key) => {
-        const cfg = formFields[key];
-        if (cfg.input) cfg.input.removeAttribute('aria-invalid');
-        if (cfg.error) cfg.error.classList.add('hidden');
-      });
-
-      showFormFeedback('Listo. Recibimos tu consulta y te escribimos por WhatsApp.');
+      // Solo es éxito una respuesta JSON con ok:true (no un HTML con código 200).
+      const data = await response.json().catch(() => null);
+      if (response.ok && data && data.ok === true) {
+        contactForm.reset();
+        setSelectedService('');
+        keys.forEach((key) => {
+          const cfg = formFields[key];
+          if (cfg.input) cfg.input.removeAttribute('aria-invalid');
+          if (cfg.error) cfg.error.classList.add('hidden');
+        });
+        showFormFeedback('Listo. Recibimos tu consulta y te escribimos por WhatsApp.');
+      } else {
+        handleServerError(response.status, data, payload);
+      }
     } catch {
       showFormFeedback(
-        'No pudimos enviar la consulta. Probá otra vez: tus datos quedan cargados.',
-        true
+        'No pudimos enviar la consulta: parece que no hay conexión o el servidor tardó demasiado. Revisá y probá otra vez; tus datos quedan cargados.',
+        true,
+        buildMailtoUrl(payload)
       );
     } finally {
-      if (contactSubmitBtn && contactSubmitText) {
-        contactSubmitBtn.disabled = false;
-        contactSubmitBtn.setAttribute('aria-busy', 'false');
-        contactSubmitText.textContent = 'Enviar consulta';
-      }
+      if (usaVerificacion) resetTurnstile();
+      setSubmitting(false);
     }
   });
 }
@@ -1700,14 +1901,6 @@ function initServiciosTabs() {
       if (hiddenCards.length) {
         gsap.set(hiddenCards, { opacity: 1, y: 0, clearProps: 'transform' });
       }
-      const activeTab = document.querySelector(`[data-ambito-tab="${resolvedKey}"]`);
-      if (
-        activeTab &&
-        window.matchMedia('(max-width: 639.98px)').matches &&
-        typeof activeTab.scrollIntoView === 'function'
-      ) {
-        activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
     },
   });
 
@@ -1797,7 +1990,13 @@ if (document.readyState === 'loading') {
   const observer = new MutationObserver(sync);
   [cta, ...links].forEach((el) => observer.observe(el, { attributes: true, attributeFilter: ['class'] }));
   window.addEventListener('resize', sync);
-  document.fonts?.ready.then(sync);
+  // Al cargar la tipografía cambia el ancho del botón: recolocar sin animar
+  document.fonts?.ready.then(() => {
+    nav.classList.remove('is-ready');
+    sync();
+    void nav.offsetWidth;
+    nav.classList.add('is-ready');
+  });
   sync();
   requestAnimationFrame(() => nav.classList.add('is-ready'));
 })();

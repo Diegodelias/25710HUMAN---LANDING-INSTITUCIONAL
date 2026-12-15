@@ -1,0 +1,2 @@
+PHPMailer 6.9.3 (LGPL-2.1). Fuente: https://github.com/PHPMailer/PHPMailer/releases/tag/v6.9.3
+Solo se incluyen PHPMailer.php, SMTP.php y Exception.php. Para actualizar, reemplazar esos tres archivos.

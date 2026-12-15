@@ -29,3 +29,8 @@ openspec/
 .vibe/
 .windsurf/
 skills-lock.json
+
+# Formulario de contacto: credenciales y datos de ejecución (no versionar)
+public/api/config.php
+public/api/data/*
+!public/api/data/.htaccess

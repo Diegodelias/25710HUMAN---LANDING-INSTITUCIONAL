@@ -146,7 +146,7 @@
       <!-- Zone 3: Primary CTA + Mobile Trigger -->
       <div class="flex items-center justify-self-end gap-2 sm:gap-3 shrink-0">
         <a href="#contacto" data-go-contact
-          class="btn-slide btn-slide-leaf type-cta inline-flex min-h-[44px] items-center rounded-sm px-3 py-2.5 text-xs whitespace-nowrap shrink-0 sm:px-5 sm:text-[0.8125rem]">
+          class="header-cta-hidden btn-slide btn-slide-leaf type-cta inline-flex min-h-[44px] items-center rounded-sm px-3 py-2.5 text-xs whitespace-nowrap shrink-0 sm:px-5 sm:text-[0.8125rem]">
           <span>Conversemos</span>
         </a>
 
@@ -253,8 +253,8 @@
   <main id="view-landing" class="app-view">
     <!-- RF-01 · PORTADA / HERO -->
     <section id="inicio"
-      class="surface-dark hero-landscape-compact relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-night pt-26 pb-20 text-cream sm:pt-32 sm:pb-28 lg:pt-32 lg:pb-28">
-      <!-- Editorial Background Photography with GSAP Parallax & Sculpted Directional Lighting -->
+      class="surface-dark hero-landscape-compact relative flex min-h-[100svh] flex-col overflow-hidden bg-night text-cream">
+      <!-- Photography: stacked above copy on mobile; right-anchored panel from lg -->
       <div class="hero-photo-plane pointer-events-none absolute inset-0 overflow-hidden bg-night">
         <div class="hero-scrim absolute inset-0"></div>
         <div class="hero-chroma absolute inset-0" aria-hidden="true"></div>
@@ -274,11 +274,11 @@
                 srcset="/assets/diseno/portada-m-640.webp 640w, /assets/diseno/portada-m-960.webp 960w" />
               <source
                 type="image/avif"
-                sizes="(max-width: 1023px) 100vw, 64vw"
+                sizes="(max-width: 1023px) 100vw, min(58vw, 52rem)"
                 srcset="/assets/diseno/portada-640.avif 640w, /assets/diseno/portada-960.avif 960w, /assets/diseno/portada-1200.avif 1200w" />
               <source
                 type="image/webp"
-                sizes="(max-width: 1023px) 100vw, 64vw"
+                sizes="(max-width: 1023px) 100vw, min(58vw, 52rem)"
                 srcset="/assets/diseno/portada-640.webp 640w, /assets/diseno/portada-960.webp 960w, /assets/diseno/portada-1200.webp 1200w" />
               <img
                 class="hp-img hero-bg-img"
@@ -286,7 +286,7 @@
                 decoding="async"
                 width="1200"
                 height="934"
-                sizes="(max-width: 1023px) 100vw, 64vw"
+                sizes="(max-width: 1023px) 100vw, min(58vw, 52rem)"
                 src="/assets/diseno/portada-1200.webp"
                 alt="Hernán y Romina, de Posibilia, en una oficina con ventanales" />
             </picture>
@@ -296,10 +296,10 @@
         </div>
       </div>
 
-      <!-- Editorial Hero Content (Asymmetric Left Column leaving human scene open on right) -->
+      <!-- Copy: full-width under the photo on mobile; reserved left measure on desktop -->
       <div class="layout-container relative z-10">
-        <div class="max-w-[36rem] lg:max-w-[48rem]">
-          <p class="hero-etymology mb-5 border-l-2 border-gold pl-4 font-sans text-[0.9375rem] leading-relaxed text-cream/92 sm:mb-6">
+        <div class="hero-copy">
+          <p class="hero-etymology border-l-2 border-gold pl-3.5 font-sans leading-relaxed text-cream/92 sm:pl-4">
             Posibilia, del latín <em class="text-cream">«cosas posibles»</em>.<br />Con sabor al <span class="hero-si text-gold">SÍ</span>, de posibilidades y apertura.
           </p>
           <h1 class="type-hero text-cream">
@@ -313,8 +313,7 @@
             </span>
           </h1>
 
-          <div
-            class="hero-ctas mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+          <div class="hero-ctas flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <a href="#contacto" data-go-contact
               class="btn-slide btn-slide-leaf type-cta min-h-[48px] justify-center rounded-sm ps-7 pe-6.5 py-3.5 shadow-[0_16px_36px_-18px_rgba(208,220,170,0.55)] sm:py-4">
               <span>Conversemos</span>
@@ -327,7 +326,6 @@
             </a>
           </div>
         </div>
-
       </div>
 
       <!-- Organic Multi-Layer Living Wave Horizon (Seamless Periodic Drift + GSAP Parallax) -->
@@ -1640,6 +1638,12 @@
                 <form id="contact-form" novalidate class="space-y-6">
                   <input type="hidden" id="field-servicio" name="servicio" value="" />
 
+                  <!-- Campo trampa anti-bots: invisible, fuera del foco y de los lectores de pantalla -->
+                  <div class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true" inert>
+                    <label for="field-website">Sitio web (dejar vacío)</label>
+                    <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                  </div>
+
                   <div data-form-row class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <!-- 01 · Nombre -->
                     <div>
@@ -1699,6 +1703,9 @@
                     </p>
                     <p id="error-consulta" class="mt-1 hidden text-sm text-danger"></p>
                   </div>
+
+                  <!-- Verificación anti-bots (Cloudflare Turnstile): solo se ve si hace falta interactuar -->
+                  <div id="turnstile-widget" class="empty:hidden"></div>
 
                   <!-- Submit Row -->
                   <div data-form-row
