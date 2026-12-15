@@ -1,6 +1,6 @@
 # Respaldo del diseño
 
-Copia al 15/12/2026 de la versión `1797355857-f51c` del diseño.
+Copia al 15/12/2026 de la versión `1797356117-72e5` del diseño.
 
 - `project/Main.dc.html`: landing.
 - `project/Procesos.dc.html`: página de Procesos.
