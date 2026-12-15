@@ -22,9 +22,19 @@
     rel="preload"
     as="image"
     type="image/avif"
-    href="/assets/diseno/portada-960.avif"
-    imagesrcset="/assets/diseno/portada-640.avif 640w, /assets/diseno/portada-960.avif 960w, /assets/diseno/portada-1200.avif 1200w"
-    imagesizes="(max-width: 1023px) 100vw, 64vw"
+    media="(max-width: 1023px)"
+    href="/assets/diseno/portada-m-960.avif"
+    imagesrcset="/assets/diseno/portada-m-640.avif 640w, /assets/diseno/portada-m-960.avif 960w"
+    imagesizes="100vw"
+    fetchpriority="high" />
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    media="(min-width: 1024px)"
+    href="/assets/diseno/portada-1200.avif"
+    imagesrcset="/assets/diseno/portada-960.avif 960w, /assets/diseno/portada-1200.avif 1200w"
+    imagesizes="64vw"
     fetchpriority="high" />
   <!-- Fuentes sin bloquear el primer pintado: hasta que llegan se ven las fuentes "Fallback" de index.css -->
   <link
@@ -245,13 +255,23 @@
     <section id="inicio"
       class="surface-dark hero-landscape-compact relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-night pt-26 pb-20 text-cream sm:pt-32 sm:pb-28 lg:pt-32 lg:pb-28">
       <!-- Editorial Background Photography with GSAP Parallax & Sculpted Directional Lighting -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden bg-night">
+      <div class="hero-photo-plane pointer-events-none absolute inset-0 overflow-hidden bg-night">
         <div class="hero-scrim absolute inset-0"></div>
         <div class="hero-chroma absolute inset-0" aria-hidden="true"></div>
         <div class="hero-grain absolute inset-0 mix-blend-overlay" aria-hidden="true"></div>
         <div class="hp">
           <div class="hp-move absolute inset-0">
             <picture class="contents">
+              <source
+                media="(max-width: 1023px)"
+                type="image/avif"
+                sizes="100vw"
+                srcset="/assets/diseno/portada-m-640.avif 640w, /assets/diseno/portada-m-960.avif 960w" />
+              <source
+                media="(max-width: 1023px)"
+                type="image/webp"
+                sizes="100vw"
+                srcset="/assets/diseno/portada-m-640.webp 640w, /assets/diseno/portada-m-960.webp 960w" />
               <source
                 type="image/avif"
                 sizes="(max-width: 1023px) 100vw, 64vw"
@@ -265,13 +285,14 @@
                 fetchpriority="high"
                 decoding="async"
                 width="1200"
-                height="1600"
+                height="934"
                 sizes="(max-width: 1023px) 100vw, 64vw"
                 src="/assets/diseno/portada-1200.webp"
-                alt="El equipo reunido alrededor de una mesa con materiales de trabajo de colores" />
+                alt="Hernán y Romina, de Posibilia, en una oficina con ventanales" />
             </picture>
           </div>
           <div class="hp-shade" aria-hidden="true"></div>
+          <div class="hero-grain hp-grain absolute inset-0" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -279,11 +300,11 @@
       <div class="layout-container relative z-10">
         <div class="max-w-[36rem] lg:max-w-[48rem]">
           <p class="hero-etymology mb-5 border-l-2 border-gold pl-4 font-sans text-[0.9375rem] leading-relaxed text-cream/92 sm:mb-6">
-            Posibilia, del latín <em class="text-cream">«cosas posibles»</em>.<br />Con sabor al <span class="font-semibold tracking-[0.04em] text-gold">SÍ</span>, de posibilidades y apertura.
+            Posibilia, del latín <em class="text-cream">«cosas posibles»</em>.<br />Con sabor al <span class="hero-si text-gold">SÍ</span>, de posibilidades y apertura.
           </p>
           <h1 class="type-hero text-cream">
             <span class="block overflow-hidden py-0.5">
-              <span class="hero-line block">Las empresas crecen con procesos <br class="hidden sm:block" />y se sostienen con personas.</span>
+              <span class="hero-line block">Las empresas crecen <br class="hero-br-n" />con procesos <br />y se sostienen <br class="hero-br-n" />con personas.</span>
             </span>
             <span class="block py-0.5">
               <span class="hero-punch block">
@@ -307,52 +328,6 @@
           </div>
         </div>
 
-        <!-- 3i index · panel opaco (legibilidad sobre foto, sin glass decorativo) -->
-        <div
-          class="hero-strip mt-9 overflow-hidden rounded-sm border border-leaf/22 shadow-[0_22px_48px_-24px_rgba(12,18,12,0.72)] sm:mt-11 lg:mt-12 lg:flex lg:items-stretch">
-          <div class="grid flex-1 grid-cols-1 divide-y divide-cream/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <a href="#enfoque" data-nav-link-scroll="enfoque" data-hero-intel="emocional"
-              class="hero-strip-item hero-dock-cell group relative flex min-h-[68px] items-start gap-3.5 px-5 py-4 transition-colors sm:px-6 sm:py-5">
-              <span
-                class="hero-intel-num font-display num-tabular mt-0.5 text-lg leading-none font-normal transition-colors">01</span>
-              <div>
-                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
-                  Emocional</p>
-                <p class="mt-1 text-[0.96875rem] leading-[1.45] text-cream/88">Claridad y gestión de la tensión</p>
-              </div>
-            </a>
-
-            <a href="#enfoque" data-nav-link-scroll="enfoque" data-hero-intel="creativa"
-              class="hero-strip-item hero-dock-cell group relative flex min-h-[68px] items-start gap-3.5 px-5 py-4 transition-colors sm:px-6 sm:py-5">
-              <span
-                class="hero-intel-num font-display num-tabular mt-0.5 text-lg leading-none font-normal transition-colors">02</span>
-              <div>
-                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
-                  Creativa</p>
-                <p class="mt-1 text-[0.96875rem] leading-[1.45] text-cream/88">Acuerdos nuevos fuera del modo automático</p>
-              </div>
-            </a>
-
-            <a href="#enfoque" data-nav-link-scroll="enfoque" data-hero-intel="artificial"
-              class="hero-strip-item hero-dock-cell group relative flex min-h-[68px] items-start gap-3.5 px-5 py-4 transition-colors sm:px-6 sm:py-5">
-              <span
-                class="hero-intel-num font-display num-tabular mt-0.5 text-lg leading-none font-normal transition-colors">03</span>
-              <div>
-                <p class="text-[0.95rem] font-medium tracking-[0.02em] text-cream transition-colors group-hover:text-leaf">
-                  Artificial</p>
-                <p class="mt-1 text-[0.96875rem] leading-[1.45] text-cream/88">Automatización que devuelve aire al equipo</p>
-              </div>
-            </a>
-          </div>
-
-          <div class="hero-scroll-cue hidden shrink-0 border-l border-leaf/18 lg:flex">
-            <a href="#enfoque" data-nav-link-scroll="enfoque"
-              class="hero-dock-cell group inline-flex items-center gap-2.5 ps-6 pe-5.5 text-cream/80 transition-colors hover:text-leaf">
-              <span class="type-label text-gold">Recorrido</span>
-              <svg class="icon-svg text-[1em] text-gold transition-colors group-hover:text-leaf motion-safe:transition-[transform,color] motion-safe:group-hover:translate-y-0.5" aria-hidden="true" focusable="false"><use href="#icon-arrow-down" /></svg>
-            </a>
-          </div>
-        </div>
       </div>
 
       <!-- Organic Multi-Layer Living Wave Horizon (Seamless Periodic Drift + GSAP Parallax) -->
@@ -980,7 +955,7 @@
 
                 
                 <div class="servicios-media-frame relative overflow-hidden lg:col-span-5 edu-media">
-                  <img loading="lazy" decoding="async" class="edu-photo" src="/assets/diseno/educativo.webp" width="1200" height="819" alt="Grupo numeroso riendo y posando con las manos en alto en un estudio">
+                  <img loading="lazy" decoding="async" class="edu-photo" src="/assets/diseno/educativo.webp" width="1200" height="800" alt="Grupo de chicos y jóvenes abrazados en ronda en una cancha de fútbol al atardecer">
                 </div>
                 <div class="edu-list border-t border-line/70 px-5 py-8 sm:px-8 lg:px-11">
                     <p class="type-label text-olive-ink">A quién va dirigido</p>
@@ -1103,35 +1078,39 @@
               hidden class="servicios-ambito-panel">
               <div class="grid grid-cols-1 lg:grid-cols-12">
                 <div class="servicios-media-frame relative overflow-hidden bg-night sw-media">
-                  <img loading="lazy" decoding="async" src="/assets/diseno/superw.webp" width="1200" height="1200" alt="Dos personas jugando al Twister en una terraza mientras otra canta las jugadas" class="h-full w-full object-cover transition-transform duration-700 ease-out" style="object-position: center">
+                  <img loading="lazy" decoding="async" src="/assets/diseno/superw.webp" width="1400" height="935" alt="Grupo de personas sentadas en ronda en una sala luminosa, en una práctica de bienestar con tapetes de acupresión" class="w-full transition-transform duration-700 ease-out" />
                 </div>
-                <div class="flex flex-col bg-paper sw-body">
-                  <div class="surface-dark surface-atmosphere-moss bg-moss text-cream px-6 py-8 sm:px-9 lg:px-11">
-                    <p class="type-label flex items-center gap-3 text-gold">
-                      <span class="inline-block h-px w-7 bg-gold/75" aria-hidden="true"></span>
-                      <span>Ámbito SuperW</span>
-                    </p>
-                    <h3 class="type-subsection mt-3.5 text-cream text-balance">Fórmula SuperW para wellness corporativo</h3>
-                    <p class="type-body mt-4 text-cream/86">Propuestas que sumamos a las propias para entrenar el bienestar del equipo con otros lenguajes del cuerpo y del vínculo.</p>
-                    <div style="margin-top: 24px">
-                      <button type="button" data-select-service="Fórmula SuperW" class="btn-slide btn-slide-leaf type-cta min-h-[48px] w-full justify-center rounded-sm ps-6 pe-5.5 py-3.5 sm:w-auto cursor-pointer">
-                      <span>Consultar ámbito SuperW</span>
-                      <svg class="icon-svg shrink-0 text-[1em]" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
-                    </button>
-                    </div>
+                <div class="px-5 py-8 sm:px-8 sm:py-10 sw-text">
+                  <p class="type-label flex items-center gap-3 text-gold-ink">
+                    <span class="inline-block h-px w-7 bg-gold-ink/60" aria-hidden="true"></span>
+                    <span>Ámbito SuperW</span>
+                  </p>
+                  <h3 class="type-ambito mt-3 text-ink text-balance">Fórmula SuperW para wellness corporativo</h3>
+                  <p class="type-lede mt-4 text-muted">Propuestas que sumamos a las propias para entrenar el bienestar del equipo con otros lenguajes del cuerpo y del vínculo.</p>
+                </div>
+                <div class="border-t border-line/75 sw-rest">
+                  <div class="sw-head">
+                    <span class="font-display num-tabular sw-count">7</span>
+                    <p class="type-label text-olive-ink">propuestas complementarias</p>
                   </div>
-                  <div class="px-6 sm:px-9 lg:px-11" style="padding-top: 24px; padding-bottom: 24px">
-                    <p class="type-label text-olive-ink">7 propuestas complementarias</p>
-                    <ul class="sw-list">
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">01</span><span class="type-card-title text-ink">Biodanza</span></li>
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">02</span><span class="type-card-title text-ink">Body Beats</span></li>
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">03</span><span class="type-card-title text-ink">Constelaciones organizacionales</span></li>
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">04</span><span class="type-card-title text-ink">Bioenergética</span></li>
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">05</span><span class="type-card-title text-ink">Grafología</span></li>
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">06</span><span class="type-card-title text-ink">Team building gastronómico</span></li>
-                      <li class="sw-item"><span class="font-display num-tabular text-lg text-olive-ink">07</span><span class="type-card-title text-ink">Armonización de espacios</span></li>
-                    </ul>
-                  </div>
+                  <ul class="sw-list">
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">01</span><span class="type-card-title text-ink">Biodanza</span></li>
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">02</span><span class="type-card-title text-ink">Body Beats</span></li>
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">03</span><span class="type-card-title text-ink">Constelaciones organizacionales</span></li>
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">04</span><span class="type-card-title text-ink">Bioenergética</span></li>
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">05</span><span class="type-card-title text-ink">Grafología</span></li>
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">06</span><span class="type-card-title text-ink">Team building gastronómico</span></li>
+                    <li class="sw-item"><span class="font-display num-tabular text-lg sw-num">07</span><span class="type-card-title text-ink">Armonización de espacios</span></li>
+                    <li class="sw-item sw-cta">
+                      <button type="button" data-select-service="Fórmula SuperW">
+                        <span class="type-label text-gold">Consultar</span>
+                        <span class="flex w-full items-end justify-between gap-3">
+                          <span class="font-display sw-cta-title">Ámbito SuperW</span>
+                          <svg class="icon-svg shrink-0 text-[1.1em] sw-cta-arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right" /></svg>
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1206,10 +1185,10 @@
             <div class="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 lg:px-9 lg:pb-9">
               <div class="space-y-4">
                 <p data-founder-line class="type-body text-ink/90">
-                  Hace más de 20&nbsp;años acompaño equipos de tecnología, aplicando una mirada proyectual en los procesos de cambio de las personas y las organizaciones.
+                  Hace más de 20&nbsp;años acompaño equipos de tecnología, aplicando una mirada proyectual en los procesos de cambio de las personas y organizaciones.
                 </p>
-                <p data-founder-line class="type-body text-muted">
-                  Facilito la adopción humana de la tecnología y entreno la Inteligencia Creativa para el desarrollo de líderes y equipos. También soy docente de formación complementaria en el ámbito educativo.
+                <p data-founder-line class="type-body text-ink/90">
+                  Facilitadora en la adopción humana de tecnología. Entrenadora de Inteligencia Creativa para el desarrollo de líderes y equipos. Docente de formación complementaria en ámbito educativo.
                 </p>
               </div>
 
@@ -1275,8 +1254,8 @@
                   Mi recorrido no fue lineal: pasé por el derecho, el teatro y el counseling. Los tres convergen en lo
                   mismo: acompañar cómo las personas piensan, sienten y deciden.
                 </p>
-                <p data-founder-line class="type-body text-muted">
-                  Me especializo en rendimiento emocional y aplico Procesos Invisibles y La Trastienda del Deporte en organizaciones. Creé el Método DAR para la autorregulación y la toma de decisiones en equipos de alta exigencia.
+                <p data-founder-line class="type-body text-ink/90">
+                  Especialista en rendimiento emocional. Procesos Invisibles y La Trastienda del Deporte aplicado en Organizaciones. Creador del Método DAR para la autorregulación y toma de decisiones en equipos de alta exigencia.
                 </p>
               </div>
 
@@ -1336,7 +1315,7 @@
 
           <div class="lg:col-span-6 lg:pl-6">
             <p data-anim="fade-up" data-delay="0.24" class="type-lede text-muted">
-              Momentos de trabajo en equipo y algunas palabras de quienes participaron.
+              Cómo trabajamos con equipos de empresas y de deporte: momentos reales y algunas palabras de quienes participaron.
             </p>
           </div>
         </div>
@@ -1348,47 +1327,155 @@
 <div class="pv-slide pv-on">
 <img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-1.webp" alt="Grupo trabajando alrededor de una mesa con papeles de colores y marcadores" style="object-fit: cover; object-position: center 55%">
 </div>
-<div class="pv-slide ">
-<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-2.webp" alt="Participantes conversando y señalando sobre una mesa de trabajo con papel y marcadores" style="object-fit: cover; object-position: center">
+<div class="pv-slide">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-2.webp" alt="Equipo reunido alrededor de una mesa larga de madera con diarios, café y frutas" style="object-fit: cover; object-position: center 38%">
 </div>
-<div class="pv-slide ">
-<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-3.webp" alt="Grupo armando un tangram de colores sentado en el piso" style="object-fit: cover; object-position: center 28%">
+<div class="pv-slide">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-3.webp" alt="Plantel de fútbol con camisetas verdes escuchando a quien facilita, alrededor de una mesa en un salón" style="object-fit: cover; object-position: center 58%">
 </div>
-<div class="pv-slide ">
-<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-4.webp" alt="Participante sonriendo con un avión de papel de diario en la mano" style="object-fit: cover; object-position: center 56%">
+<div class="pv-slide">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-4.webp" alt="Grupo conversando en un living luminoso, con personas sentadas en un sillón y una facilitadora de pie" style="object-fit: cover; object-position: center 62%">
+</div>
+<div class="pv-slide pv-contain">
+<img loading="lazy" decoding="async" class="pv-bgimg" src="/assets/diseno/voces-5.webp" alt="" aria-hidden="true">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-5.webp" alt="Entrenador mostrando herramientas sobre una mesa a jugadores de fútbol al aire libre">
+</div>
+<div class="pv-slide">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-6.webp" alt="Cuatro personas sentadas en el piso armando un tablero con cartulinas de colores" style="object-fit: cover; object-position: center 38%">
+</div>
+<div class="pv-slide pv-contain">
+<img loading="lazy" decoding="async" class="pv-bgimg" src="/assets/diseno/voces-7.webp" alt="" aria-hidden="true">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-7.webp" alt="Gráfico sobre mentalidad de crecimiento en el deporte, con un jugador y un trofeo">
+</div>
+<div class="pv-slide">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-8.webp" alt="Una mano sostiene una cartulina con una puerta dibujada frente a un grupo sentado en ronda" style="object-fit: cover; object-position: center 52%">
+</div>
+<div class="pv-slide">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-9.webp" alt="Cuatro personas trabajando en el piso de una cancha con papeles y cartulinas de colores" style="object-fit: cover; object-position: center">
+</div>
+<div class="pv-slide pv-contain">
+<img loading="lazy" decoding="async" class="pv-bgimg" src="/assets/diseno/voces-10.webp" alt="" aria-hidden="true">
+<img loading="lazy" decoding="async" class="pv-img" src="/assets/diseno/voces-10.webp" alt="Gráfico sobre el «¿Para qué?» en el deporte, con un jugador pateando una pelota">
 </div>
 </div>
-<div class="grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; flex: 1">
+<div class="grid pv-thumbs">
 <button type="button" class="pv-thumb pv-on" data-pv-go="0" aria-label="Ver foto 1">
 <img loading="lazy" decoding="async" src="/assets/diseno/voces-1.webp" alt="" style="object-position: center 55%">
 <span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
 </button>
 <button type="button" class="pv-thumb " data-pv-go="1" aria-label="Ver foto 2">
-<img loading="lazy" decoding="async" src="/assets/diseno/voces-2.webp" alt="" style="object-position: center">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-2.webp" alt="" style="object-position: center 38%">
 <span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
 </button>
 <button type="button" class="pv-thumb " data-pv-go="2" aria-label="Ver foto 3">
-<img loading="lazy" decoding="async" src="/assets/diseno/voces-3.webp" alt="" style="object-position: center 28%">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-3.webp" alt="" style="object-position: center 58%">
 <span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
 </button>
 <button type="button" class="pv-thumb " data-pv-go="3" aria-label="Ver foto 4">
-<img loading="lazy" decoding="async" src="/assets/diseno/voces-4.webp" alt="" style="object-position: center 56%">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-4.webp" alt="" style="object-position: center 62%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
+</button>
+<button type="button" class="pv-thumb " data-pv-go="4" aria-label="Ver foto 5">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-5.webp" alt="" style="object-position: center">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
+</button>
+<button type="button" class="pv-thumb " data-pv-go="5" aria-label="Ver foto 6">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-6.webp" alt="" style="object-position: center 38%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
+</button>
+<button type="button" class="pv-thumb " data-pv-go="6" aria-label="Ver foto 7">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-7.webp" alt="" style="object-position: center 20%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
+</button>
+<button type="button" class="pv-thumb " data-pv-go="7" aria-label="Ver foto 8">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-8.webp" alt="" style="object-position: center 52%">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
+</button>
+<button type="button" class="pv-thumb " data-pv-go="8" aria-label="Ver foto 9">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-9.webp" alt="" style="object-position: center">
+<span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
+</button>
+<button type="button" class="pv-thumb " data-pv-go="9" aria-label="Ver foto 10">
+<img loading="lazy" decoding="async" src="/assets/diseno/voces-10.webp" alt="" style="object-position: center 20%">
 <span class="pv-bar" aria-hidden="true"><span class="pv-fill" data-pv-fill></span></span>
 </button>
 </div>
 </div>
 <div class="surface-dark surface-atmosphere-moss flex flex-col justify-between gap-8 bg-moss p-6 sm:p-9 lg:col-span-5 lg:p-11" style="min-width: 0">
-<div class="pv-head"><span class="type-label text-leaf">Testimonios de participantes</span></div>
+<div class="pv-quotes">
+<div class="pv-quote pv-on">
+<div class="pv-head"><span class="type-label text-leaf">Así trabajamos</span></div>
 <div>
 <span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
-<div class="pv-quotes">
-<blockquote class="pv-quote font-display text-cream pv-on">Nos tomamos un día para dedicárselo al equipo. Me llevé un aprendizaje: dedicar tiempo a observarnos no es tiempo perdido, es una inversión.</blockquote>
-<blockquote class="pv-quote font-display text-cream ">Nos ayudó a conectar, escucharnos y afirmar nuestra visión.</blockquote>
-<blockquote class="pv-quote font-display text-cream ">Fue un momento lindo, divertido y muy valioso para el equipo. Nos fuimos con ganas de seguir compartiendo ideas y apoyarnos.</blockquote>
+<p class="pv-text font-display text-cream">Un día entero dedicado al equipo: con papel, marcadores y tiempo para observarse, la conversación sale de lo urgente y se vuelve aprendizaje.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Así trabajamos</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Una mesa compartida, diarios y café. Con materiales cotidianos, el equipo se mira de otra manera y la conversación se abre.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Ámbito deportivo</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Con el plantel, un espacio para parar, escucharse y ordenar cómo decide el grupo bajo presión.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Así trabajamos</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">En un espacio cotidiano, sin escenario ni formalidades, cada persona se anima a decir lo que piensa y el equipo aprende a escucharse.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Ámbito deportivo</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Herramientas sobre la mesa para hablar de lo que cada uno aporta al equipo y de lo que usamos cuando algo no funciona.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Así trabajamos</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Sobre el piso, con cartulinas y marcadores, el equipo ordena ideas, las discute y toma decisiones en conjunto.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Ámbito deportivo</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Mentalidad de crecimiento: aceptar el error como parte del proceso, reconocer el esfuerzo y celebrar cada avance, por pequeño que sea.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Así trabajamos</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Una puerta dibujada en una cartulina como punto de partida: cada persona pone en palabras lo que piensa y siente.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Así trabajamos</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">Al aire libre y en el piso, el equipo piensa jugando: armar, pegar y decidir juntos también es una forma de trabajo.</p>
+</div>
+</div>
+<div class="pv-quote">
+<div class="pv-head"><span class="type-label text-leaf">Ámbito deportivo</span></div>
+<div>
+<span class="pv-mark font-display text-gold" aria-hidden="true">«</span>
+<p class="pv-text font-display text-cream">El «¿Para qué?» ubica en el presente y con la mirada hacia adelante. No busca culpables: busca sentido.</p>
+</div>
 </div>
 </div>
 <div class="pv-foot">
-<span class="pv-count type-label text-cream" aria-hidden="true"><b data-pv-num>01</b> / 04</span>
+<span class="pv-count type-label text-cream" aria-hidden="true"><b data-pv-num>01</b> / 10</span>
 <button type="button" class="pv-toggle text-cream" data-pv-toggle aria-label="Pausar" title="Pausar">
 <svg class="pv-ico-pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg>
 <svg class="pv-ico-play" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8v10.4a.6.6 0 0 0 .92.5l8-5.2a.6.6 0 0 0 0-1l-8-5.2a.6.6 0 0 0-.92.5z"></path></svg>

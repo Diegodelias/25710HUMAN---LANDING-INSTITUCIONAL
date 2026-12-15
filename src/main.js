@@ -1035,8 +1035,8 @@ function initGSAPChoreography() {
     if (heroPhoto) {
       heroTl.fromTo(
         heroPhoto,
-        { scale: 1.04, filter: 'blur(4px)' },
-        { scale: 1, filter: 'blur(0px)', duration: 0.82, ease: 'expo.out', clearProps: 'filter' },
+        { scale: 1.06 },
+        { scale: 1, duration: 2.6, ease: 'power3.out', clearProps: 'transform' },
         0
       );
     }
@@ -1053,14 +1053,7 @@ function initGSAPChoreography() {
         { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out', clearProps: 'opacity,filter' },
         0.55
       )
-      .from('.hero-ctas', { opacity: 0, y: 12, duration: 0.48, clearProps: 'opacity,transform' }, 0.18)
-      .from('.hero-strip', { opacity: 0, duration: 0.36, clearProps: 'opacity' }, 0.28)
-      .from(
-        '.hero-strip-item',
-        { opacity: 0, y: 12, duration: 0.46, stagger: 0.055, clearProps: 'opacity,transform' },
-        0.38
-      )
-      .from('.hero-scroll-cue', { opacity: 0, y: 6, duration: 0.38, clearProps: 'opacity,transform' }, 0.46);
+      .from('.hero-ctas', { opacity: 0, y: 12, duration: 0.48, clearProps: 'opacity,transform' }, 0.18);
 
     /* --------------------------------------------------------------------
        2. PARALLAX LAYERS (Tablet & Desktop only — keeps mobile touch scroll
@@ -1583,7 +1576,7 @@ function initTestimonialGallery() {
       el.setAttribute('aria-current', String(i === index));
     });
     quotes.forEach((el, i) => el.classList.toggle('pv-on', i === index % quotes.length));
-    counter.textContent = `0${index + 1}`;
+    counter.textContent = String(index + 1).padStart(2, '0');
   };
   const syncPlayState = () => gallery.classList.toggle('pv-paused', paused || !visible);
 
