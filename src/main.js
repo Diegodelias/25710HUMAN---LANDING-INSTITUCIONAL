@@ -10,7 +10,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  * slideInUp panels, zoomIn portraits, jet-timeline progress & scroll parallax).
  */
 
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5491100000000';
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '541145581425';
 const CONTACT_EMAIL = 'hola@posibilia.com.ar';
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '';
 
@@ -20,7 +20,6 @@ const state = {
   procesosTriggers: [],
   procesosTweens: [],
   activeScrollTween: null,
-  syncCarouselAutoplay: null,
 };
 
 const PAGE_TITLES = {
@@ -631,16 +630,11 @@ function showView(nextView, options = {}) {
           clearProps: 'opacity,transform',
           onComplete: () => {
             ScrollTrigger.refresh();
-            if (state.syncCarouselAutoplay) state.syncCarouselAutoplay();
           },
         }
       );
-    } else if (state.syncCarouselAutoplay) {
-      state.syncCarouselAutoplay();
     }
   };
-
-  if (state.syncCarouselAutoplay) state.syncCarouselAutoplay();
 
   if (prefersReduced) {
     swapViews();
@@ -1059,7 +1053,6 @@ function initGSAPChoreography() {
         { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out', clearProps: 'opacity,filter' },
         0.55
       )
-      .fromTo('.hero-zoom', { scale: 1.12 }, { scale: 1, duration: 7, ease: 'power2.out' }, 0)
       .from('.hero-ctas', { opacity: 0, y: 12, duration: 0.48, clearProps: 'opacity,transform' }, 0.18)
       .from('.hero-strip', { opacity: 0, duration: 0.36, clearProps: 'opacity' }, 0.28)
       .from(
@@ -1074,11 +1067,10 @@ function initGSAPChoreography() {
           silky and avoids iOS Safari rubber-band repaint flicker)
        -------------------------------------------------------------------- */
     if (window.matchMedia('(min-width: 768px)').matches) {
-      const heroBg = document.querySelector('.hero-bg-img');
+      const heroBg = document.querySelector('.hp-move');
       if (heroBg) {
         gsap.to(heroBg, {
-          yPercent: 18,
-          scale: 1.06,
+          yPercent: 40,
           ease: 'none',
           scrollTrigger: {
             trigger: '#inicio',
@@ -1569,621 +1561,50 @@ function initGSAPChoreography() {
   });
 }
 
-/* ==========================================================================
-   GSAP Editorial Photo-Deck & Testimonial Spread (Voces de procesos)
-   ========================================================================== */
-function initTestimonialCarousel() {
-  const carousel = document.getElementById('testimonial-carousel');
-  if (!carousel) return;
+/* Galería de testimonios: la barra de la miniatura activa marca el tiempo de cada foto */
+function initTestimonialGallery() {
+  const gallery = document.getElementById('pv');
+  if (!gallery) return;
 
-  const section = carousel.closest('section');
-  const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
-  const deckCards = Array.from(carousel.querySelectorAll('[data-deck-card]'));
-  const tabs = Array.from((section || document).querySelectorAll('[data-carousel-tab]'));
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  const toggleAutoplayBtn = document.getElementById('carousel-toggle-autoplay');
-  const pauseIcon = document.getElementById('carousel-icon-pause');
-  const playIcon = document.getElementById('carousel-icon-play');
-  const currentCounter = document.getElementById('carousel-current');
-  const totalCounter = document.getElementById('carousel-total');
-  const contextLabel = document.getElementById('carousel-context');
-  const quoteMark = document.getElementById('carousel-quote-mark');
-  const meterBar = document.getElementById('carousel-meter');
+  const slides = gallery.querySelectorAll('.pv-slide');
+  const thumbs = gallery.querySelectorAll('[data-pv-go]');
+  const quotes = gallery.querySelectorAll('.pv-quote');
+  const counter = gallery.querySelector('[data-pv-num]');
+  const toggle = gallery.querySelector('[data-pv-toggle]');
+  let current = 0;
+  let paused = false;
+  let visible = false;
 
-  if (slides.length < 2) return;
-  if (totalCounter) {
-    totalCounter.textContent = String(slides.length).padStart(2, '0');
-  }
-
-  // Cada voz queda en pantalla según el largo de la cita (entre 8 y 16 segundos)
-  const autoplaySeconds = (index) => {
-    const words = slides[index]?.querySelector('blockquote')?.textContent.trim().split(/\s+/).length || 0;
-    return Math.min(16, Math.max(8, words * 0.3));
+  const show = (index) => {
+    current = index;
+    slides.forEach((el, i) => el.classList.toggle('pv-on', i === index));
+    thumbs.forEach((el, i) => {
+      el.classList.toggle('pv-on', i === index);
+      el.setAttribute('aria-current', String(i === index));
+    });
+    quotes.forEach((el, i) => el.classList.toggle('pv-on', i === index % quotes.length));
+    counter.textContent = `0${index + 1}`;
   };
-  const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let prefersReduced = reducedMotionMql.matches;
+  const syncPlayState = () => gallery.classList.toggle('pv-paused', paused || !visible);
 
-  // La foto activa se acerca muy despacio mientras se lee la cita
-  const zoomPhoto = (index, delay = 0) => {
-    const img = deckCards[index]?.querySelector('img');
-    if (!img || prefersReduced) return;
-    gsap.fromTo(img, { scale: 1 }, { scale: 1.09, duration: autoplaySeconds(index) + 1, delay, ease: 'sine.out', overwrite: true });
-  };
-  const resetPhoto = (index) => {
-    const img = deckCards[index]?.querySelector('img');
-    if (img) gsap.to(img, { scale: 1, duration: 0.6, ease: 'power2.out', overwrite: true });
-  };
-
-  let activeIndex = 0;
-  let isTransitioning = false;
-  let activeSlideTl = null;
-  let progressTimeline = null;
-  let isInViewport = false;
-  let isUserPaused = false;
-  let isManualPaused = false;
-  let pointerStartX = null;
-  let pointerStartY = null;
-  let activePointerId = null;
-  let suppressNextClick = false;
-
-  function getDeckPoseForDepth(depth) {
-    const width = window.innerWidth;
-    const stepX = width >= 640 ? 14 : width >= 400 ? 8 : 6;
-    const stepY = width >= 640 ? 12 : width >= 400 ? 8 : 7;
-    const stepRot = width >= 640 ? 2.1 : width >= 400 ? 1.4 : 1.15;
-
-    if (depth === 0) {
-      return { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, zIndex: 40 };
-    }
-    if (depth === 1) {
-      return { x: stepX, y: stepY, rotation: stepRot, scale: 0.95, opacity: 0.86, zIndex: 30 };
-    }
-    if (depth === 2) {
-      return { x: stepX * 1.95, y: stepY * 1.9, rotation: stepRot * 1.9, scale: 0.9, opacity: 0.62, zIndex: 20 };
-    }
-    return { x: stepX * 2.75, y: stepY * 2.65, rotation: stepRot * 2.6, scale: 0.85, opacity: 0.34, zIndex: 10 };
-  }
-
-  function applyDeckStaticPoses(frontIdx) {
-    const total = deckCards.length;
-    deckCards.forEach((card, idx) => {
-      const depth = (idx - frontIdx + total) % total;
-      gsap.set(card, getDeckPoseForDepth(depth));
-    });
-  }
-
-  function updateTabsUI(index) {
-    tabs.forEach((tab, idx) => {
-      const isCurrent = idx === index;
-      tab.setAttribute('aria-pressed', String(isCurrent));
-      tab.classList.toggle('text-ink', isCurrent);
-      tab.classList.toggle('text-muted', !isCurrent);
-      tab.classList.toggle('hover:text-ink', !isCurrent);
-
-      const num = tab.querySelector('[data-tab-num]');
-      if (num) {
-        num.classList.toggle('text-gold-ink', isCurrent);
-        num.classList.toggle('text-olive-ink', !isCurrent);
-        num.classList.toggle('group-hover:text-gold-ink', !isCurrent);
-      }
-
-      const bar = tab.querySelector('[data-tab-progress]');
-      if (bar) {
-        gsap.killTweensOf(bar);
-        gsap.set(bar, { scaleX: isCurrent && (prefersReduced || isManualPaused) ? 1 : 0 });
-      }
-    });
-
-    if (meterBar) {
-      gsap.killTweensOf(meterBar);
-      gsap.set(meterBar, { scaleX: prefersReduced || isManualPaused ? 1 : 0 });
-    }
-
-    if (currentCounter) {
-      currentCounter.textContent = String(index + 1).padStart(2, '0');
-    }
-  }
-
-  function canRunAutoplay() {
-    return (
-      !prefersReduced &&
-      !isManualPaused &&
-      isInViewport &&
-      !isUserPaused &&
-      !isTransitioning &&
-      state.activeView === 'landing' &&
-      document.visibilityState === 'visible'
-    );
-  }
-
-  function setIconLayerState(el, isVisible) {
-    if (!el) return;
-    el.classList.toggle('scale-100', isVisible);
-    el.classList.toggle('opacity-100', isVisible);
-    el.classList.toggle('blur-[0px]', isVisible);
-    el.classList.toggle('scale-[0.25]', !isVisible);
-    el.classList.toggle('opacity-0', !isVisible);
-    el.classList.toggle('blur-[4px]', !isVisible);
-  }
-
-  function updateAutoplayToggleUI() {
-    if (!toggleAutoplayBtn) return;
-    toggleAutoplayBtn.classList.toggle('hidden', prefersReduced);
-    if (prefersReduced) return;
-    toggleAutoplayBtn.setAttribute('aria-pressed', String(isManualPaused));
-    toggleAutoplayBtn.setAttribute(
-      'aria-label',
-      isManualPaused
-        ? 'Reanudar rotación automática de testimonios'
-        : 'Pausar rotación automática de testimonios'
-    );
-    setIconLayerState(pauseIcon, !isManualPaused);
-    setIconLayerState(playIcon, isManualPaused);
-  }
-
-  function syncAutoplayState() {
-    if (prefersReduced) return;
-    if (canRunAutoplay()) {
-      if (progressTimeline) {
-        progressTimeline.resume();
-      } else {
-        startAutoplayProgress(activeIndex);
-      }
-    } else if (progressTimeline) {
-      progressTimeline.pause();
-    }
-  }
-
-  state.syncCarouselAutoplay = syncAutoplayState;
-
-  function startAutoplayProgress(index) {
-    if (progressTimeline) {
-      progressTimeline.kill();
-      progressTimeline = null;
-    }
-
-    if (prefersReduced) return;
-
-    const activeTab = tabs[index];
-    const tabBar = activeTab ? activeTab.querySelector('[data-tab-progress]') : null;
-    const targets = [tabBar, meterBar].filter(Boolean);
-    if (!targets.length) return;
-
-    progressTimeline = gsap.fromTo(
-      targets,
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        duration: autoplaySeconds(index),
-        ease: 'none',
-        paused: !canRunAutoplay(),
-        onComplete: () => {
-          goToSlide((activeIndex + 1) % slides.length, 1);
-        },
-      }
-    );
-  }
-
-  function goToSlide(nextIndex, direction = 1) {
-    if (nextIndex === activeIndex) return;
-
-    // Interruptible transition: fast-settle any in-flight shuffle before starting the next
-    if (activeSlideTl) {
-      activeSlideTl.progress(1, false).kill();
-      activeSlideTl = null;
-      isTransitioning = false;
-      // Si al cerrar la transición ya quedamos en el destino, no hay nada que mover
-      if (nextIndex === activeIndex) return;
-    }
-
-    const prevIndex = activeIndex;
-    const currentSlide = slides[prevIndex];
-    const nextSlide = slides[nextIndex];
-    const currentCard = deckCards[prevIndex] || null;
-    const nextCard = deckCards[nextIndex] || null;
-    const nextContext = nextSlide.getAttribute('data-context') || '';
-
-    if (prefersReduced) {
-      currentSlide.setAttribute('aria-hidden', 'true');
-      currentSlide.classList.add('pointer-events-none');
-      nextSlide.setAttribute('aria-hidden', 'false');
-      nextSlide.classList.remove('pointer-events-none', 'opacity-0');
-      gsap.to(currentSlide, { opacity: 0, duration: 0.16, ease: 'power1.out' });
-      gsap.fromTo(nextSlide, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power1.out' });
-      applyDeckStaticPoses(nextIndex);
-      if (contextLabel) contextLabel.textContent = nextContext;
-      activeIndex = nextIndex;
-      updateTabsUI(activeIndex);
-      return;
-    }
-
-    isTransitioning = true;
-    if (progressTimeline) {
-      progressTimeline.kill();
-      progressTimeline = null;
-    }
-
-    const currentParts = currentSlide.querySelectorAll('[data-slide-part]');
-    const nextParts = nextSlide.querySelectorAll('[data-slide-part]');
-    const nextQuote = nextSlide.querySelector('blockquote');
-    const nextRest = Array.from(nextParts).filter((part) => part !== nextQuote);
-    const total = deckCards.length;
-    const travel = direction >= 0 ? 24 : -24;
-    const deckSwing = direction >= 0 ? -48 : 48;
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        currentSlide.setAttribute('aria-hidden', 'true');
-        currentSlide.classList.add('pointer-events-none');
-        gsap.set(currentSlide, { opacity: 0 });
-        gsap.set(currentParts, { clearProps: 'opacity,transform,filter' });
-        gsap.set(nextParts, { clearProps: 'opacity,transform,filter' });
-        activeSlideTl = null;
-        isTransitioning = false;
-        startAutoplayProgress(activeIndex);
-      },
-    });
-    activeSlideTl = tl;
-
-    // Tactile 4-card GSAP print-deck fan shuffle (faster exit than arrival)
-    if (currentCard && nextCard) {
-      resetPhoto(prevIndex);
-      zoomPhoto(nextIndex, 0.14);
-
-      // Outgoing front card swings cleanly out of the stack
-      tl.to(
-        currentCard,
-        {
-          x: deckSwing,
-          y: -10,
-          rotation: direction >= 0 ? -4 : 4,
-          scale: 0.96,
-          duration: 0.18,
-          ease: 'power2.out',
-        },
-        0
-      );
-
-      // Re-index z-depth across the whole 4-card deck right as the swing peaks
-      tl.add(() => {
-        deckCards.forEach((card, idx) => {
-          const newDepth = (idx - nextIndex + total) % total;
-          gsap.set(card, { zIndex: getDeckPoseForDepth(newDepth).zIndex });
-        });
-      }, 0.22);
-
-      // Settle outgoing card into its new depth slot behind the stack
-      const currentNewPose = getDeckPoseForDepth((prevIndex - nextIndex + total) % total);
-      tl.to(
-        currentCard,
-        {
-          x: currentNewPose.x,
-          y: currentNewPose.y,
-          rotation: currentNewPose.rotation,
-          scale: currentNewPose.scale,
-          opacity: currentNewPose.opacity,
-          duration: 0.48,
-          ease: 'expo.out',
-        },
-        0.24
-      );
-
-      // Fan every other card smoothly into its new physical slot
-      deckCards.forEach((card, idx) => {
-        if (idx === prevIndex) return;
-        const newDepth = (idx - nextIndex + total) % total;
-        const pose = getDeckPoseForDepth(newDepth);
-        tl.to(
-          card,
-          {
-            x: pose.x,
-            y: pose.y,
-            rotation: pose.rotation,
-            scale: pose.scale,
-            opacity: pose.opacity,
-            duration: newDepth === 0 ? 0.56 : 0.48,
-            ease: 'expo.out',
-          },
-          newDepth === 0 ? 0.14 : 0.18
-        );
-      });
-    }
-
-    // Outgoing quote exits quickly
-    tl.to(
-      currentParts,
-      {
-        opacity: 0,
-        y: -10,
-        x: -travel * 0.4,
-        duration: 0.15,
-        stagger: 0.03,
-        ease: 'power2.out',
-      },
-      0
-    );
-
-    if (contextLabel) {
-      tl.to(
-        contextLabel,
-        {
-          opacity: 0,
-          y: -4,
-          duration: 0.15,
-          ease: 'power2.out',
-          onComplete: () => {
-            contextLabel.textContent = nextContext;
-          },
-        },
-        0
-      );
-    }
-
-    // Swap active slide visibility & counter
-    tl.add(() => {
-      nextSlide.setAttribute('aria-hidden', 'false');
-      nextSlide.classList.remove('pointer-events-none', 'opacity-0');
-      gsap.set(nextSlide, { opacity: 1 });
-      gsap.set(nextParts, { opacity: 0, y: 12, x: travel * 0.35, filter: 'blur(3px)' });
-      activeIndex = nextIndex;
-      updateTabsUI(activeIndex);
-    }, 0.24);
-
-    // Incoming monumental quote & signature settle into crisp optical focus
-    if (nextQuote) {
-      // La cita entra desenfocada y se va enfocando, como la frase de portada
-      tl.fromTo(
-        nextQuote,
-        { opacity: 0, filter: 'blur(14px)' },
-        { opacity: 1, y: 0, x: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out', immediateRender: false },
-        0.26
-      );
-    }
-
-    tl.to(
-      nextRest,
-      {
-        opacity: 1,
-        y: 0,
-        x: 0,
-        filter: 'blur(0px)',
-        duration: 0.48,
-        stagger: 0.07,
-        ease: 'expo.out',
-      },
-      0.26
-    );
-
-    if (contextLabel) {
-      tl.fromTo(
-        contextLabel,
-        { opacity: 0, y: 6 },
-        { opacity: 1, y: 0, duration: 0.36, ease: 'expo.out', clearProps: 'opacity,transform' },
-        0.26
-      );
-    }
-
-    if (quoteMark) {
-      tl.fromTo(
-        quoteMark,
-        { scale: 0.92, opacity: 0.5 },
-        { scale: 1, opacity: 1, duration: 0.42, ease: 'expo.out', clearProps: 'opacity,transform' },
-        0.26
-      );
-    }
-  }
-
-  // Primera cita: se enfoca cuando la sección entra en pantalla
-  if (!prefersReduced) {
-    const firstQuote = slides[0].querySelector('blockquote');
-    const intro = firstQuote
-      ? gsap.fromTo(
-          firstQuote,
-          { opacity: 0, filter: 'blur(14px)' },
-          { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out', paused: true, clearProps: 'opacity,filter' }
-        )
-      : null;
-    ScrollTrigger.create({
-      trigger: carousel,
-      start: 'top 70%',
-      once: true,
-      onEnter: () => {
-        intro?.play();
-        if (activeIndex === 0) zoomPhoto(0);
-      },
-    });
-  }
-
-  // Clicking either photo card in the deck: peeking card brings it forward, front card cycles to next
-  deckCards.forEach((card, idx) => {
-    card.addEventListener('click', (event) => {
-      if (suppressNextClick) {
-        event.preventDefault();
-        return;
-      }
-      if (idx !== activeIndex) {
-        goToSlide(idx, idx > activeIndex ? 1 : -1);
-      } else {
-        goToSlide((activeIndex + 1) % slides.length, 1);
-      }
-    });
+  thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
+  gallery.addEventListener('animationend', (event) => {
+    if (event.target.matches('[data-pv-fill]')) show((current + 1) % slides.length);
   });
-
-  // Controls
-  if (toggleAutoplayBtn) {
-    toggleAutoplayBtn.addEventListener('click', () => {
-      isManualPaused = !isManualPaused;
-      updateAutoplayToggleUI();
-      if (isManualPaused) {
-        if (progressTimeline) progressTimeline.pause();
-      } else {
-        syncAutoplayState();
-      }
-    });
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      const prevIdx = (activeIndex - 1 + slides.length) % slides.length;
-      goToSlide(prevIdx, -1);
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const nextIdx = (activeIndex + 1) % slides.length;
-      goToSlide(nextIdx, 1);
-    });
-  }
-
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => {
-      const dir = idx > activeIndex ? 1 : -1;
-      goToSlide(idx, dir);
-    });
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    const label = paused ? 'Reanudar' : 'Pausar';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    syncPlayState();
   });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayState();
+  }, { threshold: 0.25 }).observe(gallery);
 
-  // Pause autoplay while reading, hovering, offscreen, or in a hidden tab
-  const hoverZone = section || carousel;
-  const pauseAutoplay = () => {
-    isUserPaused = true;
-    syncAutoplayState();
-  };
-  const resumeAutoplay = () => {
-    isUserPaused = false;
-    syncAutoplayState();
-  };
-
-  hoverZone.addEventListener('mouseenter', () => {
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      pauseAutoplay();
-    }
-  });
-  hoverZone.addEventListener('mouseleave', () => {
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      resumeAutoplay();
-    }
-  });
-  hoverZone.addEventListener('focusin', (event) => {
-    if (event.target && event.target.matches(':focus-visible')) {
-      pauseAutoplay();
-    }
-  });
-  hoverZone.addEventListener('focusout', resumeAutoplay);
-  document.addEventListener('visibilitychange', syncAutoplayState);
-
-  // Keyboard support
-  carousel.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      goToSlide((activeIndex + 1) % slides.length, 1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      goToSlide((activeIndex - 1 + slides.length) % slides.length, -1);
-    }
-  });
-
-  // Axis-locked touch / pointer swipe support (never hijacks vertical page scroll or double-fires click)
-  const resetSwipeTracking = () => {
-    pointerStartX = null;
-    pointerStartY = null;
-    activePointerId = null;
-  };
-
-  carousel.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    pointerStartX = event.clientX;
-    pointerStartY = event.clientY;
-    activePointerId = event.pointerId;
-    if (event.pointerType === 'touch') {
-      pauseAutoplay();
-    }
-  });
-
-  carousel.addEventListener('pointerup', (event) => {
-    if (pointerStartX === null || event.pointerId !== activePointerId) return;
-    const deltaX = event.clientX - pointerStartX;
-    const deltaY = event.clientY - pointerStartY;
-    const isTouch = event.pointerType === 'touch';
-    resetSwipeTracking();
-
-    if (Math.abs(deltaX) >= 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
-      suppressNextClick = true;
-      window.setTimeout(() => {
-        suppressNextClick = false;
-      }, 120);
-      if (deltaX < 0) {
-        goToSlide((activeIndex + 1) % slides.length, 1);
-      } else {
-        goToSlide((activeIndex - 1 + slides.length) % slides.length, -1);
-      }
-    } else if (isTouch) {
-      resumeAutoplay();
-    }
-  });
-
-  carousel.addEventListener('pointercancel', () => {
-    resetSwipeTracking();
-    resumeAutoplay();
-  });
-
-  // Keep deck offsets responsive on resize (rAF-throttled & tier-gated)
-  let lastDeckTier = window.innerWidth >= 640 ? 2 : window.innerWidth >= 400 ? 1 : 0;
-  let deckResizeRafId = 0;
-  window.addEventListener(
-    'resize',
-    () => {
-      if (deckResizeRafId) return;
-      deckResizeRafId = requestAnimationFrame(() => {
-        deckResizeRafId = 0;
-        const nextTier = window.innerWidth >= 640 ? 2 : window.innerWidth >= 400 ? 1 : 0;
-        if (nextTier !== lastDeckTier) {
-          lastDeckTier = nextTier;
-          if (!isTransitioning) applyDeckStaticPoses(activeIndex);
-        }
-      });
-    },
-    { passive: true }
-  );
-
-  // Initial pose & offscreen-aware autoplay lifecycle
-  applyDeckStaticPoses(0);
-  updateTabsUI(0);
-  updateAutoplayToggleUI();
-
-  ScrollTrigger.create({
-    trigger: carousel,
-    start: 'top 90%',
-    end: 'bottom 10%',
-    onEnter: () => {
-      isInViewport = true;
-      syncAutoplayState();
-    },
-    onEnterBack: () => {
-      isInViewport = true;
-      syncAutoplayState();
-    },
-    onLeave: () => {
-      isInViewport = false;
-      syncAutoplayState();
-    },
-    onLeaveBack: () => {
-      isInViewport = false;
-      syncAutoplayState();
-    },
-  });
-
-  reducedMotionMql.addEventListener('change', (event) => {
-    prefersReduced = event.matches;
-    if (prefersReduced && progressTimeline) {
-      progressTimeline.kill();
-      progressTimeline = null;
-    }
-    updateTabsUI(activeIndex);
-    updateAutoplayToggleUI();
-    syncAutoplayState();
-  });
+  show(0);
+  syncPlayState();
 }
 
 /* ==========================================================================
@@ -2335,7 +1756,7 @@ function init() {
   }
 
   initGSAPChoreography();
-  initTestimonialCarousel();
+  initTestimonialGallery();
   initServiciosTabs();
   setSelectedService(state.selectedService);
 }
